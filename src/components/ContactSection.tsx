@@ -93,8 +93,8 @@ export function ContactSection() {
                 Let&apos;s build something together
               </h2>
               <p className="mt-2.5 max-w-md text-sm leading-relaxed text-[#B4B7BE]">
-                Open for Software Developer internships, full-stack web or
-                mobile builds, and computer vision projects.
+                Available for freelance projects, full-stack web or mobile
+                builds, and computer vision collaborations.
               </p>
 
               <div className="mt-6 flex flex-wrap gap-3">

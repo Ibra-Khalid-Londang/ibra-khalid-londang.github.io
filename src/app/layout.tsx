@@ -21,7 +21,7 @@ export const metadata: Metadata = {
     title: "Ibra Khalid Londang | Software Developer",
     description:
       "Full-stack web, mobile, and computer vision portfolio. Top 10 National Finalist at Play IT! PLUS Hackathon Deeptech 2026.",
-    url: "https://ibra-khalid-londang.github.io",
+    url: "https://ibrakhalid.dev",
     siteName: "Ibra Khalid Londang Portfolio",
     locale: "en_US",
     type: "website",

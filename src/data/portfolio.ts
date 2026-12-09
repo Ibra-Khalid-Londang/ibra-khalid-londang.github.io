@@ -48,9 +48,9 @@ export const PROFILE = {
   phone: "+62 822-7656-4469",
   github: "https://github.com/ibra-khalid-londang",
   linkedin: "https://linkedin.com/in/ibra-khalid-londang",
-  website: "https://ibra-khalid-londang.github.io",
+  website: "https://ibrakhalid.dev",
   cvPath: "/CV_Ibra_Khalid_Londang.pdf",
-  portraitPath: "/ibra-portrait.jpg",
+  portraitPath: "/ibra-portrait.png",
   headline: "I build web and mobile applications and develop computer vision models for gesture recognition. I study Informatics Engineering at Politeknik Negeri Lhokseumawe.",
   summary:
     "Informatics Engineering student (5th semester) at State Polytechnic of Lhokseumawe building full-stack web and mobile apps with Laravel, Next.js, Flutter, and Supabase, alongside computer vision systems in Python. Top 10 national finalist at Play IT! PLUS Hackathon Deeptech 2026, software house team member, and Head of Education at KOMIT.",
