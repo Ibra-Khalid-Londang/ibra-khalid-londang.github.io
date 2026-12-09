@@ -1,11 +1,11 @@
 @import "tailwindcss";
 
 :root {
-  --bg-base: #0c0d0f;
-  --bg-surface: #14161a;
-  --border-subtle: #23262d;
-  --border-hover: #3a3f4b;
-  --ink-primary: #f4f3ef;
+  --bg-base: #050506;
+  --bg-surface: #0b0c0f;
+  --border-subtle: #1c1e24;
+  --border-hover: #323640;
+  --ink-primary: #f7f6f2;
   --ink-secondary: #b4b7be;
   --ink-muted: #8c919b;
   --accent: #d2b48c;
@@ -94,6 +94,26 @@
     transition: none;
     transform: none;
   }
+  .animate-marquee {
+    animation: none !important;
+  }
+}
+
+@keyframes marquee-scroll {
+  0% {
+    transform: translateX(0%);
+  }
+  100% {
+    transform: translateX(-50%);
+  }
+}
+
+.animate-marquee {
+  animation: marquee-scroll 26s linear infinite;
+}
+
+.animate-marquee-paused {
+  animation-play-state: paused;
 }
 
 /* Custom subtle scrollbar */
@@ -102,7 +122,7 @@
 }
 
 ::-webkit-scrollbar-track {
-  background: #0c0d0f;
+  background: #050506;
 }
 
 ::-webkit-scrollbar-thumb {

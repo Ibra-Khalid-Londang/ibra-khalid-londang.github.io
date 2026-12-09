@@ -56,14 +56,14 @@ export function AboutHighlights() {
   return (
     <section
       id="about"
-      className="border-t border-[#23262D] bg-[#0F1115] py-16 sm:py-20"
+      className="border-t border-[#1C1E24] bg-[#090A0D] py-16 sm:py-20"
     >
       <div className="mx-auto max-w-6xl px-5 sm:px-6">
         <div className="grid grid-cols-1 gap-10 lg:grid-cols-12 lg:gap-12">
           {/* Left: Interactive Stack Explorer */}
           <div className="lg:col-span-6">
             <p className="text-xs font-medium text-[#D2B48C]">About & Stack</p>
-            <h2 className="mt-1.5 text-2xl font-semibold tracking-tight text-[#F4F3EF] sm:text-3xl">
+            <h2 className="mt-1.5 text-2xl font-semibold tracking-tight text-[#F7F6F2] sm:text-3xl">
               Tools I build with
             </h2>
             <p className="mt-2.5 text-sm leading-relaxed text-[#B4B7BE]">
@@ -86,8 +86,8 @@ export function AboutHighlights() {
                     onClick={() => setActiveTab(tab.id)}
                     className={`btn-press min-h-[40px] rounded-lg px-3.5 py-1.5 text-xs font-medium sm:min-h-[36px] ${
                       active
-                        ? "bg-[#F4F3EF] text-[#0C0D0F]"
-                        : "border border-[#23262D] bg-[#14161A] text-[#B4B7BE] hover:border-[#3A3F4B] hover:text-[#F4F3EF]"
+                        ? "bg-[#F7F6F2] text-[#050506]"
+                        : "border border-[#1C1E24] bg-[#0B0C0F] text-[#B4B7BE] hover:border-[#323640] hover:text-[#F7F6F2]"
                     }`}
                   >
                     {tab.label}
@@ -96,13 +96,13 @@ export function AboutHighlights() {
               })}
             </div>
 
-            <div className="mt-4 rounded-xl border border-[#23262D] bg-[#14161A] p-5">
+            <div className="mt-4 rounded-xl border border-[#1C1E24] bg-[#0B0C0F] p-5">
               <p className="text-xs text-[#B4B7BE]">{current.summary}</p>
               <div className="mt-3.5 flex flex-wrap gap-2">
                 {current.items.map((item) => (
                   <span
                     key={item}
-                    className="rounded-md border border-[#23262D] bg-[#0C0D0F] px-2.5 py-1 font-mono text-xs text-[#F4F3EF]"
+                    className="rounded-md border border-[#1C1E24] bg-[#050506] px-2.5 py-1 font-mono text-xs text-[#F7F6F2]"
                   >
                     {item}
                   </span>
@@ -127,14 +127,14 @@ export function AboutHighlights() {
             <p className="text-xs font-medium text-[#8C919B]">
               Experience & education
             </p>
-            <div className="mt-3 divide-y divide-[#23262D] border-y border-[#23262D]">
+            <div className="mt-3 divide-y divide-[#1C1E24] border-y border-[#1C1E24]">
               {MILESTONES.map((item) => (
                 <div
                   key={item.title}
                   className="flex flex-col justify-between gap-1 py-3.5 sm:flex-row sm:items-center sm:gap-4"
                 >
                   <div>
-                    <h3 className="text-sm font-semibold text-[#F4F3EF]">
+                    <h3 className="text-sm font-semibold text-[#F7F6F2]">
                       {item.title}
                     </h3>
                     <p className="text-xs text-[#B4B7BE]">{item.detail}</p>

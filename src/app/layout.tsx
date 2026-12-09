@@ -34,8 +34,8 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en" className="dark">
-      <body className="bg-[#0C0D0F] text-[#F4F3EF] antialiased selection:bg-[#D2B48C]/25 selection:text-[#F4F3EF]">
+    <html lang="en" className="dark" suppressHydrationWarning>
+      <body className="bg-[#050506] text-[#F7F6F2] antialiased selection:bg-[#D2B48C]/25 selection:text-[#F7F6F2]">
         {children}
       </body>
     </html>

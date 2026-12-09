@@ -62,30 +62,30 @@ export function ContactSection() {
   return (
     <section
       id="contact"
-      className="relative overflow-hidden border-t border-[#23262D] bg-[#0C0D0F] py-16 sm:py-20"
+      className="relative overflow-hidden border-t border-[#1C1E24] bg-[#050506] py-16 sm:py-20"
     >
       {show3D && (
         <Contact3DBoundary>
           <div
             aria-hidden="true"
-            className="pointer-events-none absolute inset-0 opacity-35 grayscale"
+            className="pointer-events-none absolute inset-0 opacity-60 grayscale-[80%]"
           >
             <WarpFieldBackground
               className="!h-full !w-full !bg-transparent"
               variant="streaks"
-              speed={0.6}
-              streakOpacity={0.22}
-              tileOpacity={0.14}
+              speed={0.65}
+              streakOpacity={0.34}
+              tileOpacity={0.2}
               saturation={0}
-              brightness={0.9}
+              brightness={1.05}
             />
-            <div className="absolute inset-0 bg-[#0C0D0F]/65" />
+            <div className="absolute inset-0 bg-[#050506]/45" />
           </div>
         </Contact3DBoundary>
       )}
 
       <div className="relative z-10 mx-auto max-w-6xl px-5 sm:px-6">
-        <div className="rounded-2xl border border-[#23262D] bg-[#14161A]/95 p-6 sm:p-10">
+        <div className="rounded-2xl border border-[#1C1E24] bg-[#0C0D10]/95 p-6 sm:p-10">
           <div className="grid gap-8 lg:grid-cols-2 lg:items-center">
             <div>
               <p className="text-xs font-medium text-[#D2B48C]">Contact</p>

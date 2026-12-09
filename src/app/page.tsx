@@ -7,12 +7,12 @@ import { ContactSection } from "@/components/ContactSection";
 
 export default function HomePage() {
   return (
-    <div className="min-h-screen bg-[#0C0D0F] text-[#F4F3EF]">
+    <div className="min-h-screen bg-[#050506] text-[#F7F6F2]">
       <Navbar />
       <main>
         <Hero />
         <ProjectsSection />
-        <section id="achievements" aria-labelledby="achievements-title" className="scroll-mt-16 border-t border-[#23262D] py-14 sm:py-20">
+        <section id="achievements" aria-labelledby="achievements-title" className="scroll-mt-16 border-t border-[#1C1E24] py-14 sm:py-20">
           <div className="mx-auto max-w-6xl px-5 sm:px-6">
             <h2 id="achievements-title" className="mb-7 text-3xl font-semibold tracking-tight sm:text-4xl">Selected achievements</h2>
             <ul className="divide-y divide-[#303239] border-y border-[#303239]">

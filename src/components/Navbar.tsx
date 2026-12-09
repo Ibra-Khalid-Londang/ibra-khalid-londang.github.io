@@ -1,6 +1,7 @@
 "use client";
 
 import { useState, useEffect } from "react";
+import { motion, useScroll, useSpring, useReducedMotion } from "framer-motion";
 import { Menu, X, FileText, ArrowUpRight } from "lucide-react";
 import { PROFILE } from "@/data/portfolio";
 
@@ -14,6 +15,13 @@ const NAV_LINKS = [
 export function Navbar() {
   const [scrolled, setScrolled] = useState(false);
   const [mobileOpen, setMobileOpen] = useState(false);
+  const shouldReduceMotion = useReducedMotion();
+  const { scrollYProgress } = useScroll();
+  const progressScale = useSpring(scrollYProgress, {
+    stiffness: 220,
+    damping: 30,
+    restDelta: 0.001,
+  });
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 20);
@@ -25,8 +33,8 @@ export function Navbar() {
     <header
       className={`fixed inset-x-0 top-0 z-50 transition-colors duration-200 ${
         scrolled
-          ? "border-b border-[#23262D] bg-[#0C0D0F]/95"
-          : "border-b border-transparent bg-[#0C0D0F]/70"
+          ? "border-b border-[#1C1E24] bg-[#050506]/95"
+          : "border-b border-transparent bg-[#050506]/70"
       }`}
     >
       <div className="mx-auto flex h-16 max-w-6xl items-center justify-between px-5 sm:px-6">
@@ -101,7 +109,7 @@ export function Navbar() {
       </div>
 
       {mobileOpen && (
-        <div className="border-b border-[#23262D] bg-[#0C0D0F] px-5 pb-6 pt-3 md:hidden">
+        <div className="border-b border-[#1C1E24] bg-[#050506] px-5 pb-6 pt-3 md:hidden">
           <nav aria-label="Mobile navigation" className="flex flex-col gap-1">
             {NAV_LINKS.map((link) => (
               <a
@@ -145,6 +153,11 @@ export function Navbar() {
           </nav>
         </div>
       )}
+      <motion.div
+        aria-hidden="true"
+        style={{ scaleX: shouldReduceMotion ? scrollYProgress : progressScale }}
+        className="pointer-events-none absolute inset-x-0 bottom-0 h-[2px] origin-left bg-[#D2B48C]"
+      />
     </header>
   );
 }
