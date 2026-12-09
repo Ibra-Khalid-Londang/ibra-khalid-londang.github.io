@@ -1,0 +1,43 @@
+import type { Metadata } from "next";
+import "@designcodeio/threeui/style.css";
+import "./globals.css";
+
+export const metadata: Metadata = {
+  title: "Ibra Khalid Londang | Software Developer Portfolio",
+  description:
+    "Software Developer and Informatics Engineering student at State Polytechnic of Lhokseumawe building web, mobile, and computer vision applications with Next.js, Laravel, Flutter, Supabase, and Python.",
+  keywords: [
+    "Ibra Khalid Londang",
+    "Software Developer",
+    "Next.js",
+    "Laravel",
+    "Flutter",
+    "Computer Vision",
+    "Portfolio",
+    "Three.js",
+  ],
+  authors: [{ name: "Ibra Khalid Londang" }],
+  openGraph: {
+    title: "Ibra Khalid Londang | Software Developer",
+    description:
+      "Full-stack web, mobile, and computer vision portfolio. Top 10 National Finalist at Play IT! PLUS Hackathon Deeptech 2026.",
+    url: "https://ibra-khalid-londang.github.io",
+    siteName: "Ibra Khalid Londang Portfolio",
+    locale: "en_US",
+    type: "website",
+  },
+};
+
+export default function RootLayout({
+  children,
+}: Readonly<{
+  children: React.ReactNode;
+}>) {
+  return (
+    <html lang="en" className="dark">
+      <body className="bg-[#0C0D0F] text-[#F4F3EF] antialiased selection:bg-[#D2B48C]/25 selection:text-[#F4F3EF]">
+        {children}
+      </body>
+    </html>
+  );
+}
