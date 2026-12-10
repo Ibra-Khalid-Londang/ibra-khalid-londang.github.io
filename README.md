@@ -88,5 +88,5 @@ Every push to the `main` branch triggers `.github/workflows/deploy.yml`, which r
 
 - **Website:** [ibrakhalid.dev](https://ibrakhalid.dev)
 - **LinkedIn:** [linkedin.com/in/ibra-khalid-londang](https://linkedin.com/in/ibra-khalid-londang)
-- **GitHub:** [github.com/ibra-khalid-londang](https://github.com/ibra-khalid-londang)
-- **Email:** `ibrakhalidlondang06@gmail.com`
+- **GitHub:** [github.com/Ibra-Khalid-Londang](https://github.com/Ibra-Khalid-Londang)
+- **Email:** `ibrakhalid.dev@gmail.com`

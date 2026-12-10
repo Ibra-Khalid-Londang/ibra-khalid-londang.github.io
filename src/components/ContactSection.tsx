@@ -147,13 +147,6 @@ export function ContactSection() {
               </div>
 
               <div className="flex flex-wrap items-center justify-between gap-2 py-3.5">
-                <span className="text-xs text-[#8C919B]">Phone</span>
-                <span className="font-mono text-xs text-[#F4F3EF] sm:text-sm">
-                  {PROFILE.phone}
-                </span>
-              </div>
-
-              <div className="flex flex-wrap items-center justify-between gap-2 py-3.5">
                 <span className="text-xs text-[#8C919B]">Location</span>
                 <span className="text-xs text-[#F4F3EF] sm:text-sm">
                   {PROFILE.location}

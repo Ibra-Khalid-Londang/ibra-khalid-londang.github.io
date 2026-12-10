@@ -15,11 +15,11 @@ import { InteractiveDisplayTitle } from "./InteractiveDisplayTitle";
 
 const MARQUEE_ITEMS = [
   "WEB DEVELOPMENT",
+  "AI & MACHINE LEARNING",
   "COMPUTER VISION",
   "MOBILE APPS",
   "FULL-STACK ENGINEERING",
-  "UI PROTOTYPING",
-  "3D WEB INTERFACES",
+  "PRODUCT UI/UX",
 ];
 
 export function Hero() {
@@ -100,7 +100,7 @@ export function Hero() {
           id="hero-portrait"
           className="relative col-start-2 row-start-1 flex items-center justify-center md:min-h-[460px]"
         >
-          {isDesktop && <Hero3D />}
+          <Hero3D />
 
           {/* Subtle warm obsidian studio rim backdrop behind the cutout */}
           <div

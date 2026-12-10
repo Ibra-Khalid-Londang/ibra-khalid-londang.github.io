@@ -93,9 +93,9 @@ export function AboutHighlights() {
               Tools I build with
             </h2>
             <p className="mt-2.5 text-sm leading-relaxed text-[#B4B7BE]">
-              I use Laravel and MySQL for catalogs and order tracking, Flutter for mobile apps,
-              and Python for webcam-based hand recognition. My security coursework also covers
-              network traffic, web applications and cloud permissions.
+              I build full-stack web apps with Laravel, Next.js, and SQL databases,
+              cross-platform mobile apps with Flutter, and AI, machine learning, and
+              computer vision workflows in Python, alongside UI/UX design and cybersecurity labs.
             </p>
 
             <div

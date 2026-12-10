@@ -198,6 +198,13 @@ function ThreePortraitStage() {
       targetPtrY = (e.clientY / Math.max(1, window.innerHeight) - 0.5) * 2;
     };
 
+    const handleTouchMove = (e: TouchEvent) => {
+      const touch = e.touches[0];
+      if (!touch) return;
+      targetPtrX = (touch.clientX / Math.max(1, window.innerWidth) - 0.5) * 2;
+      targetPtrY = (touch.clientY / Math.max(1, window.innerHeight) - 0.5) * 2;
+    };
+
     const handleScroll = () => {
       scrollFactor = Math.min(1.5, Math.max(0, window.scrollY / Math.max(1, window.innerHeight)));
     };
@@ -206,16 +213,26 @@ function ThreePortraitStage() {
       const rect = container.getBoundingClientRect();
       const width = Math.max(1, rect.width);
       const height = Math.max(1, rect.height);
-      camera.aspect = width / height;
+      const aspect = width / height;
+      camera.aspect = aspect;
       camera.updateProjectionMatrix();
       renderer.setSize(width, height, false);
 
-      // Keep gyroscope compact and centered directly behind the portrait
-      baseScale = width < 420 ? 0.72 : 0.82;
-      camera.position.z = width < 420 ? 8.6 : 8.0;
+      // Keep gyroscope compact, crisp, and centered directly behind the portrait on mobile & desktop
+      if (width < 260) {
+        baseScale = Math.min(0.62, Math.max(0.46, aspect * 0.72));
+        camera.position.z = 8.4;
+      } else if (width < 420) {
+        baseScale = 0.72;
+        camera.position.z = 8.6;
+      } else {
+        baseScale = 0.82;
+        camera.position.z = 8.0;
+      }
     };
 
     window.addEventListener("pointermove", handlePointerMove, { passive: true });
+    window.addEventListener("touchmove", handleTouchMove, { passive: true });
     window.addEventListener("scroll", handleScroll, { passive: true });
     const resizeObs = new ResizeObserver(handleResize);
     resizeObs.observe(container);
@@ -246,11 +263,15 @@ function ThreePortraitStage() {
         r.group.rotation.x += r.speed * 16 * dt;
       });
 
+      // Gentle autonomous 3D sway so the gyroscope feels alive even without a mouse on mobile
+      const autoSwayY = Math.sin(elapsed * 0.55) * 0.16;
+      const autoSwayX = Math.cos(elapsed * 0.42) * 0.1;
+
       root.position.x = ptrX * 0.22;
-      root.position.y = -0.1 - ptrY * 0.16;
-      root.rotation.y = ptrX * 0.3 + scrollFactor * 0.75;
-      root.rotation.x = ptrY * 0.2 + scrollFactor * 0.35;
-      root.scale.setScalar(baseScale + Math.sin(elapsed * 1.15) * 0.02);
+      root.position.y = -0.06 - ptrY * 0.16;
+      root.rotation.y = autoSwayY + ptrX * 0.3 + scrollFactor * 0.75;
+      root.rotation.x = autoSwayX + ptrY * 0.2 + scrollFactor * 0.35;
+      root.scale.setScalar(baseScale + Math.sin(elapsed * 1.15) * 0.024);
 
       renderer.render(scene, camera);
 
@@ -286,6 +307,7 @@ function ThreePortraitStage() {
     return () => {
       if (rafId) cancelAnimationFrame(rafId);
       window.removeEventListener("pointermove", handlePointerMove);
+      window.removeEventListener("touchmove", handleTouchMove);
       window.removeEventListener("scroll", handleScroll);
       document.removeEventListener("visibilitychange", handleVisibility);
       resizeObs.disconnect();
@@ -300,7 +322,7 @@ function ThreePortraitStage() {
     <div
       ref={containerRef}
       aria-hidden="true"
-      className="pointer-events-none absolute -inset-x-6 -inset-y-8 overflow-hidden opacity-85 [mask-image:radial-gradient(ellipse_at_center,black_40%,transparent_76%)] [-webkit-mask-image:radial-gradient(ellipse_at_center,black_40%,transparent_76%)]"
+      className="pointer-events-none absolute -inset-x-3 -inset-y-5 overflow-hidden opacity-90 [mask-image:radial-gradient(ellipse_at_center,black_42%,transparent_76%)] [-webkit-mask-image:radial-gradient(ellipse_at_center,black_42%,transparent_76%)] md:-inset-x-6 md:-inset-y-8 md:opacity-85"
     >
       <canvas ref={canvasRef} className="block h-full w-full" />
     </div>

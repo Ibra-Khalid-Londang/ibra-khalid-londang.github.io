@@ -5,16 +5,18 @@ import "./globals.css";
 export const metadata: Metadata = {
   title: "Ibra Khalid Londang | Software Developer Portfolio",
   description:
-    "Software Developer and Informatics Engineering student at State Polytechnic of Lhokseumawe building web, mobile, and computer vision applications with Next.js, Laravel, Flutter, Supabase, and Python.",
+    "Software Developer and Informatics Engineering student at Politeknik Negeri Lhokseumawe building web and mobile applications, with a focus on AI, machine learning, computer vision, and UI/UX design.",
   keywords: [
     "Ibra Khalid Londang",
     "Software Developer",
     "Next.js",
     "Laravel",
     "Flutter",
+    "AI",
+    "Machine Learning",
     "Computer Vision",
+    "UI/UX",
     "Portfolio",
-    "Three.js",
   ],
   authors: [{ name: "Ibra Khalid Londang" }],
   openGraph: {

@@ -53,14 +53,14 @@ export const PROFILE = {
   role: "Software Developer",
   status: "Available for Freelance",
   location: "Lhokseumawe, Aceh, Indonesia",
-  email: "ibrakhalidlondang06@gmail.com",
-  phone: "+62 852-6272-5650",
-  github: "https://github.com/ibra-khalid-londang",
+  email: "ibrakhalid.dev@gmail.com",
+  github: "https://github.com/Ibra-Khalid-Londang",
   linkedin: "https://linkedin.com/in/ibra-khalid-londang",
   website: "https://ibrakhalid.dev",
   cvPath: "/CV_Ibra_Khalid_Londang.pdf",
   portraitPath: "/ibra-portrait.webp",
-  headline: "I build web catalogs, mobile apps and computer vision tools. My work ranges from tracking affiliate clicks to recognizing hand gestures.",
+  headline:
+    "Informatics Engineering student building full-stack web and mobile apps, with a strong interest in AI, machine learning, computer vision, and product UI/UX.",
   summary:
     "I study Informatics Engineering at Politeknik Negeri Lhokseumawe and build web, mobile and computer vision applications. I lead KOMIT’s education division. My team reached the Health track Top 10 at the Play IT! PLUS Hackathon Deeptech 2026.",
   stats: [
