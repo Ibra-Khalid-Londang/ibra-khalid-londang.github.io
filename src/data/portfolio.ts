@@ -1,13 +1,17 @@
+type ProjectCategory = "Web & Mobile" | "AI & Vision" | "UI/UX & Product" | "Infrastructure" | "Cybersecurity";
+
 export interface ProjectItem {
   id: string;
   title: string;
   subtitle: string;
   period: string;
-  category: "Web & Mobile" | "AI & Vision" | "UI/UX & Product" | "Infrastructure";
+  category: ProjectCategory;
+  secondaryCategory?: ProjectCategory;
   scope: string;
   summary: string;
   highlights: string[];
   metrics?: string[];
+  languages: string[];
   stack: string[];
   repoUrl?: string;
   liveUrl?: string;
@@ -24,16 +28,18 @@ export interface ExperienceItem {
   organization: string;
   location: string;
   period: string;
-  type: "Work" | "Leadership";
+  type: "Work" | "Organization";
   bullets: string[];
+  details: string[];
 }
 
 export interface AchievementItem {
-  evidenceId: "farmasight" | "adapter" | "english-learning";
+  evidenceId: "farmasight" | "adapter" | "english-learning" | "cekdulu" | "sentra" | "chelution-pkm";
   title: string;
-  category: "Competition" | "Publication" | "Research";
+  category: "Competition" | "Publication" | "Research" | "Campus funding";
   date: string;
   description: string;
+  status?: string;
 }
 
 export interface SkillGroup {
@@ -48,20 +54,20 @@ export const PROFILE = {
   status: "Available for Freelance",
   location: "Lhokseumawe, Aceh, Indonesia",
   email: "ibrakhalidlondang06@gmail.com",
-  phone: "+62 822-7656-4469",
+  phone: "+62 852-6272-5650",
   github: "https://github.com/ibra-khalid-londang",
   linkedin: "https://linkedin.com/in/ibra-khalid-londang",
   website: "https://ibrakhalid.dev",
   cvPath: "/CV_Ibra_Khalid_Londang.pdf",
   portraitPath: "/ibra-portrait.webp",
-  headline: "I build web and mobile apps and train computer vision models to recognize hand gestures.",
+  headline: "I build web catalogs, mobile apps and computer vision tools. My work ranges from tracking affiliate clicks to recognizing hand gestures.",
   summary:
-    "Informatics Engineering student (5th semester) at State Polytechnic of Lhokseumawe building full-stack web and mobile apps with Laravel, Next.js, Flutter, and Supabase, alongside computer vision systems in Python. Health track Top 10 finalist at Play IT! PLUS Hackathon Deeptech 2026, software house team member, and Head of Education at KOMIT.",
+    "I study Informatics Engineering at Politeknik Negeri Lhokseumawe and build web, mobile and computer vision applications. I lead KOMIT’s education division. My team reached the Health track Top 10 at the Play IT! PLUS Hackathon Deeptech 2026.",
   stats: [
     { label: "Experience", value: "1+ Year" },
     { label: "Hackathon Health Track", value: "Top 10" },
     { label: "Published Book", value: "1 Title" },
-    { label: "Core Projects", value: "7+" },
+    { label: "Portfolio Projects", value: "11" },
   ],
 };
 
@@ -79,7 +85,8 @@ export const PROJECTS: ProjectItem[] = [
       "Built a web photobooth with camera controls, selectable photo layouts, and vintage frames.",
       "Implemented a private per-user gallery to save, open, and delete photos and Live Photo clips using Supabase Auth and Storage.",
     ],
-    stack: ["Next.js", "TypeScript", "Supabase Auth", "Supabase Storage"],
+    languages: ["TypeScript"],
+    stack: ["Next.js", "React", "Supabase Auth", "Supabase Storage", "IndexedDB", "Playwright", "Netlify"],
     liveUrl: "https://lumabooth-studio.netlify.app/",
     image: "/projects/lumabooth-strip.webp",
     imageAlt:
@@ -102,7 +109,8 @@ export const PROJECTS: ProjectItem[] = [
       "Added per-user webcam calibration that raised static-pose accuracy from 62.5% to 100% (24/24) in a single-user test session.",
     ],
     metrics: ["97.73% Test Accuracy (86/88)", "62.5% to 100% Per-User Calibration"],
-    stack: ["Python", "MediaPipe", "SVM", "Computer Vision"],
+    languages: ["Python"],
+    stack: ["MediaPipe", "OpenCV", "NumPy", "scikit-learn", "SVM"],
     caseStudyUrl: "/projects/gestura/",
     image: "/projects/gestura-recognition.webp",
     imageAlt:
@@ -113,21 +121,46 @@ export const PROJECTS: ProjectItem[] = [
   {
     id: "farmasight",
     title: "FarmaSight",
-    subtitle: "Medicine Stock Monitoring Prototype",
+    subtitle: "Medicine stock planning for pharmacy staff",
     period: "Oct 2026 - Nov 2026",
     category: "UI/UX & Product",
     scope: "Team Project, Health Track",
     summary:
-      "Helps clinic pharmacy staff spot medicines at risk of running out and review a suggested reorder using simulated stock data.",
+      "I wrote the proposal and designed a prototype for pharmacy staff to spot medicines running low and decide how much to reorder.",
     highlights: [
-      "Authored the competition proposal and designed an interactive UI prototype populated with simulated operational data.",
-      "Placed in the Health track Top 10 at Play IT! PLUS Hackathon Deeptech 2026 and advanced to the prototype stage.",
+      "Developed the idea with my team, wrote the competition proposal and designed the UI/UX prototype in Figma.",
+      "Our field visits yielded stock data for five medicines. The dashboard uses synthetic inventory to demonstrate the review process.",
     ],
     metrics: ["Health track Top 10"],
-    stack: ["UI/UX Design", "Prototyping", "Figma"],
+    languages: [],
+    stack: ["Figma", "UI/UX design", "Interactive prototyping"],
     previewUrl: "/achievements/farmasight-prototype.pdf",
-    image: "/projects/farmasight-workflow.webp",
-    imageAlt: "Two screens from the FarmaSight prototype showing how a stock alert leads to an action",
+    caseStudyUrl: "/projects/farmasight/",
+    image: "/projects/farmasight-cover.webp",
+    imageAlt: "FarmaSight’s demand chart and reorder controls for a simulated medicine order",
+    imageAspect: "landscape",
+    featured: true,
+  },
+  {
+    id: "motocare",
+    title: "MotoCare",
+    subtitle: "Motorcycle Care & Roadside Assistance",
+    period: "Nov – Dec 2026",
+    category: "Web & Mobile",
+    secondaryCategory: "UI/UX & Product",
+    scope: "Team project · Product concept and UI/UX design",
+    summary:
+      "A Flutter app for riders in Lhokseumawe and North Aceh to request a mechanic and keep track of motorcycle maintenance. I helped shape the idea and designed the rider experience.",
+    highlights: [
+      "Shaped the product concept and designed the mobile interface and rider flows in Figma.",
+      "Designed the journey from describing a breakdown and confirming a pickup point to following the mechanic’s progress.",
+      "Grouped vehicle records, service costs and reminders around each motorcycle, with workshops and tutorials accessible from home.",
+    ],
+    languages: ["Dart"],
+    stack: ["Flutter", "Figma", "Supabase", "flutter_map"],
+    caseStudyUrl: "/projects/motocare/",
+    image: "/projects/motocare-cover.webp",
+    imageAlt: "MotoCare’s Flutter home screen beside a close-up of the simulated mechanic route",
     imageAspect: "landscape",
     featured: true,
   },
@@ -144,58 +177,92 @@ export const PROJECTS: ProjectItem[] = [
       "Developed a username-based chat application with account registration, login, and password recovery powered by Supabase Auth.",
       "Structured responsive mobile chat views and authentication state management in Dart and Flutter.",
     ],
-    stack: ["Flutter", "Dart", "Supabase Auth"],
+    languages: ["Dart"],
+    stack: ["Flutter", "Supabase Auth", "Supabase Flutter", "Flutter Test"],
     image: "/projects/ruangkita.jpg",
     imageAlt: "RuangKita Flutter mobile chat application welcome screen",
     imageAspect: "portrait",
     featured: true,
   },
   {
-    id: "pilihanku-laundry",
-    title: "Rekomendasi PilihanKu & Laundry System",
-    subtitle: "Full-Stack Laravel Web Applications",
-    period: "Nov 2025 - Dec 2025",
+    id: "pilihanku",
+    title: "PilihanKu",
+    subtitle: "Affiliate catalog & link management",
+    period: "Sep – Dec 2025",
     category: "Web & Mobile",
-    scope: "Web Development",
-    summary:
-      "Two end-to-end Laravel web applications covering affiliate link management and operational laundry tracking.",
+    scope: "Individual web project",
+    summary: "One catalog link for an affiliate’s recommendations, with Shopee click tracking, link review reminders and PDF reports.",
     highlights: [
-      "Built Rekomendasi PilihanKu, an end-to-end affiliate link management web application.",
-      "Developed a Laundry Management System with an interactive front end for order and workflow tracking.",
+      "Built a searchable catalog of 51 demo products in six categories.",
+      "Tracked outbound clicks and surfaced monthly product rankings and links due for review.",
     ],
-    stack: ["PHP", "Laravel", "SQLite", "Tailwind CSS"],
+    metrics: ["51 demo products · 6 categories"],
+    languages: ["PHP", "JavaScript"],
+    stack: ["Laravel 12", "MySQL", "Eloquent ORM", "Blade", "HTML", "CSS", "Tailwind CSS 3", "Alpine.js", "SVG", "Dompdf", "Laragon", "Composer", "npm", "Vite", "PHPUnit", "Playwright"],
+    caseStudyUrl: "/projects/pilihanku/",
+    image: "/projects/pilihanku-cover.webp",
+    imageAlt: "PilihanKu’s public product catalog and the mobile affiliate dashboard",
+    imageAspect: "landscape",
     featured: true,
   },
   {
-    id: "motocare",
-    title: "MotoCare",
-    subtitle: "Auto Repair Service App Prototype",
-    period: "Nov 2026 - Present",
-    category: "UI/UX & Product",
-    scope: "Team Project",
+    id: "laundry",
+    title: "LaundryKita",
+    subtitle: "Laundry pickup & counter operations",
+    period: "Sep – Dec 2025",
+    category: "Web & Mobile",
+    scope: "Web Development",
     summary:
-      "Service marketplace prototype connecting vehicle owners with mechanics across customer, mechanic, and admin flows.",
+      "A laundry pickup service for the area around Politeknik Negeri Lhokseumawe. One order number follows the laundry from the customer’s pickup request to the printed receipt.",
     highlights: [
-      "Designed the product concept and UI flows for customer booking, mechanic dispatch, and admin management.",
-      "Created simulated service tracking screens in Figma.",
+      "Customers see their pickup fee before booking. Staff enter the weight or item count to calculate the final bill.",
+      "Staff track washing and payment separately, review transfer receipts and export monthly totals for laundry services and pickup fees.",
     ],
-    stack: ["Figma", "UI/UX Design", "Prototyping"],
+    languages: ["PHP", "JavaScript", "HTML", "CSS", "SQL"],
+    stack: ["Laravel 13", "Blade", "Eloquent ORM", "Tailwind CSS 3", "Vite", "MySQL", "SQLite", "Dompdf", "Laragon", "Composer", "npm", "PHPUnit", "Playwright"],
+    caseStudyUrl: "/projects/laundrykita/",
+    image: "/projects/laundrykita-cover.webp",
+    imageAlt: "LaundryKita’s customer service menu beside the staff dashboard on a phone",
+    imageAspect: "landscape",
+    featured: true,
+  },
+  {
+    id: "ethical-hacking-labs",
+    title: "Ethical Hacking Labs",
+    subtitle: "Cybersecurity coursework",
+    period: "Sep – Nov 2026",
+    category: "Cybersecurity",
+    scope: "Academic practicals",
+    summary: "I completed 19 security modules and selected four lab results covering malware, web applications, IoT and cloud access.",
+    highlights: ["Documented the tools and topics for all 19 modules.", "Selected four screenshots from my practical reports."],
+    metrics: ["19 practical modules"],
+    languages: [],
+    stack: ["Bettercap", "Metasploit", "sqlmap", "Docker", "AWS CLI", "OpenSSL"],
+    caseStudyUrl: "/projects/ethical-hacking-labs/",
+    image: "/projects/security-labs-cover.webp",
+    imageAlt: "Ethical hacking lab notes with a cropped cloud challenge completion message",
+    imageAspect: "landscape",
     featured: true,
   },
   {
     id: "multi-server-infra",
-    title: "Multi-Server Infrastructure Deployment",
-    subtitle: "Windows & Ubuntu Server Virtualization",
+    title: "Multi-Server Administration Lab",
+    subtitle: "Windows Server, Ubuntu Server & a Windows client",
     period: "Apr 2026 - Jun 2026",
     category: "Infrastructure",
-    scope: "Systems & Network Engineering",
+    scope: "Individual systems administration coursework",
     summary:
-      "Virtualized network and web hosting infrastructure running Windows Server and Ubuntu Server on VMware.",
+      "I configured a Windows domain and hosted a Laravel application on Ubuntu in a series of individual labs.",
     highlights: [
-      "Configured Windows Server with Active Directory, DNS, DHCP, DFS, and IIS for client-server connectivity.",
-      "Deployed Ubuntu Server with Apache/Nginx, Laravel production hosting, and SSL/TLS encryption.",
+      "Administered directory, network, file and web services on Windows and hosted a Laravel application with SQLite on Ubuntu.",
+      "Completed the practical work individually. DigiSix shared the presentation, with members covering different modules.",
     ],
-    stack: ["VMware", "Windows Server", "Ubuntu Server", "Apache/Nginx", "SSL/TLS"],
+    languages: ["PowerShell", "PHP"],
+    stack: ["Windows Server", "Ubuntu Server", "Active Directory", "VMware Workstation", "VirtualBox", "IIS", "Apache", "Nginx", "Laravel", "SQLite", "OpenSSH"],
+    caseStudyUrl: "/projects/multi-server-infra/",
+    image: "/projects/sysadmin-cover.webp",
+    imageAlt: "A Windows PowerShell firewall rule and the DigiSix lab website open in a virtual client",
+    imageAspect: "landscape",
     featured: true,
   },
   {
@@ -210,7 +277,8 @@ export const PROJECTS: ProjectItem[] = [
     highlights: [
       "Modeled core clinical and administrative modules as part of a software engineering team.",
     ],
-    stack: ["UML System Design", "Software Engineering"],
+    languages: [],
+    stack: ["UML", "Use case diagrams", "Class diagrams", "Sequence diagrams", "Activity diagrams"],
     featured: false,
   },
   {
@@ -225,113 +293,95 @@ export const PROJECTS: ProjectItem[] = [
     highlights: [
       "Integrated Arduino sensor sweeps with a Processing radar interface for live distance plotting.",
     ],
-    stack: ["Arduino", "Processing", "Embedded Systems"],
+    languages: ["C++", "Java (Processing)"],
+    stack: ["Arduino", "Processing", "Serial communication"],
     featured: false,
   },
 ];
 
 export const SKILL_GROUPS: SkillGroup[] = [
-  {
-    category: "Languages",
-    items: ["PHP", "Python", "Java", "JavaScript", "TypeScript", "Dart"],
-  },
-  {
-    category: "Frameworks & UI",
-    items: ["Laravel", "Next.js", "Flutter", "Tailwind CSS", "React"],
-  },
-  {
-    category: "Backend & Data",
-    items: ["Supabase Auth", "Supabase Storage", "SQLite"],
-  },
-  {
-    category: "AI & Computer Vision",
-    items: ["Computer Vision", "Machine Learning", "MediaPipe", "SVM"],
-  },
-  {
-    category: "Design & Modeling",
-    items: ["Figma", "UI/UX Design", "Prototyping", "UML System Design"],
-  },
-  {
-    category: "Infrastructure & Tools",
-    items: [
-      "Ubuntu Server (Apache/Nginx, SSL/TLS)",
-      "Windows Server (AD, DNS, DHCP, DFS, IIS)",
-      "VMware",
-      "Git",
-      "Arduino",
-      "Processing",
-    ],
-  },
+  { category: "Languages", items: ["PHP", "JavaScript", "SQL", "TypeScript", "Python", "Dart", "Java", "C++", "PowerShell"] },
+  { category: "Web & mobile", items: ["Laravel", "Blade", "HTML", "CSS", "Tailwind CSS", "Alpine.js", "SVG", "React", "Next.js", "Flutter", "flutter_map"] },
+  { category: "Data & reporting", items: ["MySQL", "Eloquent ORM", "SQLite", "Supabase Auth", "Supabase Storage", "IndexedDB", "Dompdf"] },
+  { category: "Vision & hardware", items: ["MediaPipe", "OpenCV", "NumPy", "scikit-learn", "SVM", "Arduino", "Processing"] },
+  { category: "Design", items: ["Figma", "UI/UX design", "Interactive prototyping", "UML"] },
+  { category: "Infrastructure", items: ["VMware Workstation", "VirtualBox", "Windows Server", "Active Directory", "IIS", "Ubuntu Server", "Apache", "Nginx", "OpenSSH", "Netlify"] },
+  { category: "Development & testing", items: ["Git", "Laragon", "Composer", "npm", "Vite", "PHPUnit", "Playwright", "Flutter Test"] },
+  { category: "Cybersecurity", items: ["Zenmap", "DNSRecon", "Nikto", "Metasploit", "Bettercap", "Docker", "DVWA", "sqlmap", "AWS CLI", "Hashcat", "John the Ripper", "OpenSSL"] },
 ];
 
 export const EXPERIENCES: ExperienceItem[] = [
   {
-    role: "Team Member",
-    organization: "Chelution (Software House)",
-    location: "Lhokseumawe, Aceh",
-    period: "Oct 2026 - Present",
-    type: "Work",
-    bullets: [
-      "Collaborating on establishing a digital agency delivering website and application development services for local MSMEs.",
-      "Co-authored a Student Creativity Program (PKM) proposal for national funding to support the startup's services.",
-    ],
-  },
-  {
-    role: "Intern, Data and Operational Support",
-    organization: "PT Pelabuhan Indonesia (Persero), Pelindo",
+    role: "Data and Operations Support Intern",
+    organization: "PT Pelabuhan Indonesia (Persero)",
     location: "Pangkalan Susu, North Sumatra",
-    period: "Jan 2023 - Apr 2023",
+    period: "Jan – Apr 2023",
     type: "Work",
-    bullets: [
-      "Assisted the logistics team by managing and documenting port operational data during Vocational High School internship.",
+    bullets: ["I helped the logistics team document port operations during my vocational school internship."],
+    details: [
+      "Assisted the logistics team at Pelindo Pangkalan Susu, North Sumatra in managing and documenting daily port operational data.",
+      "Maintained structured operational logs and administrative records to keep port activity documentation accurate and traceable.",
+      "Collaborated with logistics staff to verify data entries and support routine operational reporting during the vocational high school internship.",
     ],
   },
   {
-    role: "Head of Education Division",
+    role: "Head of Education",
     organization: "Komunitas Mahasiswa IT (KOMIT)",
     location: "Lhokseumawe, Aceh",
-    period: "May 2026 - Present",
-    type: "Leadership",
+    period: "May 2026 – present",
+    type: "Organization",
     bullets: [
-      "Lead study classes, project mentoring, and tech talks focused on career development and internship readiness.",
-      "Organized the 'From Hello World to Hired' tech internship readiness webinar (Feb - Apr 2026), planning the rundown and supporting moderators.",
+      "I run study sessions, mentor student projects and organize talks on preparing for internships.",
+    ],
+    details: [
+      "Organize structured technical study classes to help campus IT members strengthen practical programming and software development skills.",
+      "Mentor student project teams on architecture, debugging, and shipping portfolio-ready web and mobile applications.",
+      "Coordinate career and internship-readiness programs; previously planned the rundown and supported moderators for the 'From Hello World to Hired' webinar (Feb – Apr 2026).",
     ],
   },
   {
     role: "Education Division Board Member",
     organization: "Improving English Club of Polytechnic (IECLOP)",
     location: "Lhokseumawe, Aceh",
-    period: "May 2025 - Present",
-    type: "Leadership",
+    period: "May 2025 – present",
+    type: "Organization",
     bullets: [
-      "Person-in-Charge of the 'Special Class' program, scouting and coordinating guest speakers.",
-      "Led the Grand Deliberation (Musyawarah Besar) in Dec 2025 as Presidium 1 (Chief Presiding Officer), managing parliamentary procedure and conflict resolution.",
+      "I coordinate guest speakers for the club’s Special Class program.",
+    ],
+    details: [
+      "Coordinate and liaise with guest speakers for the club’s Special Class program to support practical English learning for members.",
+      "Chaired the Grand Deliberation (Musyawarah Besar) in December 2025 as Presidium I (Chief Presiding Officer), overseeing parliamentary procedure and resolution discussions.",
     ],
   },
   {
     role: "Member, Student Welfare Division",
     organization: "HIMATIK (Himpunan Mahasiswa Teknologi Informasi dan Komputer)",
     location: "Lhokseumawe, Aceh",
-    period: "Jun 2026 - Nov 2026",
-    type: "Leadership",
+    period: "Jun – Nov 2026",
+    type: "Organization",
     bullets: [
-      "Served as Master of Ceremony at the TIK Department Yudisium ceremony (Sep 2026), hosting and guiding the formal proceedings.",
+      "I hosted the department’s academic graduation ceremony in September 2026.",
+    ],
+    details: [
+      "Served as Master of Ceremony for the TIK Department Yudisium ceremony in September 2026, guiding the formal academic proceedings.",
+      "Supported student welfare programs and cross-division coordination within the Informatics and Computer Engineering student association.",
     ],
   },
 ];
 
 export const EDUCATION = {
-  institution: "State Polytechnic of Lhokseumawe (PNL)",
-  degree: "Bachelor of Applied Science, Informatics Engineering (5th Semester)",
+  institution: "Politeknik Negeri Lhokseumawe",
+  degree: "Informatics Engineering",
+  program: "Applied bachelor’s program (D4)",
   location: "Lhokseumawe, Aceh",
-  period: "Aug 2024 - Present",
+  period: "Aug 2024 – present",
   coursework: [
     "Object-Oriented Programming (Java)",
     "Data Structures",
     "Software Engineering",
     "Web Development",
     "Artificial Intelligence",
-    "Cyber Security",
+    "Cybersecurity",
     "System and Network Administration",
   ],
   languages: ["Indonesian (Native)", "English (Professional Working Proficiency)"],
@@ -342,15 +392,22 @@ export const ACHIEVEMENTS: AchievementItem[] = [
     evidenceId: "farmasight",
     title: "FarmaSight at Play IT! PLUS Hackathon Deeptech",
     category: "Competition",
-    date: "Oct - Nov 2026",
+    date: "Oct – Nov 2026",
     description:
-      "Our team advanced to the prototype stage as a Health track Top 10 finalist at Politeknik Negeri Malang.",
+      "Our team earned Top 10 finalist recognition at Politeknik Negeri Malang for our Health track entry. Our run ended at Stage 2.",
+  },
+  {
+    evidenceId: "chelution-pkm",
+    title: "Campus PKM funding for Chelution",
+    category: "Campus funding",
+    date: "2026",
+    description: "I proposed Chelution’s business for funding through the campus Student Creativity Program (PKM). The campus approved and disbursed the funds. The proposal is eligible for the 2027 national PKM selection.",
   },
   {
     evidenceId: "adapter",
     title: 'Book Author: "Desain Pattern ADAPTER: Pola Desain Perangkat Lunak"',
     category: "Publication",
-    date: "Jun 2026",
+    date: "2026",
     description:
       "Authored a technical book covering SOLID principles and structural design patterns implemented in Java.",
   },
@@ -361,5 +418,23 @@ export const ACHIEVEMENTS: AchievementItem[] = [
     date: "Jul 2026",
     description:
       "Co-authored a descriptive survey of 44 students about how they use TikTok for independent English learning.",
+  },
+  {
+    evidenceId: "cekdulu",
+    title: "CekDulu · National Student Essay Competition",
+    category: "Competition",
+    date: "DEFORKAFEST 2026",
+    description:
+      "I led Tim Disiplin Bot and co-wrote this essay with Amirullah and Imam Nawawi. Drawing on a survey of 53 people in Lhokseumawe and North Aceh, we proposed a WhatsApp service where people could check suspicious messages with AI and choose whether to ask a family member for help.",
+    status: "Team entry · No award · Certificate pending",
+  },
+  {
+    evidenceId: "sentra",
+    title: "SENTRA · UI/UX Design Competition",
+    category: "Competition",
+    date: "DEFORKAFEST 2026",
+    description:
+      "Campus activities at Politeknik Negeri Lhokseumawe can overlap with classes and lab sessions. For my individual entry, I designed a Figma prototype that lets students check for a clash before registering. Organizers use a companion web dashboard to move an event and notify participants of the new room.",
+    status: "Individual entry · No award · Certificate pending",
   },
 ];

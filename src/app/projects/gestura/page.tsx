@@ -1,3 +1,4 @@
+import { ProjectTechnologies } from "@/components/ProjectTechnologies";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { ArrowLeft } from "lucide-react";
@@ -118,6 +119,7 @@ export default function GesturaCaseStudy() {
             </p>
           </div>
         </section>
+        <ProjectTechnologies id="gestura" />
       </article>
     </main>
   );

@@ -10,6 +10,7 @@ import {
   useReducedMotion,
 } from "framer-motion";
 import { ArrowRight, ArrowUpRight, X, Check, Calendar, FolderGit2 } from "lucide-react";
+import { ProjectTechnologies } from "./ProjectTechnologies";
 import { PROJECTS, ProjectItem } from "@/data/portfolio";
 
 const CATEGORIES = [
@@ -18,6 +19,7 @@ const CATEGORIES = [
   "AI & Vision",
   "UI/UX & Product",
   "Infrastructure",
+  "Cybersecurity",
 ] as const;
 
 type CategoryFilter = (typeof CATEGORIES)[number];
@@ -195,7 +197,7 @@ function ProjectCard3D({
           className="relative z-10 mx-5 mt-5 space-y-3 border-t border-[#25272E] pt-3.5 pb-5"
         >
           <div className="flex flex-wrap gap-1.5">
-            {project.stack.slice(0, 3).map((tech) => (
+            {[...project.languages, ...project.stack].slice(0, 3).map((tech) => (
               <span
                 key={tech}
                 className="rounded border border-[#1C1E24] bg-[#050506] px-2 py-0.5 font-mono text-[11px] text-[#8C919B]"
@@ -211,7 +213,11 @@ function ProjectCard3D({
                 href={project.liveUrl ?? project.previewUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="btn-press inline-flex min-h-11 items-center gap-1 rounded-lg bg-[#F7F6F2] px-3 py-1.5 text-xs font-semibold text-[#050506] hover:bg-[#D2B48C]"
+                className={`btn-press inline-flex min-h-11 items-center gap-1 rounded-lg px-3 py-1.5 text-xs font-semibold ${
+                  project.caseStudyUrl && project.previewUrl
+                    ? "border border-[#323640] text-[#F7F6F2] hover:border-[#D2B48C]"
+                    : "bg-[#F7F6F2] text-[#050506] hover:bg-[#D2B48C]"
+                }`}
               >
                 {project.liveUrl ? "Try live demo" : "View prototype (PDF)"}
                 <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
@@ -262,7 +268,7 @@ export function ProjectsSection() {
   const filtered =
     filter === "All"
       ? PROJECTS
-      : PROJECTS.filter((project) => project.category === filter);
+      : PROJECTS.filter((project) => project.category === filter || project.secondaryCategory === filter);
   const previewCount = 3;
   const visible = expanded ? filtered : filtered.slice(0, previewCount);
 
@@ -348,20 +354,26 @@ export function ProjectsSection() {
           ))}
         </div>
 
-        {filtered.length > previewCount && (
+        {(filtered.length > previewCount || filter !== "All") && (
           <div className="mt-7 flex items-center justify-between border-t border-[#1C1E24] pt-4">
             <span aria-live="polite" className="text-sm text-[#8C919B]">
-              {visible.length} of {filtered.length} projects
+              {filter === "All"
+                ? expanded
+                  ? "Showing more projects"
+                  : `${visible.length} of other projects`
+                : `${visible.length} of ${filtered.length} ${filtered.length === 1 ? "project" : "projects"}`}
             </span>
-            <button
-              type="button"
-              aria-expanded={expanded}
-              aria-controls="project-grid"
-              onClick={() => setExpanded(!expanded)}
-              className="btn-press min-h-11 rounded-lg border border-[#323640] bg-[#0B0C0F] px-4 text-sm font-medium text-[#F7F6F2] hover:border-[#D2B48C]"
-            >
-              {expanded ? "Show less" : "Show more"}
-            </button>
+            {filtered.length > previewCount && (
+              <button
+                type="button"
+                aria-expanded={expanded}
+                aria-controls="project-grid"
+                onClick={() => setExpanded(!expanded)}
+                className="btn-press min-h-11 rounded-lg border border-[#323640] bg-[#0B0C0F] px-4 text-sm font-medium text-[#F7F6F2] hover:border-[#D2B48C]"
+              >
+                {expanded ? "Show less" : "Show more"}
+              </button>
+            )}
           </div>
         )}
       </div>
@@ -445,16 +457,7 @@ export function ProjectsSection() {
                 ))}
               </ul>
 
-              <div className="mt-5 flex flex-wrap gap-2">
-                {selected.stack.map((tech) => (
-                  <span
-                    key={tech}
-                    className="rounded-md border border-[#1C1E24] bg-[#050506] px-2.5 py-1 font-mono text-xs text-[#B4B7BE]"
-                  >
-                    {tech}
-                  </span>
-                ))}
-              </div>
+              <ProjectTechnologies id={selected.id} />
 
               {(selected.repoUrl || selected.liveUrl || selected.previewUrl) && (
                 <div className="mt-6 flex flex-wrap items-center justify-end gap-3 border-t border-[#1C1E24] pt-4">
