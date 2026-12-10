@@ -11,6 +11,8 @@ export interface ProjectItem {
   stack: string[];
   repoUrl?: string;
   liveUrl?: string;
+  caseStudyUrl?: string;
+  previewUrl?: string;
   image?: string;
   imageAlt?: string;
   imageAspect?: "landscape" | "portrait";
@@ -27,6 +29,7 @@ export interface ExperienceItem {
 }
 
 export interface AchievementItem {
+  evidenceId: "farmasight" | "adapter" | "english-learning";
   title: string;
   category: "Competition" | "Publication" | "Research";
   date: string;
@@ -50,13 +53,13 @@ export const PROFILE = {
   linkedin: "https://linkedin.com/in/ibra-khalid-londang",
   website: "https://ibrakhalid.dev",
   cvPath: "/CV_Ibra_Khalid_Londang.pdf",
-  portraitPath: "/ibra-portrait.png",
-  headline: "I build web and mobile applications and develop computer vision models for gesture recognition. I study Informatics Engineering at Politeknik Negeri Lhokseumawe.",
+  portraitPath: "/ibra-portrait.webp",
+  headline: "I build web and mobile apps and train computer vision models to recognize hand gestures.",
   summary:
-    "Informatics Engineering student (5th semester) at State Polytechnic of Lhokseumawe building full-stack web and mobile apps with Laravel, Next.js, Flutter, and Supabase, alongside computer vision systems in Python. Top 10 national finalist at Play IT! PLUS Hackathon Deeptech 2026, software house team member, and Head of Education at KOMIT.",
+    "Informatics Engineering student (5th semester) at State Polytechnic of Lhokseumawe building full-stack web and mobile apps with Laravel, Next.js, Flutter, and Supabase, alongside computer vision systems in Python. Health track Top 10 finalist at Play IT! PLUS Hackathon Deeptech 2026, software house team member, and Head of Education at KOMIT.",
   stats: [
     { label: "Experience", value: "1+ Year" },
-    { label: "National Hackathon", value: "Top 10" },
+    { label: "Hackathon Health Track", value: "Top 10" },
     { label: "Published Book", value: "1 Title" },
     { label: "Core Projects", value: "7+" },
   ],
@@ -71,16 +74,16 @@ export const PROJECTS: ProjectItem[] = [
     category: "Web & Mobile",
     scope: "Individual Project",
     summary:
-      "Browser photobooth studio featuring live camera controls, selectable multi-shot layouts, vintage frames, and private per-user cloud galleries.",
+      "Take a series of photos in your browser, choose a frame for the finished strip, and save it to a private gallery.",
     highlights: [
       "Built a web photobooth with camera controls, selectable photo layouts, and vintage frames.",
       "Implemented a private per-user gallery to save, open, and delete photos and Live Photo clips using Supabase Auth and Storage.",
     ],
     stack: ["Next.js", "TypeScript", "Supabase Auth", "Supabase Storage"],
     liveUrl: "https://lumabooth-studio.netlify.app/",
-    image: "/projects/lumabooth.jpg",
+    image: "/projects/lumabooth-strip.webp",
     imageAlt:
-      "LumaBooth web photobooth studio interface with camera preview and layout selector",
+      "Two LumaBooth photo strips with the Velvet Star and Peta Langit frames",
     imageAspect: "landscape",
     featured: true,
   },
@@ -92,17 +95,39 @@ export const PROJECTS: ProjectItem[] = [
     category: "AI & Vision",
     scope: "Team Project",
     summary:
-      "Real-time webcam American Sign Language (A to Z) recognizer combining MediaPipe hand landmarks with SVM static-pose and motion classification.",
+      "Recognizes the ASL alphabet through a webcam, reading still handshapes for 24 letters and following the hand’s movement for J and Z.",
     highlights: [
       "Built a webcam-based ASL alphabet (A to Z) recognizer feeding MediaPipe hand landmarks into a static-pose model for 24 letters and a separate motion model for J and Z.",
-      "Trained on 625 unique samples, evaluating SVM vs. MLP candidates and selecting SVM with 97.73% accuracy (86/88) on a held-out test set.",
+      "Evaluated the recognizer on 88 held-out samples from a dataset of 625. It recognized 79 of 81 static images and all seven J/Z clips, for 86 of 88 correct (97.73%).",
       "Added per-user webcam calibration that raised static-pose accuracy from 62.5% to 100% (24/24) in a single-user test session.",
     ],
     metrics: ["97.73% Test Accuracy (86/88)", "62.5% to 100% Per-User Calibration"],
     stack: ["Python", "MediaPipe", "SVM", "Computer Vision"],
-    image: "/projects/gestura.png",
+    caseStudyUrl: "/projects/gestura/",
+    image: "/projects/gestura-recognition.webp",
     imageAlt:
-      "Gestura ASL alphabet recognition desktop interface with A to Z sign guide and hidden camera preview",
+      "A hand forming the letter V, with 21 tracked landmarks and Gestura’s matching prediction",
+    imageAspect: "landscape",
+    featured: true,
+  },
+  {
+    id: "farmasight",
+    title: "FarmaSight",
+    subtitle: "Medicine Stock Monitoring Prototype",
+    period: "Oct 2026 - Nov 2026",
+    category: "UI/UX & Product",
+    scope: "Team Project, Health Track",
+    summary:
+      "Helps clinic pharmacy staff spot medicines at risk of running out and review a suggested reorder using simulated stock data.",
+    highlights: [
+      "Authored the competition proposal and designed an interactive UI prototype populated with simulated operational data.",
+      "Placed in the Health track Top 10 at Play IT! PLUS Hackathon Deeptech 2026 and advanced to the prototype stage.",
+    ],
+    metrics: ["Health track Top 10"],
+    stack: ["UI/UX Design", "Prototyping", "Figma"],
+    previewUrl: "/achievements/farmasight-prototype.pdf",
+    image: "/projects/farmasight-workflow.webp",
+    imageAlt: "Two screens from the FarmaSight prototype showing how a stock alert leads to an action",
     imageAspect: "landscape",
     featured: true,
   },
@@ -123,23 +148,6 @@ export const PROJECTS: ProjectItem[] = [
     image: "/projects/ruangkita.jpg",
     imageAlt: "RuangKita Flutter mobile chat application welcome screen",
     imageAspect: "portrait",
-    featured: true,
-  },
-  {
-    id: "farmasight",
-    title: "FarmaSight",
-    subtitle: "National Hackathon Competition Prototype",
-    period: "Oct 2026 - Nov 2026",
-    category: "UI/UX & Product",
-    scope: "Team Project, Top 10 National Finalist",
-    summary:
-      "Interactive product prototype and technical proposal designed for Stage 2 of Play IT! PLUS Hackathon Deeptech 2026.",
-    highlights: [
-      "Authored the competition proposal and designed an interactive UI prototype populated with simulated operational data.",
-      "Reached the Top 10 National Finalist stage at Play IT! PLUS Hackathon Deeptech 2026 hosted by Politeknik Negeri Malang.",
-    ],
-    metrics: ["Top 10 National Finalist (2026)"],
-    stack: ["UI/UX Design", "Prototyping", "Figma"],
     featured: true,
   },
   {
@@ -331,24 +339,27 @@ export const EDUCATION = {
 
 export const ACHIEVEMENTS: AchievementItem[] = [
   {
-    title: "Top 10 National Finalist: Play IT! PLUS Hackathon Deeptech",
+    evidenceId: "farmasight",
+    title: "FarmaSight at Play IT! PLUS Hackathon Deeptech",
     category: "Competition",
     date: "Oct - Nov 2026",
     description:
-      "Reached Stage 2 Top 10 nationally in the competition hosted by Politeknik Negeri Malang with the FarmaSight interactive prototype.",
+      "Our team advanced to the prototype stage as a Health track Top 10 finalist at Politeknik Negeri Malang.",
   },
   {
+    evidenceId: "adapter",
     title: 'Book Author: "Desain Pattern ADAPTER: Pola Desain Perangkat Lunak"',
     category: "Publication",
-    date: "Jul 2026",
+    date: "Jun 2026",
     description:
       "Authored a technical book covering SOLID principles and structural design patterns implemented in Java.",
   },
   {
+    evidenceId: "english-learning",
     title: "Research Collaboration: Autonomous English Learning via Short-Form Video",
     category: "Research",
     date: "Jul 2026",
     description:
-      'Contributed to the quantitative survey study "Students\' Perceptions of Short-Form Video Platforms for Autonomous English Learning: A TikTok Case Study," handling data collection and statistical analysis in Excel and SPSS.',
+      "Co-authored a descriptive survey of 44 students about how they use TikTok for independent English learning.",
   },
 ];

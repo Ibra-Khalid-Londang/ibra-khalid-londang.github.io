@@ -8,7 +8,7 @@ import {
   useSpring,
   useReducedMotion,
 } from "framer-motion";
-import { ArrowDown, Download } from "lucide-react";
+import { ArrowDownRight, Download } from "lucide-react";
 import { PROFILE } from "@/data/portfolio";
 import { Hero3D } from "./Hero3D";
 import { InteractiveDisplayTitle } from "./InteractiveDisplayTitle";
@@ -23,7 +23,6 @@ const MARQUEE_ITEMS = [
 ];
 
 export function Hero() {
-  const portraitStageRef = useRef<HTMLDivElement>(null);
   const heroSectionRef = useRef<HTMLElement>(null);
   const [isDesktop, setIsDesktop] = useState(false);
   const shouldReduceMotion = useReducedMotion();
@@ -36,18 +35,6 @@ export function Hero() {
     return () => mq.removeEventListener("change", update);
   }, []);
 
-  // Continuous scroll-linked choreography for mobile portrait entrance & parallax
-  const { scrollYProgress: mobileStageProgress } = useScroll({
-    target: portraitStageRef,
-    offset: ["start end", "end start"],
-  });
-  const smoothMobileProgress = useSpring(mobileStageProgress, {
-    stiffness: 150,
-    damping: 26,
-    mass: 0.4,
-  });
-
-  // Desktop subtle scroll-sink parallax
   const { scrollYProgress: desktopHeroProgress } = useScroll({
     target: heroSectionRef,
     offset: ["start start", "end start"],
@@ -57,11 +44,6 @@ export function Hero() {
     damping: 26,
   });
 
-  const mobileY = useTransform(smoothMobileProgress, [0, 0.42, 0.72, 1], [100, 0, 0, 40]);
-  const mobileOpacity = useTransform(smoothMobileProgress, [0, 0.32, 0.85, 1], [0.05, 1, 1, 0.6]);
-  const mobileScale = useTransform(smoothMobileProgress, [0, 0.42, 0.85], [0.85, 1, 0.98]);
-  const mobileRotateX = useTransform(smoothMobileProgress, [0, 0.42], [14, 0]);
-
   const desktopY = useTransform(smoothDesktopProgress, [0, 1], [0, 60]);
   const desktopOpacity = useTransform(smoothDesktopProgress, [0, 0.85], [1, 0.38]);
 
@@ -70,66 +52,55 @@ export function Hero() {
       ref={heroSectionRef}
       className="relative overflow-x-clip border-b border-[#1C1E24] bg-[#050506]"
     >
-      <div className="relative z-10 mx-auto grid max-w-6xl items-center px-5 sm:px-6 md:grid-cols-[3fr_2fr] md:gap-12 md:py-24 lg:py-28">
-        {/* Clean text stage (zero distracting 3D behind headline) */}
-        <div className="relative flex min-h-[100dvh] flex-col justify-center pt-16 pb-14 md:block md:min-h-0 md:py-0">
-          <p className="text-xs font-medium tracking-[0.16em] uppercase text-[#D2B48C]">
-            {PROFILE.role}
-          </p>
-
-          <InteractiveDisplayTitle />
-
-          <p className="mt-5 max-w-[48ch] text-base leading-relaxed text-[#B4B7BE] sm:text-lg">
-            {PROFILE.headline}
-          </p>
-
-          <div className="mt-7 flex flex-wrap items-center gap-3.5">
-            <a
-              href="#projects"
-              className="btn-press inline-flex min-h-11 items-center rounded-lg bg-[#F7F6F2] px-5 text-sm font-semibold text-[#050506] hover:bg-[#D2B48C]"
-            >
-              View projects
-            </a>
-            <a
-              href={PROFILE.cvPath}
-              download
-              className="btn-press inline-flex min-h-11 items-center gap-2 rounded-lg border border-[#1C1E24] bg-[#0B0C0F] px-4 text-sm font-medium text-[#F7F6F2] hover:border-[#D2B48C]/60 hover:text-[#D2B48C]"
-            >
-              <Download size={16} aria-hidden="true" />
-              Download CV
-            </a>
+      <div className="relative z-10 mx-auto grid max-w-6xl grid-cols-[minmax(0,1.7fr)_minmax(0,1fr)] items-center px-5 pt-24 pb-9 sm:px-6 md:grid-cols-[3fr_2fr] md:gap-12 md:py-24 lg:py-28">
+        <div className="contents md:block">
+          <div className="relative z-10 col-start-1 row-start-1">
+            <p className="text-xs font-medium tracking-[0.16em] uppercase text-[#D2B48C]">
+              {PROFILE.role}
+            </p>
+            <InteractiveDisplayTitle />
           </div>
+          <div className="col-span-full row-start-2">
+            <p className="mt-4 max-w-[44ch] text-base leading-relaxed text-[#B4B7BE] sm:text-lg md:mt-5">
+              {PROFILE.headline}
+            </p>
 
-          <p className="mt-6 text-xs leading-relaxed text-[#8C919B]">
-            {PROFILE.location} &middot; {PROFILE.status}
-          </p>
-
-          {/* Subtle mobile scroll cue */}
-          <div className="absolute inset-x-0 bottom-5 flex justify-center md:hidden">
             <a
-              href="#hero-portrait"
-              className="inline-flex items-center gap-1.5 font-mono text-[11px] tracking-[0.14em] uppercase text-[#8C919B] hover:text-[#D2B48C]"
+              href="#farmasight"
+              className="mt-2 inline-flex min-h-11 items-center gap-1.5 text-sm font-medium text-[#D2B48C] hover:underline underline-offset-4"
             >
-              <span>Scroll</span>
-              <motion.span
-                aria-hidden="true"
-                animate={shouldReduceMotion ? undefined : { y: [0, 3, 0] }}
-                transition={{ duration: 1.8, repeat: Infinity, ease: "easeInOut" }}
-              >
-                <ArrowDown size={13} />
-              </motion.span>
+              FarmaSight &middot; Health track Top 10
+              <ArrowDownRight size={15} aria-hidden="true" />
             </a>
+
+            <div className="mt-4 flex flex-wrap items-center gap-3.5">
+              <a
+                href="#projects"
+                className="btn-press inline-flex min-h-11 items-center rounded-lg bg-[#F7F6F2] px-5 text-sm font-semibold text-[#050506] hover:bg-[#D2B48C]"
+              >
+                View projects
+              </a>
+              <a
+                href={PROFILE.cvPath}
+                download
+                className="btn-press inline-flex min-h-11 items-center gap-2 rounded-lg border border-[#1C1E24] bg-[#0B0C0F] px-4 text-sm font-medium text-[#F7F6F2] hover:border-[#D2B48C]/60 hover:text-[#D2B48C]"
+              >
+                <Download size={16} aria-hidden="true" />
+                Download CV
+              </a>
+            </div>
+
+            <p className="mt-5 text-xs leading-relaxed text-[#A4A7AE]">
+              {PROFILE.location} &middot; {PROFILE.status}
+            </p>
           </div>
         </div>
 
-        {/* Dedicated 3D portrait stage: 3D gyroscope lives strictly behind the portrait */}
         <div
           id="hero-portrait"
-          ref={portraitStageRef}
-          style={{ perspective: 1000 }}
-          className="relative flex min-h-[78dvh] items-center justify-center py-10 md:min-h-[460px] md:py-0"
+          className="relative col-start-2 row-start-1 flex items-center justify-center md:min-h-[460px]"
         >
-          <Hero3D />
+          {isDesktop && <Hero3D />}
 
           {/* Subtle warm obsidian studio rim backdrop behind the cutout */}
           <div
@@ -138,23 +109,13 @@ export function Hero() {
           />
 
           <motion.div
-            style={
-              shouldReduceMotion
-                ? undefined
-                : isDesktop
-                  ? { y: desktopY, opacity: desktopOpacity }
-                  : {
-                      y: mobileY,
-                      opacity: mobileOpacity,
-                      scale: mobileScale,
-                      rotateX: mobileRotateX,
-                      transformOrigin: "center bottom",
-                    }
-            }
-            className="relative z-10 w-full max-w-[295px] will-change-transform sm:max-w-[335px] md:max-w-[385px]"
+            style={isDesktop && !shouldReduceMotion ? { y: desktopY, opacity: desktopOpacity } : undefined}
+            className="relative z-10 w-full max-w-[155px] md:max-w-[365px]"
           >
             <img
               src={PROFILE.portraitPath}
+              srcSet={`/ibra-portrait-small.webp 384w, ${PROFILE.portraitPath} 687w`}
+              sizes="(min-width: 768px) 365px, 155px"
               alt="Ibra Khalid Londang"
               width={687}
               height={1106}

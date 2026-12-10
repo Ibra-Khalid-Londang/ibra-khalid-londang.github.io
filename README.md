@@ -6,9 +6,9 @@ Personal 3D developer portfolio live at **[ibrakhalid.dev](https://ibrakhalid.de
 
 - **Interactive Vector Display Typography:** Dual-line autonomous vector selection sweep (`IBRA KHALID` / `LONDANG`) with live glyph pixel readouts, corner anchor handles, and cursor-tracking spring physics (`src/components/InteractiveDisplayTitle.tsx`).
 - **Custom Three.js WebGL 3D Stage:** Interactive 3D wireframe icosahedron, intersecting gyroscopic orbital rings, and depth-layered particles orbiting behind a transparent HD portrait cutout (`src/components/Hero3D.tsx`), with automatic pause when off-screen or tab-hidden and full `prefers-reduced-motion` support.
-- **Responsive Scroll Choreography:** Mobile-first `100dvh` hero intro that reveals the portrait smoothly on scroll, paired with a top reading progress bar and kinetic specialty marquee.
+- **Responsive hero:** The mobile layout pairs the name with a compact portrait and links directly to FarmaSight. Desktop retains the portrait parallax.
 - **3D Tilt Project Showcase:** Filterable project grid (`Web & Mobile`, `AI & Vision`, `UI/UX & Product`, `Infrastructure`) with spring-based 3D perspective tilt cards, expandable view, and `Escape`-closable detail modals (`src/components/ProjectsSection.tsx`).
-- **Achievements, Stack Explorer & Contact:** Highlighted competition/publication milestones, interactive stack tabs (`Web`, `Mobile`, `AI / Vision`, `Infra & Design`), 3D `WarpFieldBackground` contact section, one-click email copy, and direct CV PDF download.
+- **Project evidence:** Gestura has a shareable case study at `/projects/gestura/` with a recorded landmark replay. The achievements section includes prototype screens, a book excerpt and a research brief.
 
 ## Tech Stack
 

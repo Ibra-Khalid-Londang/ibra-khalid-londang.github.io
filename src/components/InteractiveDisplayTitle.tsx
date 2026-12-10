@@ -128,7 +128,7 @@ export function InteractiveDisplayTitle() {
     <h1
       aria-label="Ibra Khalid Londang"
       onPointerLeave={handleLeaveContainer}
-      className="mt-7 select-none font-bold uppercase leading-[0.95] tracking-[-0.04em] text-[clamp(2.55rem,7.4vw,5.2rem)] sm:mt-8"
+      className="mt-7 select-none text-[clamp(1.55rem,8vw,3.75rem)] font-bold uppercase leading-[0.95] tracking-[-0.04em] md:mt-8 md:text-[clamp(2.55rem,6.5vw,5.2rem)]"
     >
       {LINES.map((line, lineIdx) => {
         const activeCharForLine = lineIdx === 0 ? activeChar0 : activeChar1;

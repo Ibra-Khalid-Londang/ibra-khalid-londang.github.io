@@ -9,7 +9,7 @@ import {
   useTransform,
   useReducedMotion,
 } from "framer-motion";
-import { ArrowUpRight, X, Check, Calendar, FolderGit2 } from "lucide-react";
+import { ArrowRight, ArrowUpRight, X, Check, Calendar, FolderGit2 } from "lucide-react";
 import { PROJECTS, ProjectItem } from "@/data/portfolio";
 
 const CATEGORIES = [
@@ -27,7 +27,7 @@ function CardThumbnail({ project }: { project: ProjectItem }) {
 
   if (project.imageAspect === "portrait") {
     return (
-      <div className="mb-4 flex h-44 w-full items-center justify-center overflow-hidden rounded-lg border border-[#1C1E24] bg-[#050506] p-2.5">
+      <div className="flex aspect-[16/10] w-full items-center justify-center overflow-hidden border-b border-[#23252B] bg-[#08090B] p-3">
         <img
           src={project.image}
           alt={project.imageAlt ?? project.title}
@@ -40,7 +40,7 @@ function CardThumbnail({ project }: { project: ProjectItem }) {
   }
 
   return (
-    <div className="mb-4 h-44 w-full overflow-hidden rounded-lg border border-[#1C1E24] bg-[#050506]">
+    <div className="aspect-[16/10] w-full overflow-hidden border-b border-[#23252B] bg-[#08090B]">
       <img
         src={project.image}
         alt={project.imageAlt ?? project.title}
@@ -121,7 +121,7 @@ function ProjectCard3D({
   };
 
   return (
-    <div style={{ perspective: 1000 }} className="h-full">
+    <div id={project.id} style={{ perspective: 1000 }} className="h-full scroll-mt-24">
       <motion.article
         ref={cardRef}
         initial={shouldReduceMotion ? false : { opacity: 0, y: 20 }}
@@ -146,7 +146,7 @@ function ProjectCard3D({
                 transformStyle: "preserve-3d",
               }
         }
-        className="card-hover-lift relative flex h-full flex-col justify-between overflow-hidden rounded-xl border border-[#1C1E24] bg-[#0B0C0F] p-4 sm:p-5"
+        className="card-hover-lift relative flex h-full flex-col overflow-hidden rounded-xl border border-[#25272E] bg-[#0B0C0F]"
       >
         {/* Warm champagne specular reflection following cursor */}
         <div
@@ -158,9 +158,9 @@ function ProjectCard3D({
           }}
         />
 
-        <div className="relative z-10" style={{ transform: "translateZ(16px)" }}>
-          <CardThumbnail project={project} />
+        <CardThumbnail project={project} />
 
+        <div className="relative z-10 flex-1 px-5 pt-5">
           <div className="flex items-center justify-between gap-2 text-[11px]">
             <span className="font-medium text-[#D2B48C]">
               {project.category}
@@ -168,7 +168,7 @@ function ProjectCard3D({
             <span className="font-mono text-[#8C919B]">{project.period}</span>
           </div>
 
-          <h3 className="mt-1.5 text-base font-semibold tracking-tight text-[#F7F6F2]">
+          <h3 className="mt-2 text-2xl font-semibold tracking-tight text-[#F7F6F2]">
             {project.title}
           </h3>
           <p className="text-xs text-[#8C919B]">{project.subtitle}</p>
@@ -192,8 +192,7 @@ function ProjectCard3D({
         </div>
 
         <div
-          className="relative z-10 mt-5 space-y-3 border-t border-[#1C1E24] pt-3.5"
-          style={{ transform: "translateZ(12px)" }}
+          className="relative z-10 mx-5 mt-5 space-y-3 border-t border-[#25272E] pt-3.5 pb-5"
         >
           <div className="flex flex-wrap gap-1.5">
             {project.stack.slice(0, 3).map((tech) => (
@@ -207,14 +206,14 @@ function ProjectCard3D({
           </div>
 
           <div className="flex flex-wrap items-center gap-2">
-            {project.liveUrl && (
+            {(project.liveUrl || project.previewUrl) && (
               <a
-                href={project.liveUrl}
+                href={project.liveUrl ?? project.previewUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="btn-press inline-flex min-h-[40px] items-center gap-1 rounded-lg bg-[#F7F6F2] px-3 py-1.5 text-xs font-semibold text-[#050506] hover:bg-[#D2B48C] sm:min-h-[34px]"
+                className="btn-press inline-flex min-h-11 items-center gap-1 rounded-lg bg-[#F7F6F2] px-3 py-1.5 text-xs font-semibold text-[#050506] hover:bg-[#D2B48C]"
               >
-                Live
+                {project.liveUrl ? "Try live demo" : "View prototype (PDF)"}
                 <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
               </a>
             )}
@@ -229,13 +228,24 @@ function ProjectCard3D({
                 <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
               </a>
             )}
-            <button
-              type="button"
-              onClick={() => onSelect(project)}
-              className="btn-press ml-auto inline-flex min-h-[40px] items-center rounded-lg border border-[#1C1E24] px-3 py-1.5 text-xs font-medium text-[#B4B7BE] hover:border-[#D2B48C]/60 hover:text-[#F7F6F2] sm:min-h-[34px]"
-            >
-              Details
-            </button>
+            {project.caseStudyUrl ? (
+              <a
+                href={project.caseStudyUrl}
+                aria-label={`Read the ${project.title} case study`}
+                className="btn-press inline-flex min-h-11 items-center gap-2 rounded-lg bg-[#F7F6F2] px-3 text-xs font-semibold text-[#050506] hover:bg-[#D2B48C]"
+              >
+                Read case study <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
+              </a>
+            ) : (
+              <button
+                type="button"
+                aria-label={`View ${project.title} details`}
+                onClick={() => onSelect(project)}
+                className="btn-press inline-flex min-h-11 items-center gap-2 rounded-lg border border-[#323640] px-3 py-1.5 text-xs font-medium text-[#F7F6F2] hover:border-[#D2B48C]/60"
+              >
+                Project details <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
+              </button>
+            )}
           </div>
         </div>
       </motion.article>
@@ -255,6 +265,22 @@ export function ProjectsSection() {
       : PROJECTS.filter((project) => project.category === filter);
   const previewCount = 3;
   const visible = expanded ? filtered : filtered.slice(0, previewCount);
+
+  useEffect(() => {
+    const revealLinkedProject = () => {
+      if (window.location.hash === "#farmasight" && !document.getElementById("farmasight")) {
+        setFilter("All");
+      }
+    };
+    window.addEventListener("hashchange", revealLinkedProject);
+    return () => window.removeEventListener("hashchange", revealLinkedProject);
+  }, []);
+
+  useEffect(() => {
+    if (filter === "All" && window.location.hash === "#farmasight") {
+      document.getElementById("farmasight")?.scrollIntoView({ block: "start" });
+    }
+  }, [filter]);
 
   useEffect(() => {
     if (!selected) return;
@@ -289,6 +315,9 @@ export function ProjectsSection() {
                   type="button"
                   aria-pressed={active}
                   onClick={() => {
+                    if (window.location.hash === "#farmasight") {
+                      window.history.replaceState(window.history.state, "", "#projects");
+                    }
                     setFilter(category);
                     setExpanded(false);
                   }}
@@ -427,7 +456,7 @@ export function ProjectsSection() {
                 ))}
               </div>
 
-              {(selected.repoUrl || selected.liveUrl) && (
+              {(selected.repoUrl || selected.liveUrl || selected.previewUrl) && (
                 <div className="mt-6 flex flex-wrap items-center justify-end gap-3 border-t border-[#1C1E24] pt-4">
                   {selected.repoUrl && (
                     <a
@@ -444,14 +473,14 @@ export function ProjectsSection() {
                       <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
                     </a>
                   )}
-                  {selected.liveUrl && (
+                  {(selected.liveUrl || selected.previewUrl) && (
                     <a
-                      href={selected.liveUrl}
+                      href={selected.liveUrl ?? selected.previewUrl}
                       target="_blank"
                       rel="noopener noreferrer"
                       className="btn-press inline-flex min-h-[42px] items-center gap-2 rounded-lg bg-[#F7F6F2] px-4 py-2 text-xs font-semibold text-[#050506] hover:bg-[#D2B48C]"
                     >
-                      Visit live site
+                      {selected.liveUrl ? "Visit live site" : "View prototype (PDF)"}
                       <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
                     </a>
                   )}
