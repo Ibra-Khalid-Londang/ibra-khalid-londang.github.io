@@ -25,18 +25,35 @@ function AchievementEvidence({ evidenceId }: Pick<AchievementItem, "evidenceId">
     );
   }
 
-  const links = {
-    adapter: ["/achievements/adapter-pattern-excerpt.pdf", "Read the UML excerpt (PDF)"],
-    farmasight: ["/achievements/farmasight-certificate.pdf", "View Top 10 certificate (PDF)"],
-    cekdulu: ["/achievements/cekdulu-essay.pdf", "Read the essay (PDF, Indonesian)"],
-    sentra: ["/achievements/sentra-case-study.pdf", "Read the design case study (PDF, Indonesian)"],
-  } as const;
-  const [href, label] = links[evidenceId];
+  const links: Record<
+    Exclude<AchievementItem["evidenceId"], "chelution-pkm" | "english-learning">,
+    readonly (readonly [string, string])[]
+  > = {
+    adapter: [["/achievements/adapter-pattern-excerpt.pdf", "Read the UML excerpt (PDF)"]],
+    farmasight: [["/achievements/farmasight-certificate.pdf", "View Top 10 certificate (PDF)"]],
+    narasi: [
+      ["/achievements/narasi-essay.pdf", "Read the essay (PDF, Indonesian)"],
+      ["/achievements/narasi-ranking.pdf", "View final ranking (PDF)"],
+    ],
+    cekdulu: [
+      ["/achievements/cekdulu-essay.pdf", "Read the essay (PDF, Indonesian)"],
+      ["/achievements/cekdulu-certificate.pdf", "View certificate (PDF)"],
+    ],
+    sentra: [
+      ["/achievements/sentra-case-study.pdf", "Read the design case study (PDF, Indonesian)"],
+      ["/achievements/sentra-certificate.pdf", "View certificate (PDF)"],
+    ],
+  };
+
   return (
-    <a className={`mt-2 ${evidenceAction}`} href={href}>
-      {label}
-      <ArrowUpRight aria-hidden="true" size={15} />
-    </a>
+    <div className="mt-2 flex flex-wrap items-center gap-x-5 gap-y-1">
+      {links[evidenceId].map(([href, label]) => (
+        <a key={href} className={evidenceAction} href={href}>
+          {label}
+          <ArrowUpRight aria-hidden="true" size={15} />
+        </a>
+      ))}
+    </div>
   );
 }
 

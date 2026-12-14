@@ -34,7 +34,7 @@ export interface ExperienceItem {
 }
 
 export interface AchievementItem {
-  evidenceId: "farmasight" | "adapter" | "english-learning" | "cekdulu" | "sentra" | "chelution-pkm";
+  evidenceId: "farmasight" | "adapter" | "english-learning" | "cekdulu" | "sentra" | "chelution-pkm" | "narasi";
   title: string;
   category: "Competition" | "Publication" | "Research" | "Campus funding";
   date: string;
@@ -412,6 +412,15 @@ export const ACHIEVEMENTS: AchievementItem[] = [
       "Authored a technical book covering SOLID principles and structural design patterns implemented in Java.",
   },
   {
+    evidenceId: "narasi",
+    title: "Jejak Belajar Anak Pesisir · National Essay Competition",
+    category: "Competition",
+    date: "NARASI 2026",
+    description:
+      "Co-authored with Abadan Syakira for Awaremind National Competition: NARASI 2026. Based on interviews with Cendikia Foundation organizers at Sekolah Pesisir Pusong, we proposed Kartu Jejak Belajar, a low-cost double-sided A5 formative assessment card that preserves each child’s literacy progress across weekly rotating volunteers while protecting privacy with anonymous codes.",
+    status: "Team entry · Rank 14 of 107 scored entries (85.42) · Certificate pending",
+  },
+  {
     evidenceId: "english-learning",
     title: "Research Collaboration: Autonomous English Learning via Short-Form Video",
     category: "Research",
@@ -426,7 +435,7 @@ export const ACHIEVEMENTS: AchievementItem[] = [
     date: "DEFORKAFEST 2026",
     description:
       "I led Tim Disiplin Bot and co-wrote this essay with Amirullah and Imam Nawawi. Drawing on a survey of 53 people in Lhokseumawe and North Aceh, we proposed a WhatsApp service where people could check suspicious messages with AI and choose whether to ask a family member for help.",
-    status: "Team entry · No award · Certificate pending",
+    status: "Team entry · Participant",
   },
   {
     evidenceId: "sentra",
@@ -435,6 +444,6 @@ export const ACHIEVEMENTS: AchievementItem[] = [
     date: "DEFORKAFEST 2026",
     description:
       "Campus activities at Politeknik Negeri Lhokseumawe can overlap with classes and lab sessions. For my individual entry, I designed a Figma prototype that lets students check for a clash before registering. Organizers use a companion web dashboard to move an event and notify participants of the new room.",
-    status: "Individual entry · No award · Certificate pending",
+    status: "Individual entry · Participant",
   },
 ];
