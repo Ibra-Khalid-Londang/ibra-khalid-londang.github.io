@@ -1,4 +1,5 @@
 import { ProjectTechnologies } from "@/components/ProjectTechnologies";
+import { PROJECTS } from "@/data/portfolio";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { ArrowDown, ArrowLeft, ArrowUpRight } from "lucide-react";
@@ -30,6 +31,8 @@ export const metadata: Metadata = {
 const action = "inline-flex min-h-11 items-center gap-1.5 text-sm font-medium text-[#D2B48C] hover:underline";
 
 export default function FarmaSightCaseStudy() {
+  const demoUrl = PROJECTS.find((project) => project.id === "farmasight")?.liveUrl;
+
   return (
     <main className="mx-auto max-w-6xl px-5 pb-12 sm:px-8 lg:px-10">
       <nav aria-label="Portfolio" className="border-b border-[#303239] py-3">
@@ -47,9 +50,18 @@ export default function FarmaSightCaseStudy() {
               I designed a prototype that lets clinic pharmacy staff follow a stock warning
               back to the usage history and decide what to order.
             </p>
-            <a href="#prototype" className={`mt-4 ${action}`}>
-              Explore the dashboard <ArrowDown size={15} aria-hidden="true" />
-            </a>
+            <div className="mt-5 flex flex-wrap items-center gap-x-5 gap-y-2">
+              {demoUrl && (
+                <a href={demoUrl} target="_blank" rel="noopener noreferrer"
+                  className="inline-flex min-h-11 items-center gap-2 rounded-lg bg-[#F7F6F2] px-4 text-sm font-semibold text-[#050506] hover:bg-[#D2B48C]">
+                  Try live demo <ArrowUpRight size={15} aria-hidden="true" />
+                </a>
+              )}
+              <a href="#prototype" className={action}>
+                View prototype <ArrowDown size={15} aria-hidden="true" />
+              </a>
+            </div>
+            <p className="mt-2 text-sm text-[#B4B7BE]">The demo opens in Indonesian with sample data. Changes are temporary.</p>
           </div>
           <a href={cover} className="block rounded-xl" aria-label="Open the FarmaSight cover at full size">
             <img src={cover} width={1600} height={1000} fetchPriority="high"
