@@ -1,5 +1,6 @@
 import { ProjectTechnologies } from "@/components/ProjectTechnologies";
 import type { Metadata } from "next";
+import { PROJECTS } from "@/data/portfolio";
 import Link from "next/link";
 import { ArrowDown, ArrowLeft, ArrowUpRight } from "lucide-react";
 import { AppScreens } from "./AppScreens";
@@ -28,6 +29,7 @@ export const metadata: Metadata = {
 };
 
 export default function MotoCareCaseStudy() {
+  const demoUrl = PROJECTS.find((project) => project.id === "motocare")?.liveUrl;
   return (
     <main className="mx-auto max-w-6xl px-5 pb-12 sm:px-8 lg:px-10">
       <nav aria-label="Portfolio" className="border-b border-[#303239] py-3">
@@ -44,6 +46,12 @@ export default function MotoCareCaseStudy() {
               A mobile app for motorcycle riders in Lhokseumawe and North Aceh. Riders can request
               a mechanic when their bike breaks down and keep track of maintenance between trips.
             </p>
+            {demoUrl && (
+              <a href={demoUrl} target="_blank" rel="noopener noreferrer"
+                className="mt-5 mr-4 inline-flex min-h-11 items-center gap-2 rounded-lg bg-[#F7F6F2] px-4 text-sm font-semibold text-[#050506] hover:bg-[#D2B48C]">
+                Try live demo <ArrowUpRight size={15} aria-hidden="true" />
+              </a>
+            )}
             <a href="#app-screens" className="mt-4 inline-flex min-h-11 items-center gap-2 text-sm font-medium text-[#D2B48C] hover:underline">
               Explore the app screens <ArrowDown size={15} aria-hidden="true" />
             </a>

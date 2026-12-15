@@ -160,6 +160,7 @@ export const PROJECTS: ProjectItem[] = [
     ],
     languages: ["Dart"],
     stack: ["Flutter", "Figma", "Supabase", "flutter_map"],
+    liveUrl: "https://motocare-ibra-demo.vercel.app/",
     caseStudyUrl: "/projects/motocare/",
     image: "/projects/motocare-cover.webp",
     imageAlt: "MotoCare’s Flutter home screen beside a close-up of the simulated mechanic route",
