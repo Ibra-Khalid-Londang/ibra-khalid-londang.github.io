@@ -1,7 +1,8 @@
 import { ProjectTechnologies } from "@/components/ProjectTechnologies";
 import type { Metadata } from "next";
 import Link from "next/link";
-import { ArrowLeft } from "lucide-react";
+import { PROJECTS } from "@/data/portfolio";
+import { ArrowLeft, ArrowUpRight } from "lucide-react";
 
 const caseUrl = "https://ibrakhalid.dev/projects/gestura/";
 const title = "Gestura · ASL fingerspelling case study | Ibra Khalid Londang";
@@ -27,6 +28,7 @@ export const metadata: Metadata = {
 };
 
 export default function GesturaCaseStudy() {
+  const demoUrl = PROJECTS.find((project) => project.id === "gestura")?.liveUrl;
   return (
     <main className="mx-auto max-w-6xl px-5 pb-16 sm:px-8 lg:px-10">
       <nav aria-label="Portfolio" className="border-b border-[#303239] py-3">
@@ -47,6 +49,13 @@ export default function GesturaCaseStudy() {
               Gestura turns the American Sign Language alphabet into text through a webcam.
               For most letters, the app waits for a steady pose. For J and Z, it has to follow the hand.
             </p>
+            {demoUrl && (
+              <a href={demoUrl} target="_blank" rel="noopener noreferrer"
+                className="mt-5 inline-flex min-h-11 items-center gap-2 rounded-lg bg-[#F7F6F2] px-4 text-sm font-semibold text-[#050506] hover:bg-[#D2B48C]">
+                Try live demo <ArrowUpRight size={15} aria-hidden="true" />
+              </a>
+            )}
+            <p className="mt-2 text-sm text-[#B4B7BE]">Use your camera or try a sample handshape. The demo is in Indonesian.</p>
           </div>
           <figure>
             <video

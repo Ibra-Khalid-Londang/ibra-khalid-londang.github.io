@@ -111,6 +111,7 @@ export const PROJECTS: ProjectItem[] = [
     metrics: ["97.73% Test Accuracy (86/88)", "62.5% to 100% Per-User Calibration"],
     languages: ["Python"],
     stack: ["MediaPipe", "OpenCV", "NumPy", "scikit-learn", "SVM"],
+    liveUrl: "https://gestura-asl-ten.vercel.app/",
     caseStudyUrl: "/projects/gestura/",
     image: "/projects/gestura-recognition.webp",
     imageAlt:
