@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { PROJECTS } from "@/data/portfolio";
 import Link from "next/link";
 import { ArrowLeft, ArrowUpRight } from "lucide-react";
 import { ProjectTechnologies } from "@/components/ProjectTechnologies";
@@ -28,6 +29,7 @@ function Screenshot({ file, caption, width = 1440, height = 960 }: {
 }
 
 export default function LaundryKitaPage() {
+  const demoUrl = PROJECTS.find((project) => project.id === "laundry")?.liveUrl;
   return (
     <main className="mx-auto max-w-6xl px-5 pb-12 sm:px-8 lg:px-10">
       <nav aria-label="Portfolio" className="border-b border-[#303239] py-3">
@@ -39,6 +41,12 @@ export default function LaundryKitaPage() {
             <p className="font-mono text-xs text-[#D2B48C]">Web development · Semester 3</p>
             <h1 className="mt-3 text-5xl font-semibold tracking-[-0.06em] sm:text-7xl">LaundryKita</h1>
             <p className="mt-5 max-w-md text-lg leading-relaxed text-[#D1D3D7]">When a customer books a laundry pickup, they know their address. The weight of the wash is still a guess. I built LaundryKita around that gap for the neighborhoods near Politeknik Negeri Lhokseumawe.</p>
+            {demoUrl && (
+              <a href={demoUrl} target="_blank" rel="noopener noreferrer"
+                className="mt-5 inline-flex min-h-11 items-center gap-2 rounded-lg bg-[#F7F6F2] px-4 text-sm font-semibold text-[#050506] hover:bg-[#D2B48C]">
+                Try live demo <ArrowUpRight size={15} aria-hidden="true" />
+              </a>
+            )}
             <p className="mt-3 max-w-md leading-relaxed text-[#C3C5CA]">One order number connects the pickup request, the staff’s weigh-in and the customer’s receipt. I revisited this third-semester project to bring both sides of the counter into one workflow.</p>
           </div>
           <a href={cover} aria-label="Open the LaundryKita cover at full size">

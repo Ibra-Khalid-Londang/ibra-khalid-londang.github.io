@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
+import { PROJECTS } from "@/data/portfolio";
 import Link from "next/link";
-import { ArrowLeft, FileText } from "lucide-react";
+import { ArrowLeft, ArrowUpRight, FileText } from "lucide-react";
 import { ProjectTechnologies } from "@/components/ProjectTechnologies";
 import { CatalogGallery } from "./CatalogGallery";
 
@@ -14,6 +15,7 @@ export const metadata: Metadata = {
 };
 
 export default function PilihanKuPage() {
+  const demoUrl = PROJECTS.find((project) => project.id === "pilihanku")?.liveUrl;
   return (
     <main className="mx-auto max-w-6xl px-5 pb-12 sm:px-8 lg:px-10">
       <nav aria-label="Portfolio" className="border-b border-[#303239] py-3">
@@ -28,9 +30,15 @@ export default function PilihanKuPage() {
             <h1 className="mt-3 text-6xl font-semibold tracking-[-0.06em] sm:text-7xl">PilihanKu</h1>
             <p className="mt-5 max-w-md text-lg leading-relaxed text-[#D1D3D7]">
               I built PilihanKu so an affiliate could share a single catalog link and keep the
-              recommendations behind it up to date. Visitors can search 51 demo products across
-              six categories, then open their pick on Shopee.
+              recommendations behind it up to date. The live demo has 24 products across six categories.
+              Click a product to see how the report changes.
             </p>
+            {demoUrl && (
+              <a href={demoUrl} target="_blank" rel="noopener noreferrer"
+                className="mt-5 inline-flex min-h-11 items-center gap-2 rounded-lg bg-[#F7F6F2] px-4 text-sm font-semibold text-[#050506] hover:bg-[#D2B48C]">
+                Try live demo <ArrowUpRight size={15} aria-hidden="true" />
+              </a>
+            )}
           </div>
           <a href={cover} aria-label="Open the PilihanKu cover at full size">
             <img src={cover} width={1600} height={1000} fetchPriority="high" alt="The desktop product catalog beside the mobile click dashboard" className="w-full rounded-xl" />
