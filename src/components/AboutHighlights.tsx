@@ -88,7 +88,7 @@ export function AboutHighlights() {
       <div className="mx-auto max-w-6xl px-5 sm:px-6">
         <div className="grid grid-cols-1 gap-10 lg:grid-cols-12 lg:gap-12">
           {/* Left: Interactive Stack Explorer */}
-          <div className="lg:col-span-6">
+          <div id="tools" className="scroll-mt-20 lg:col-span-6">
             <h2 className="text-2xl font-semibold tracking-tight text-[#F7F6F2] sm:text-3xl">
               Tools I build with
             </h2>
@@ -98,10 +98,17 @@ export function AboutHighlights() {
               computer vision workflows in Python, alongside UI/UX design and cybersecurity labs.
             </p>
 
+            <label className="mt-5 block text-sm text-[#D2B48C] sm:hidden">
+              Tool category
+              <select className="mt-2 block min-h-11 w-full rounded-lg border border-[#303238] bg-[#151619] px-3 text-base text-[#F7F6F2]"
+                value={activeTab} onChange={event => setActiveTab(event.target.value)}>
+                {SKILL_GROUPS.map(tab => <option key={tab.category}>{tab.category}</option>)}
+              </select>
+            </label>
             <div
               role="group"
               aria-label="Select technology focus"
-              className="mt-6 flex flex-wrap gap-2"
+              className="mt-6 hidden flex-wrap gap-2 sm:flex"
             >
               {SKILL_GROUPS.map((tab) => {
                 const active = tab.category === activeTab;
@@ -123,17 +130,17 @@ export function AboutHighlights() {
               })}
             </div>
 
-            <div className="mt-4 rounded-xl border border-[#1C1E24] bg-[#0B0C0F] p-5">
-              <p className="text-xs text-[#B4B7BE]">{current.category}</p>
-              <div key={current.category} className="mt-3.5 flex flex-wrap gap-2">
+            <div className="mt-4 rounded-xl border border-[#1C1E24] bg-[#0B0C0F] p-3 sm:p-5">
+              <p className="hidden text-xs text-[#B4B7BE] sm:block">{current.category}</p>
+              <div key={current.category} className="flex flex-wrap gap-2 sm:mt-3.5">
                 {current.items.map((item, index) => (
                   <span
                     key={item}
-                    className="skill-tile inline-flex items-center gap-2 rounded-lg border border-[#303238] bg-[#101113] px-2.5 py-2 font-mono text-xs text-[#F7F6F2]"
+                    className="skill-tile inline-flex max-w-full items-center gap-2 rounded-lg border border-[#303238] bg-[#101113] px-2.5 py-2 font-mono text-xs text-[#F7F6F2]"
                   >
                     {skillIcons[item] && (
                       <img src={`/skill-icons/${skillIcons[item]}.svg`} alt="" width={30} height={30}
-                        className="skill-icon rounded-md" style={{ animationDelay: `${(index % 5) * 90}ms` }} />
+                        className="skill-icon size-6 shrink-0 rounded-md object-contain sm:size-[30px]" style={{ animationDelay: `${(index % 5) * 90}ms` }} />
                     )}
                     {item}
                   </span>
@@ -143,7 +150,7 @@ export function AboutHighlights() {
 
           </div>
 
-          <section aria-labelledby="background-heading" className="lg:col-span-6 lg:border-l lg:border-[#292A2E] lg:pl-8">
+          <section id="education" aria-labelledby="background-heading" className="scroll-mt-20 lg:col-span-6 lg:border-l lg:border-[#292A2E] lg:pl-8">
             <h2 id="background-heading" className="text-2xl font-semibold tracking-tight sm:text-3xl">Experience &amp; education</h2>
             <div className="mt-6 rounded-xl bg-[#151619] p-5">
               <h3 className="flex items-center gap-2 text-sm font-medium text-[#D2B48C]"><GraduationCap size={18} aria-hidden="true" /> Education</h3>

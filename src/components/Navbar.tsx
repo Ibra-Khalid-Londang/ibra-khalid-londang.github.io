@@ -8,6 +8,7 @@ import { PROFILE } from "@/data/portfolio";
 const NAV_LINKS = [
   { label: "Work", href: "#projects" },
   { label: "Achievements", href: "#achievements" },
+  { label: "Publications", href: "#publications" },
   { label: "About", href: "#about" },
   { label: "Contact", href: "#contact" },
 ];
@@ -45,7 +46,7 @@ export function Navbar() {
           {PROFILE.shortName}
         </a>
 
-        <nav aria-label="Primary navigation" className="hidden items-center gap-7 md:flex">
+        <nav aria-label="Primary navigation" className="hidden items-center gap-7 lg:flex">
           {NAV_LINKS.map((link) => (
             <a
               key={link.href}
@@ -57,7 +58,7 @@ export function Navbar() {
           ))}
         </nav>
 
-        <div className="hidden items-center gap-2.5 md:flex">
+        <div className="hidden items-center gap-2.5 lg:flex">
           <a
             href={PROFILE.linkedin}
             target="_blank"
@@ -92,7 +93,7 @@ export function Navbar() {
           aria-expanded={mobileOpen}
           aria-label={mobileOpen ? "Close navigation menu" : "Open navigation menu"}
           onClick={() => setMobileOpen((prev) => !prev)}
-          className="btn-press inline-flex min-h-[44px] items-center gap-2 rounded-lg border border-[#23262D] bg-[#14161A] px-3 text-xs font-medium text-[#F4F3EF] md:hidden"
+          className="btn-press inline-flex min-h-[44px] items-center gap-2 rounded-lg border border-[#23262D] bg-[#14161A] px-3 text-xs font-medium text-[#F4F3EF] lg:hidden"
         >
           {mobileOpen ? (
             <>
@@ -109,7 +110,7 @@ export function Navbar() {
       </div>
 
       {mobileOpen && (
-        <div className="border-b border-[#1C1E24] bg-[#050506] px-5 pb-6 pt-3 md:hidden">
+        <div className="max-h-[calc(100dvh-4rem)] overflow-y-auto border-b border-[#1C1E24] bg-[#050506] px-5 pb-6 pt-3 lg:hidden">
           <nav aria-label="Mobile navigation" className="flex flex-col gap-1">
             {NAV_LINKS.map((link) => (
               <a

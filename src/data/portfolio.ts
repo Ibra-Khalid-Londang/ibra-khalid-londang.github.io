@@ -410,7 +410,7 @@ export const ACHIEVEMENTS: AchievementItem[] = [
   },
   {
     evidenceId: "adapter",
-    title: 'Book Author: "Desain Pattern ADAPTER: Pola Desain Perangkat Lunak"',
+    title: 'Desain Pattern ADAPTER: Pola Desain Perangkat Lunak',
     category: "Publication",
     date: "2026",
     description:
@@ -427,7 +427,7 @@ export const ACHIEVEMENTS: AchievementItem[] = [
   },
   {
     evidenceId: "english-learning",
-    title: "Research Collaboration: Autonomous English Learning via Short-Form Video",
+    title: "Autonomous English Learning via Short-Form Video",
     category: "Research",
     date: "Jul 2026",
     description:

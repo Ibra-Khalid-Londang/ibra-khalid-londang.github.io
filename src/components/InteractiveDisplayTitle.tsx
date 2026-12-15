@@ -219,7 +219,7 @@ export function InteractiveDisplayTitle() {
                         damping: 26,
                       }}
                       aria-hidden="true"
-                      className={`pointer-events-none absolute -inset-x-[3px] -inset-y-[2px] border border-dashed ${boxBorderClass}`}
+                      className={`pointer-events-none absolute hidden md:block -inset-x-[3px] -inset-y-[2px] border border-dashed ${boxBorderClass}`}
                     >
                       <span
                         className={`absolute -left-[3px] -top-[3px] h-[5px] w-[5px] ${handleBgClass}`}

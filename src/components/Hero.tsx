@@ -50,9 +50,9 @@ export function Hero() {
   return (
     <section
       ref={heroSectionRef}
-      className="relative overflow-x-clip border-b border-[#1C1E24] bg-[#050506]"
+      className="portfolio-hero relative overflow-x-clip border-b border-[#1C1E24] bg-[#050506]"
     >
-      <div className="relative z-10 mx-auto grid max-w-6xl grid-cols-[minmax(0,1.7fr)_minmax(0,1fr)] items-center px-5 pt-24 pb-9 sm:px-6 md:grid-cols-[3fr_2fr] md:gap-12 md:py-24 lg:py-28">
+      <div className="hero-content relative z-10 mx-auto grid w-full max-w-6xl grid-cols-[minmax(0,1.7fr)_minmax(0,1fr)] items-center px-5 pt-24 pb-9 sm:px-6 md:grid-cols-[3fr_2fr] md:gap-12 md:py-24 lg:py-28">
         <div className="contents md:block">
           <div className="relative z-10 col-start-1 row-start-1">
             <p className="text-xs font-medium tracking-[0.16em] uppercase text-[#D2B48C]">

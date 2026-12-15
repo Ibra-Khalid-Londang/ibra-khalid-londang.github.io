@@ -265,6 +265,14 @@ export function ProjectsSection() {
   const [expanded, setExpanded] = useState(false);
   const shouldReduceMotion = useReducedMotion();
 
+  function chooseCategory(category: CategoryFilter) {
+    if (window.location.hash === "#farmasight") {
+      window.history.replaceState(window.history.state, "", "#projects");
+    }
+    setFilter(category);
+    setExpanded(false);
+  }
+
   const filtered =
     filter === "All"
       ? PROJECTS
@@ -298,7 +306,7 @@ export function ProjectsSection() {
   }, [selected]);
 
   return (
-    <section id="projects" className="scroll-mt-12 bg-[#050506] py-16 sm:py-20">
+    <section id="projects" className="scroll-mt-16 bg-[#050506] py-8 sm:py-20">
       <div className="mx-auto max-w-6xl px-5 sm:px-6">
         <div className="flex flex-col justify-between gap-5 border-b border-[#1C1E24] pb-6 md:flex-row md:items-end">
           <div>
@@ -308,10 +316,17 @@ export function ProjectsSection() {
             </h2>
           </div>
 
+          <select aria-label="Filter projects by category" value={filter}
+            onChange={event => chooseCategory(event.target.value as CategoryFilter)}
+            className="min-h-11 w-full rounded-lg border border-[#303238] bg-[#151619] px-3 text-base sm:hidden">
+            {CATEGORIES.map(category => (
+              <option key={category} value={category}>{category === "All" ? "All projects" : category}</option>
+            ))}
+          </select>
           <div
             role="group"
             aria-label="Filter projects by category"
-            className="flex flex-wrap gap-2"
+            className="hidden flex-wrap gap-2 sm:flex"
           >
             {CATEGORIES.map((category) => {
               const active = filter === category;
@@ -320,13 +335,7 @@ export function ProjectsSection() {
                   key={category}
                   type="button"
                   aria-pressed={active}
-                  onClick={() => {
-                    if (window.location.hash === "#farmasight") {
-                      window.history.replaceState(window.history.state, "", "#projects");
-                    }
-                    setFilter(category);
-                    setExpanded(false);
-                  }}
+                  onClick={() => chooseCategory(category)}
                   className={`btn-press min-h-[42px] rounded-lg px-3 py-1.5 text-xs font-medium sm:min-h-[36px] ${
                     active
                       ? "bg-[#F7F6F2] text-[#050506]"

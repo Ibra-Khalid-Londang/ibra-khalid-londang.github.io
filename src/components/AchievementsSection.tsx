@@ -1,7 +1,7 @@
 "use client";
 
 import { useState } from "react";
-import { ArrowUpRight, ChevronDown } from "lucide-react";
+import { ArrowUpRight, ChevronDown, Trophy, BookOpen, GraduationCap, FlaskConical } from "lucide-react";
 import { ACHIEVEMENTS, type AchievementItem } from "@/data/portfolio";
 
 const evidenceAction =
@@ -57,98 +57,100 @@ function AchievementEvidence({ evidenceId }: Pick<AchievementItem, "evidenceId">
   );
 }
 
+
+const writing = (item: AchievementItem) =>
+  item.category === "Publication" || item.category === "Research";
+
+const marks = {
+  Competition: Trophy,
+  "Campus funding": GraduationCap,
+  Research: FlaskConical,
+  Publication: BookOpen,
+};
+
+function Highlight({ item }: { item: AchievementItem }) {
+  const Icon = marks[item.category];
+  return (
+    <li className="rounded-xl bg-[#151619] p-5">
+      <div className="flex flex-wrap items-center justify-between gap-2">
+        <span className="flex items-center gap-2 text-sm font-medium text-[#D2B48C]">
+          <Icon size={18} aria-hidden="true" /> {item.category}
+        </span>
+        <span className="text-xs text-[#BCB4AA]">{item.date}</span>
+      </div>
+      <div className="mt-3 flex items-start gap-3 sm:gap-4">
+        <div className="min-w-0">
+          <h3 className="text-xl font-semibold tracking-tight">{item.title}</h3>
+          <p className="mt-1 text-sm text-[#D1D3D7]">{item.description}</p>
+        </div>
+        {item.evidenceId === "adapter" && (
+          <img
+            src="/achievements/adapter-cover.webp"
+            alt="Cover of Ibra Khalid Londang’s book, Desain Pattern — Adapter"
+            loading="lazy"
+            width="328"
+            height="464"
+            className="mt-1 h-auto w-14 shrink-0 rounded-sm sm:w-16"
+          />
+        )}
+        {item.evidenceId === "sentra" && (
+          <a
+            href="/achievements/sentra-schedule.webp"
+            aria-label="Open SENTRA’s schedule conflict screen"
+            className="mt-1 shrink-0 self-start rounded-sm"
+          >
+            <img
+              src="/achievements/sentra-schedule.webp"
+              alt="Schedule conflict warning in the SENTRA student prototype"
+              loading="lazy"
+              width="312"
+              height="675"
+              className="h-auto w-14 rounded-sm sm:w-16"
+            />
+          </a>
+        )}
+
+      </div>
+      {item.status && <p className="mt-2 text-xs leading-relaxed text-[#D2B48C]">{item.status}</p>}
+      <AchievementEvidence evidenceId={item.evidenceId} />
+    </li>
+  );
+}
+
+const awards = ACHIEVEMENTS.filter(item => !writing(item));
+const publications = ACHIEVEMENTS.filter(writing);
+const heading = "text-2xl font-semibold tracking-tight sm:text-3xl";
+
 export function AchievementsSection() {
   const [expanded, setExpanded] = useState(false);
-  const previewCount = 3;
-  const visible = expanded ? ACHIEVEMENTS : ACHIEVEMENTS.slice(0, previewCount);
-
+  const visible = expanded ? awards : awards.slice(0, 2);
   return (
-    <section
-      id="achievements"
-      aria-labelledby="achievements-title"
-      className="scroll-mt-16 border-t border-[#1C1E24] py-14 sm:py-20"
-    >
-      <div className="mx-auto max-w-6xl px-5 sm:px-6">
-        <h2
-          id="achievements-title"
-          className="mb-7 text-3xl font-semibold tracking-tight sm:text-4xl"
-        >
-          Achievements &amp; publications
-        </h2>
-        <ul
-          id="achievements-list"
-          className="divide-y divide-[#303239] border-y border-[#303239]"
-        >
-          {visible.map((item) => (
-            <li
-              key={item.evidenceId}
-              className="grid gap-3 py-6 sm:grid-cols-[10rem_1fr] sm:gap-8 sm:py-8"
-            >
-              <div className="flex items-baseline gap-3 sm:block">
-                <p className="font-medium text-[#D2B48C]">{item.category}</p>
-                <p className="font-mono text-xs text-[#A4A7AE] sm:mt-2">{item.date}</p>
-              </div>
-              <div className="flex items-start justify-between gap-4">
-                <div className="min-w-0">
-                  <h3 className="max-w-[40ch] text-xl font-semibold leading-tight tracking-tight sm:text-2xl">
-                    {item.title}
-                  </h3>
-                  <p className="mt-2 max-w-[68ch] text-sm leading-relaxed text-[#B4B7BE] sm:text-base">
-                    {item.description}
-                  </p>
-                  {item.status && (
-                    <p className="mt-2 text-sm text-[#D2B48C]">{item.status}</p>
-                  )}
-                  <AchievementEvidence evidenceId={item.evidenceId} />
-                </div>
-                {item.evidenceId === "adapter" && (
-                  <img
-                    src="/achievements/adapter-cover.webp"
-                    alt="Cover of Ibra Khalid Londang’s book, Desain Pattern — Adapter"
-                    loading="lazy"
-                    width="328"
-                    height="464"
-                    className="mt-1 h-auto w-[4.5rem] shrink-0 rounded-sm sm:w-[6.5rem]"
-                  />
-                )}
-                {item.evidenceId === "sentra" && (
-                  <a
-                    href="/achievements/sentra-schedule.webp"
-                    aria-label="Open SENTRA’s schedule conflict screen"
-                    className="mt-1 shrink-0 self-start rounded-sm"
-                  >
-                    <img
-                      src="/achievements/sentra-schedule.webp"
-                      alt="Schedule conflict warning in the SENTRA student prototype"
-                      loading="lazy"
-                      width="312"
-                      height="675"
-                      className="h-auto w-[4.5rem] rounded-sm sm:w-[6.5rem]"
-                    />
-                  </a>
-                )}
-              </div>
-            </li>
-          ))}
-        </ul>
-
-        {ACHIEVEMENTS.length > previewCount && (
-          <div className="mt-6 flex items-center justify-between pt-2">
-            <span aria-live="polite" className="text-sm text-[#8C919B]">
-              {visible.length} of {ACHIEVEMENTS.length} highlights
-            </span>
-            <button
-              type="button"
-              aria-expanded={expanded}
-              aria-controls="achievements-list"
-              onClick={() => setExpanded((prev) => !prev)}
-              className="btn-press min-h-11 rounded-lg border border-[#323640] bg-[#0B0C0F] px-4 text-sm font-medium text-[#F7F6F2] hover:border-[#D2B48C]"
-            >
-              {expanded ? "Show less" : "Show more"}
+    <div className="border-t border-[#1C1E24]">
+      <div className="mx-auto grid max-w-6xl gap-12 px-5 py-12 sm:px-6 sm:py-20 lg:grid-cols-2">
+        <section id="achievements" aria-labelledby="achievements-title" className="min-w-0 scroll-mt-20">
+          <h2 id="achievements-title" className={heading}>Achievements &amp; competitions</h2>
+          <ul id="achievements-list" className="mt-6 space-y-4">
+            {visible.map(item => <Highlight key={item.evidenceId} item={item} />)}
+          </ul>
+          {awards.length > 2 && (
+            <button type="button" aria-expanded={expanded} aria-controls="achievements-list"
+              onClick={() => {
+                if (expanded) document.getElementById("achievements")?.scrollIntoView();
+                setExpanded(!expanded);
+              }}
+              className="btn-press mt-4 inline-flex min-h-11 items-center gap-2 rounded-lg border border-[#323640] px-4 text-sm font-medium hover:border-[#D2B48C]">
+              {expanded ? "Show less" : `Show ${awards.length - 2} more competitions`}
+              <ChevronDown aria-hidden="true" size={16} className={expanded ? "rotate-180" : ""} />
             </button>
-          </div>
-        )}
+          )}
+        </section>
+        <section id="publications" aria-labelledby="publications-title" className="min-w-0 scroll-mt-20 lg:border-l lg:border-[#292A2E] lg:pl-8">
+          <h2 id="publications-title" className={heading}>Publications &amp; research</h2>
+          <ul className="mt-6 space-y-4">
+            {publications.map(item => <Highlight key={item.evidenceId} item={item} />)}
+          </ul>
+        </section>
       </div>
-    </section>
+    </div>
   );
 }
