@@ -34,6 +34,7 @@ function AchievementEvidence({ evidenceId }: Pick<AchievementItem, "evidenceId">
     narasi: [
       ["/achievements/narasi-essay.pdf", "Read the essay (PDF, Indonesian)"],
       ["/achievements/narasi-ranking.pdf", "View final ranking (PDF)"],
+      ["/achievements/narasi-certificate.pdf", "View certificate (PDF)"],
     ],
     cekdulu: [
       ["/achievements/cekdulu-essay.pdf", "Read the essay (PDF, Indonesian)"],

@@ -34,6 +34,7 @@ export const skillIcons: Record<string, string> = {
   "npm": "Npm",
   "Docker": "Docker",
   "AWS CLI": "AWS",
+  "Azure VM": "devicon-azure",
   "SQL": "lucide-database",
   "Blade": "devicon-laravel",
   "flutter_map": "lucide-map",

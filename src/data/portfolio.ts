@@ -67,11 +67,38 @@ export const PROFILE = {
     { label: "Experience", value: "1+ Year" },
     { label: "Hackathon Health Track", value: "Top 10" },
     { label: "Published Book", value: "1 Title" },
-    { label: "Portfolio Projects", value: "11" },
+    { label: "Portfolio Projects", value: "12" },
   ],
 };
 
 export const PROJECTS: ProjectItem[] = [
+  {
+    id: "siwowok",
+    title: "SiWowok",
+    subtitle: "Multi-Device Personal Finance & WhatsApp AI Bot",
+    period: "Dec 2026",
+    category: "Web & Mobile",
+    secondaryCategory: "AI & Vision",
+    scope: "Individual Project · Full-Stack Rust & Mobile",
+    summary:
+      "Lightweight personal finance manager across Web/PWA, Android APK (~6 MB), desktop, tablet, and smartwatch, integrated with a 24/7 WhatsApp AI bot for natural-language logging and zero-retention receipt OCR.",
+    highlights: [
+      "Engineered a lightweight Rust backend (Axum, Tokio, SQLx, SQLite WAL mode) with WhatsApp OTP + JWT auth, rate limiting, OWASP headers, and 25 automated Rust unit and integration tests.",
+      "Integrated the Gemini Interactions API (gemini-3.5-flash-lite primary with automatic fallback) using HTTP/2 connection pooling and deterministic Rust guardrails for Indonesian natural-language parsing, confirmation draft queues, and in-memory zero-retention receipt OCR.",
+      "Built an offline-first React, TypeScript, Tailwind CSS v4, and Dexie.js IndexedDB auto-sync frontend (~122 kB gzip), wrapped into a signed ~6 MB ARM64 Android APK via Tauri v2 and Kotlin MainActivity with automatic update checks (/api/app/version).",
+      "Deployed 24/7 on Azure VM (Indonesia Central) with multi-stage Docker, Caddy, Node.js + Baileys WhatsApp bridge, and GitHub Actions CI/CD using GitFlow and automated APK signing to GitHub Releases.",
+    ],
+    metrics: ["~6 MB Android APK · ~122 kB Web", "25 Rust Tests"],
+    languages: ["Rust", "TypeScript", "Kotlin", "SQL"],
+    stack: ["Axum", "Tokio", "SQLx", "SQLite", "React", "Vite", "Tailwind CSS v4", "Dexie.js", "Tauri v2", "Gemini API", "Node.js", "Baileys", "Docker", "Caddy", "Azure VM", "GitHub Actions"],
+    liveUrl: "http://48.193.41.5",
+    repoUrl: "https://github.com/Ibra-Khalid-Londang/SiWowok",
+    caseStudyUrl: "/projects/siwowok/",
+    image: "/projects/siwowok-cover.svg",
+    imageAlt: "SiWowok multi-device personal finance dashboard and WhatsApp AI bot overview",
+    imageAspect: "landscape",
+    featured: true,
+  },
   {
     id: "lumabooth",
     title: "LumaBooth",
@@ -305,13 +332,13 @@ export const PROJECTS: ProjectItem[] = [
 ];
 
 export const SKILL_GROUPS: SkillGroup[] = [
-  { category: "Languages", items: ["PHP", "JavaScript", "SQL", "TypeScript", "Python", "Dart", "Java", "C++", "PowerShell"] },
-  { category: "Web & mobile", items: ["Laravel", "Blade", "HTML", "CSS", "Tailwind CSS", "Alpine.js", "SVG", "React", "Next.js", "Flutter", "flutter_map"] },
+  { category: "Languages", items: ["PHP", "JavaScript", "SQL", "TypeScript", "Python", "Dart", "Java", "C++", "Rust", "PowerShell"] },
+  { category: "Web & mobile", items: ["Laravel", "Blade", "HTML", "CSS", "Tailwind CSS", "Alpine.js", "SVG", "React", "Next.js", "Axum", "Flutter", "flutter_map", "Tauri v2"] },
   { category: "Data & reporting", items: ["MySQL", "Eloquent ORM", "SQLite", "Supabase Auth", "Supabase Storage", "IndexedDB", "Dompdf"] },
   { category: "Vision & hardware", items: ["MediaPipe", "OpenCV", "NumPy", "scikit-learn", "SVM", "Arduino", "Processing"] },
   { category: "Design", items: ["Figma", "UI/UX design", "Interactive prototyping", "UML"] },
-  { category: "Infrastructure", items: ["VMware Workstation", "VirtualBox", "Windows Server", "Active Directory", "IIS", "Ubuntu Server", "Apache", "Nginx", "OpenSSH", "Netlify"] },
-  { category: "Development & testing", items: ["Git", "Laragon", "Composer", "npm", "Vite", "PHPUnit", "Playwright", "Flutter Test"] },
+  { category: "Infrastructure", items: ["VMware Workstation", "VirtualBox", "Windows Server", "Active Directory", "IIS", "Ubuntu Server", "Apache", "Nginx", "OpenSSH", "Docker", "Caddy", "Azure VM", "Netlify"] },
+  { category: "Development & testing", items: ["Git", "GitHub Actions", "Laragon", "Composer", "npm", "Vite", "PHPUnit", "Playwright", "Flutter Test"] },
   { category: "Cybersecurity", items: ["Zenmap", "DNSRecon", "Nikto", "Metasploit", "Bettercap", "Docker", "DVWA", "sqlmap", "AWS CLI", "Hashcat", "John the Ripper", "OpenSSL"] },
 ];
 
@@ -423,7 +450,7 @@ export const ACHIEVEMENTS: AchievementItem[] = [
     date: "NARASI 2026",
     description:
       "Co-authored with Abadan Syakira for Awaremind National Competition: NARASI 2026. Based on interviews with Cendikia Foundation organizers at Sekolah Pesisir Pusong, we proposed Kartu Jejak Belajar, a low-cost double-sided A5 formative assessment card that preserves each child’s literacy progress across weekly rotating volunteers while protecting privacy with anonymous codes.",
-    status: "Team entry · Rank 14 of 107 scored entries (85.42) · Certificate pending",
+    status: "Team entry · Rank 14 of 107 scored entries (85.42) · Participant",
   },
   {
     evidenceId: "english-learning",
