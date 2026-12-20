@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { ArrowLeft, ArrowUpRight, Download, ShieldCheck, Smartphone, Sparkles, WifiOff } from "lucide-react";
 import { ProjectTechnologies } from "@/components/ProjectTechnologies";
+import { SiWowokShowcase } from "./SiWowokShowcase";
 
 const caseUrl = "https://ibrakhalid.dev/projects/siwowok/";
 const title = "SiWowok · Full-stack Rust finance & WhatsApp AI case study | Ibra Khalid Londang";
@@ -19,10 +20,10 @@ export const metadata: Metadata = {
     url: caseUrl,
     images: [
       {
-        url: "https://ibrakhalid.dev/projects/siwowok-cover.svg",
+        url: "https://ibrakhalid.dev/projects/siwowok-cover.webp",
         width: 1024,
         height: 640,
-        alt: "SiWowok multi-device personal finance dashboard and WhatsApp AI bot overview",
+        alt: "SiWowok app icon and real screenshots across Crystal Glass, Clean Minimal, Velvet Violet themes and WhatsApp AI bot",
       },
     ],
   },
@@ -112,9 +113,18 @@ export default function SiWowokCaseStudy() {
             <p className="font-mono text-xs text-[#D2B48C]">
               Full-stack Rust · Mobile · AI bot · Dec 2026
             </p>
-            <h1 className="mt-4 text-5xl font-semibold tracking-[-0.055em] sm:text-6xl lg:text-7xl">
-              SiWowok
-            </h1>
+            <div className="mt-4 flex items-center gap-4">
+              <img
+                src="/siwowok/app-icon.webp"
+                alt="SiWowok app icon"
+                width={512}
+                height={512}
+                className="h-16 w-16 shrink-0 rounded-2xl border border-[#3A352C] object-cover shadow-lg sm:h-[72px] sm:w-[72px]"
+              />
+              <h1 className="text-5xl font-semibold tracking-[-0.055em] sm:text-6xl lg:text-7xl">
+                SiWowok
+              </h1>
+            </div>
             <p className="mt-5 max-w-md text-xl font-medium leading-snug text-[#F7F6F2] sm:text-2xl">
               Log expenses straight from WhatsApp, backed by a lightweight Rust engine.
             </p>
@@ -156,8 +166,8 @@ export default function SiWowokCaseStudy() {
 
           <figure>
             <img
-              src="/projects/siwowok-cover.svg"
-              alt="SiWowok multi-device personal finance dashboard and WhatsApp AI bot overview"
+              src="/projects/siwowok-cover.webp"
+              alt="SiWowok app icon and real screenshots across Crystal Glass, Clean Minimal, Velvet Violet themes and WhatsApp AI bot"
               width={1024}
               height={640}
               className="aspect-[16/10] w-full rounded-xl border border-[#303239] bg-[#08090B] object-cover"
@@ -196,6 +206,8 @@ export default function SiWowokCaseStudy() {
           </div>
         </section>
 
+        <SiWowokShowcase />
+
         {/* Product & UI/UX Direction */}
         <section
           aria-labelledby="product-ux-title"
@@ -209,6 +221,19 @@ export default function SiWowokCaseStudy() {
               Designed as a relaxed, fast personal treasurer that removes manual bookkeeping
               friction by meeting users inside WhatsApp.
             </p>
+            <figure className="mt-5 flex items-center gap-4 rounded-xl border border-[#25272E] bg-[#0B0C0F] p-4">
+              <img
+                src="/siwowok/app-icon.webp"
+                alt="SiWowok custom wallet and Rust-toned gear app icon"
+                width={512}
+                height={512}
+                className="h-[88px] w-[88px] shrink-0 rounded-2xl border border-[#3A352C] object-cover"
+              />
+              <figcaption className="text-xs leading-relaxed text-[#B4B7BE]">
+                <strong className="block text-sm font-semibold text-[#F7F6F2]">App icon identity</strong>
+                Pairs a leather-fold wallet mark with a brushed Rust-toned gear to reflect speed and lightweight engineering.
+              </figcaption>
+            </figure>
           </div>
           <div className="space-y-4 leading-relaxed text-[#B4B7BE]">
             <p>

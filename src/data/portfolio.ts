@@ -94,8 +94,9 @@ export const PROJECTS: ProjectItem[] = [
     liveUrl: "http://48.193.41.5",
     repoUrl: "https://github.com/Ibra-Khalid-Londang/SiWowok",
     caseStudyUrl: "/projects/siwowok/",
-    image: "/projects/siwowok-cover.svg",
-    imageAlt: "SiWowok multi-device personal finance dashboard and WhatsApp AI bot overview",
+    image: "/projects/siwowok-cover.webp",
+    imageAlt:
+      "SiWowok app icon and real screenshots across Crystal Glass, Clean Minimal, Velvet Violet themes and WhatsApp AI bot",
     imageAspect: "landscape",
     featured: true,
   },
