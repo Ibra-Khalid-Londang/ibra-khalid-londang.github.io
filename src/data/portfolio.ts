@@ -96,7 +96,7 @@ export const PROJECTS: ProjectItem[] = [
     caseStudyUrl: "/projects/siwowok/",
     image: "/projects/siwowok-cover.webp",
     imageAlt:
-      "SiWowok app icon and real screenshots across Crystal Glass, Clean Minimal, Velvet Violet themes and WhatsApp AI bot",
+      "SiWowok multi-device product showcase across Web, Tablet, Mobile, and Smartwatch in Crystal Glass, Velvet Violet, and Clean Minimal themes",
     imageAspect: "landscape",
     featured: true,
   },

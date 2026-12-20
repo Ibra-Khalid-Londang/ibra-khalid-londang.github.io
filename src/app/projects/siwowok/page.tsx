@@ -21,9 +21,9 @@ export const metadata: Metadata = {
     images: [
       {
         url: "https://ibrakhalid.dev/projects/siwowok-cover.webp",
-        width: 1024,
-        height: 640,
-        alt: "SiWowok app icon and real screenshots across Crystal Glass, Clean Minimal, Velvet Violet themes and WhatsApp AI bot",
+        width: 1280,
+        height: 800,
+        alt: "SiWowok multi-device product showcase across Web, Tablet, Mobile, and Smartwatch in Crystal Glass, Velvet Violet, and Clean Minimal themes",
       },
     ],
   },
@@ -166,11 +166,11 @@ export default function SiWowokCaseStudy() {
 
           <figure>
             <img
-              src="/projects/siwowok-cover.webp"
-              alt="SiWowok app icon and real screenshots across Crystal Glass, Clean Minimal, Velvet Violet themes and WhatsApp AI bot"
-              width={1024}
-              height={640}
-              className="aspect-[16/10] w-full rounded-xl border border-[#303239] bg-[#08090B] object-cover"
+              src="/siwowok/showcase-16x9.webp"
+              alt="SiWowok multi-device product showcase across Web, Tablet, Mobile, and Smartwatch in Crystal Glass, Velvet Violet, and Clean Minimal themes"
+              width={1920}
+              height={1080}
+              className="aspect-[16/9] w-full rounded-xl border border-[#303239] bg-[#08090B] object-cover"
             />
           </figure>
         </header>
