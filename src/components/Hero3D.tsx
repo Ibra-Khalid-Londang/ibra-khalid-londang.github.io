@@ -62,13 +62,15 @@ function ThreePortraitStage() {
     const root = new THREE.Group();
     scene.add(root);
 
+    const isMobile = window.innerWidth < 768;
+
     // 1. Subtle sculptural wireframe core
     const coreGeo = new THREE.IcosahedronGeometry(1.32, 1);
     const wireGeo = new THREE.WireframeGeometry(coreGeo);
     const wireMat = new THREE.LineBasicMaterial({
       color: 0xd2b48c,
       transparent: true,
-      opacity: 0.24,
+      opacity: isMobile ? 0.34 : 0.24,
     });
     const coreWire = new THREE.LineSegments(wireGeo, wireMat);
     root.add(coreWire);
@@ -83,10 +85,11 @@ function ThreePortraitStage() {
     root.add(innerShell);
 
     // 2. Refined thin gyroscopic orbital rings + subtle satellite nodes
+    const tubeBoost = isMobile ? 1.55 : 1;
     const ringSpecs = [
-      { radius: 1.95, tube: 0.011, color: 0xd2b48c, opacity: 0.45, rx: 1.05, ry: 0.35, speed: 0.0042 },
-      { radius: 2.32, tube: 0.008, color: 0xf7f6f2, opacity: 0.24, rx: -0.78, ry: 0.92, speed: -0.0031 },
-      { radius: 2.68, tube: 0.007, color: 0x8c919b, opacity: 0.2, rx: 0.45, ry: -1.15, speed: 0.0024 },
+      { radius: 1.95, tube: 0.011 * tubeBoost, color: 0xd2b48c, opacity: isMobile ? 0.68 : 0.45, rx: 1.05, ry: 0.35, speed: 0.0046 },
+      { radius: 2.32, tube: 0.008 * tubeBoost, color: 0xf7f6f2, opacity: isMobile ? 0.42 : 0.24, rx: -0.78, ry: 0.92, speed: -0.0035 },
+      { radius: 2.68, tube: 0.007 * tubeBoost, color: 0x8c919b, opacity: isMobile ? 0.36 : 0.2, rx: 0.45, ry: -1.15, speed: 0.0028 },
     ];
 
     const rings: { group: THREE.Group; speed: number }[] = [];
@@ -143,8 +146,7 @@ function ThreePortraitStage() {
     });
 
     // 3. Fine compact 3D particle halo around the portrait
-    const isMobile = window.innerWidth < 768;
-    const particleCount = isMobile ? 480 : 820;
+    const particleCount = isMobile ? 540 : 820;
     const positions = new Float32Array(particleCount * 3);
     const colors = new Float32Array(particleCount * 3);
     const cSand = new THREE.Color(0xd2b48c);
@@ -173,10 +175,10 @@ function ThreePortraitStage() {
     pGeo.setAttribute("position", new THREE.BufferAttribute(positions, 3));
     pGeo.setAttribute("color", new THREE.BufferAttribute(colors, 3));
     const pMat = new THREE.PointsMaterial({
-      size: 0.024,
+      size: isMobile ? 0.036 : 0.024,
       vertexColors: true,
       transparent: true,
-      opacity: 0.62,
+      opacity: isMobile ? 0.8 : 0.62,
       blending: THREE.AdditiveBlending,
       depthWrite: false,
     });
@@ -218,13 +220,10 @@ function ThreePortraitStage() {
       camera.updateProjectionMatrix();
       renderer.setSize(width, height, false);
 
-      // Keep gyroscope compact, crisp, and centered directly behind the portrait on mobile & desktop
-      if (width < 260) {
-        baseScale = Math.min(0.62, Math.max(0.46, aspect * 0.72));
-        camera.position.z = 8.4;
-      } else if (width < 420) {
-        baseScale = 0.72;
-        camera.position.z = 8.6;
+      // Keep gyroscope vivid, spacious, and centered behind the portrait on both mobile & desktop
+      if (width < 480) {
+        baseScale = 0.88;
+        camera.position.z = 7.4;
       } else {
         baseScale = 0.82;
         camera.position.z = 8.0;
@@ -263,9 +262,9 @@ function ThreePortraitStage() {
         r.group.rotation.x += r.speed * 16 * dt;
       });
 
-      // Gentle autonomous 3D sway so the gyroscope feels alive even without a mouse on mobile
-      const autoSwayY = Math.sin(elapsed * 0.55) * 0.16;
-      const autoSwayX = Math.cos(elapsed * 0.42) * 0.1;
+      // Distinct autonomous 3D sway so the gyroscope feels alive even without a mouse on mobile
+      const autoSwayY = Math.sin(elapsed * 0.68) * (isMobile ? 0.28 : 0.16);
+      const autoSwayX = Math.cos(elapsed * 0.5) * (isMobile ? 0.16 : 0.1);
 
       root.position.x = ptrX * 0.22;
       root.position.y = -0.06 - ptrY * 0.16;
@@ -322,7 +321,7 @@ function ThreePortraitStage() {
     <div
       ref={containerRef}
       aria-hidden="true"
-      className="pointer-events-none absolute -inset-x-3 -inset-y-5 overflow-hidden opacity-90 [mask-image:radial-gradient(ellipse_at_center,black_42%,transparent_76%)] [-webkit-mask-image:radial-gradient(ellipse_at_center,black_42%,transparent_76%)] md:-inset-x-6 md:-inset-y-8 md:opacity-85"
+      className="pointer-events-none absolute -inset-x-5 -inset-y-4 overflow-hidden opacity-100 [mask-image:radial-gradient(ellipse_at_center,black_54%,transparent_86%)] [-webkit-mask-image:radial-gradient(ellipse_at_center,black_54%,transparent_86%)] md:-inset-x-6 md:-inset-y-8 md:opacity-85 md:[mask-image:radial-gradient(ellipse_at_center,black_40%,transparent_76%)] md:[-webkit-mask-image:radial-gradient(ellipse_at_center,black_40%,transparent_76%)]"
     >
       <canvas ref={canvasRef} className="block h-full w-full" />
     </div>

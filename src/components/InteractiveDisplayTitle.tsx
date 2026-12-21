@@ -128,7 +128,7 @@ export function InteractiveDisplayTitle() {
     <h1
       aria-label="Ibra Khalid Londang"
       onPointerLeave={handleLeaveContainer}
-      className="mt-7 select-none text-[clamp(1.55rem,8vw,3.75rem)] font-bold uppercase leading-[0.95] tracking-[-0.04em] md:mt-8 md:text-[clamp(2.55rem,6.5vw,5.2rem)]"
+      className="mt-6 select-none text-[clamp(2.2rem,11.2vw,3.4rem)] font-bold uppercase leading-[0.94] tracking-[-0.04em] md:mt-8 md:text-[clamp(2.55rem,6.5vw,5.2rem)]"
     >
       {LINES.map((line, lineIdx) => {
         const activeCharForLine = lineIdx === 0 ? activeChar0 : activeChar1;
@@ -219,23 +219,23 @@ export function InteractiveDisplayTitle() {
                         damping: 26,
                       }}
                       aria-hidden="true"
-                      className={`pointer-events-none absolute hidden md:block -inset-x-[3px] -inset-y-[2px] border border-dashed ${boxBorderClass}`}
+                      className={`pointer-events-none absolute block -inset-x-[2px] -inset-y-[1px] border border-dashed md:-inset-x-[3px] md:-inset-y-[2px] ${boxBorderClass}`}
                     >
                       <span
-                        className={`absolute -left-[3px] -top-[3px] h-[5px] w-[5px] ${handleBgClass}`}
+                        className={`absolute -left-[2.5px] -top-[2.5px] h-[4px] w-[4px] md:-left-[3px] md:-top-[3px] md:h-[5px] md:w-[5px] ${handleBgClass}`}
                       />
                       <span
-                        className={`absolute -right-[3px] -top-[3px] h-[5px] w-[5px] ${handleBgClass}`}
+                        className={`absolute -right-[2.5px] -top-[2.5px] h-[4px] w-[4px] md:-right-[3px] md:-top-[3px] md:h-[5px] md:w-[5px] ${handleBgClass}`}
                       />
                       <span
-                        className={`absolute -bottom-[3px] -left-[3px] h-[5px] w-[5px] ${handleBgClass}`}
+                        className={`absolute -bottom-[2.5px] -left-[2.5px] h-[4px] w-[4px] md:-bottom-[3px] md:-left-[3px] md:h-[5px] md:w-[5px] ${handleBgClass}`}
                       />
                       <span
-                        className={`absolute -bottom-[3px] -right-[3px] h-[5px] w-[5px] ${handleBgClass}`}
+                        className={`absolute -bottom-[2.5px] -right-[2.5px] h-[4px] w-[4px] md:-bottom-[3px] md:-right-[3px] md:h-[5px] md:w-[5px] ${handleBgClass}`}
                       />
                       {lineIdx === 0 && metrics && (
                         <span
-                          className={`absolute -top-6 left-0 whitespace-nowrap font-mono text-[10px] font-normal tracking-normal ${readoutColorClass}`}
+                          className={`absolute -top-5 left-0 whitespace-nowrap font-mono text-[9px] font-normal tracking-normal md:-top-6 md:text-[10px] ${readoutColorClass}`}
                         >
                           {isHoveredThis
                             ? `${pointerOffset.dx}, ${pointerOffset.dy}`
