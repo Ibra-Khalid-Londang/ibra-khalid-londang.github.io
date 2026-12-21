@@ -333,12 +333,12 @@ export const PROJECTS: ProjectItem[] = [
 ];
 
 export const SKILL_GROUPS: SkillGroup[] = [
-  { category: "Languages", items: ["PHP", "JavaScript", "SQL", "TypeScript", "Python", "Dart", "Java", "C++", "Rust", "PowerShell"] },
-  { category: "Web & mobile", items: ["Laravel", "Blade", "HTML", "CSS", "Tailwind CSS", "Alpine.js", "SVG", "React", "Next.js", "Axum", "Flutter", "flutter_map", "Tauri v2"] },
-  { category: "Data & reporting", items: ["MySQL", "Eloquent ORM", "SQLite", "Supabase Auth", "Supabase Storage", "IndexedDB", "Dompdf"] },
-  { category: "Vision & hardware", items: ["MediaPipe", "OpenCV", "NumPy", "scikit-learn", "SVM", "Arduino", "Processing"] },
+  { category: "Languages", items: ["PHP", "JavaScript", "SQL", "TypeScript", "Python", "Dart", "Java", "C++", "Rust", "Kotlin", "PowerShell"] },
+  { category: "Web & mobile", items: ["Laravel", "Blade", "Inertia.js", "HTML", "CSS", "Tailwind CSS", "Alpine.js", "SVG", "React", "Next.js", "Node.js", "Axum", "Tokio", "Flutter", "flutter_map", "Tauri v2", "Baileys"] },
+  { category: "Data & reporting", items: ["MySQL", "Eloquent ORM", "SQLite", "SQLx", "Supabase Auth", "Supabase Storage", "IndexedDB", "Dexie.js", "Dompdf"] },
+  { category: "AI, vision & hardware", items: ["Gemini API", "MediaPipe", "OpenCV", "NumPy", "scikit-learn", "SVM", "Arduino", "Processing"] },
   { category: "Design", items: ["Figma", "UI/UX design", "Interactive prototyping", "UML"] },
-  { category: "Infrastructure", items: ["VMware Workstation", "VirtualBox", "Windows Server", "Active Directory", "IIS", "Ubuntu Server", "Apache", "Nginx", "OpenSSH", "Docker", "Caddy", "Azure VM", "Netlify"] },
+  { category: "Infrastructure", items: ["Docker", "Caddy", "Azure VM", "Vercel", "Netlify", "Nginx", "Apache", "Ubuntu Server", "Windows Server", "Active Directory", "IIS", "OpenSSH", "VMware Workstation", "VirtualBox"] },
   { category: "Development & testing", items: ["Git", "GitHub Actions", "Laragon", "Composer", "npm", "Vite", "PHPUnit", "Playwright", "Flutter Test"] },
   { category: "Cybersecurity", items: ["Zenmap", "DNSRecon", "Nikto", "Metasploit", "Bettercap", "Docker", "DVWA", "sqlmap", "AWS CLI", "Hashcat", "John the Ripper", "OpenSSL"] },
 ];
