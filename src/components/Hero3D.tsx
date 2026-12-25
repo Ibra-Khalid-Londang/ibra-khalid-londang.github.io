@@ -32,12 +32,13 @@ function StaticFallback() {
       aria-hidden="true"
       className="pointer-events-none absolute inset-0 flex items-center justify-center overflow-hidden"
     >
-      <div className="h-[260px] w-[260px] rounded-full border border-[#D2B48C]/15 opacity-70 sm:h-[320px] sm:w-[320px]" />
+      <div className="h-[260px] w-[260px] rounded-full border border-accent/15 opacity-70 sm:h-[320px] sm:w-[320px]" />
     </div>
   );
 }
 
 function ThreePortraitStage() {
+  const [unsupported, setUnsupported] = useState(false);
   const containerRef = useRef<HTMLDivElement>(null);
   const canvasRef = useRef<HTMLCanvasElement>(null);
 
@@ -46,17 +47,21 @@ function ThreePortraitStage() {
     const canvas = canvasRef.current;
     if (!container || !canvas) return;
 
+    const context = canvas.getContext("webgl2", { alpha: true, antialias: true });
+    if (!context) {
+      setUnsupported(true);
+      return;
+    }
+
     const scene = new THREE.Scene();
     const camera = new THREE.PerspectiveCamera(42, 1, 0.1, 100);
     camera.position.set(0, 0, 8.2);
 
     const renderer = new THREE.WebGLRenderer({
       canvas,
-      alpha: true,
-      antialias: true,
-      powerPreference: "high-performance",
+      context,
     });
-    renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 1.75));
+    renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, window.innerWidth < 768 ? 1.25 : 1.5));
     renderer.setClearColor(0x000000, 0);
 
     const root = new THREE.Group();
@@ -195,16 +200,13 @@ function ThreePortraitStage() {
     let scrollFactor = 0;
     let baseScale = 0.8;
 
-    const handlePointerMove = (e: PointerEvent) => {
+    const handlePointerMove = (e: PointerEvent | Touch) => {
       targetPtrX = (e.clientX / Math.max(1, window.innerWidth) - 0.5) * 2;
       targetPtrY = (e.clientY / Math.max(1, window.innerHeight) - 0.5) * 2;
     };
 
     const handleTouchMove = (e: TouchEvent) => {
-      const touch = e.touches[0];
-      if (!touch) return;
-      targetPtrX = (touch.clientX / Math.max(1, window.innerWidth) - 0.5) * 2;
-      targetPtrY = (touch.clientY / Math.max(1, window.innerHeight) - 0.5) * 2;
+      if (e.touches[0]) handlePointerMove(e.touches[0]);
     };
 
     const handleScroll = () => {
@@ -244,6 +246,14 @@ function ThreePortraitStage() {
     let lastTime = performance.now();
 
     const renderFrame = (now: number) => {
+      if (!isVisible || document.hidden) {
+        rafId = 0;
+        return;
+      }
+      if (now - lastTime < (isMobile ? 32 : 15)) {
+        rafId = requestAnimationFrame(renderFrame);
+        return;
+      }
       const dt = Math.min(0.05, (now - lastTime) / 1000);
       lastTime = now;
 
@@ -274,11 +284,7 @@ function ThreePortraitStage() {
 
       renderer.render(scene, camera);
 
-      if (isVisible && !document.hidden) {
-        rafId = requestAnimationFrame(renderFrame);
-      } else {
-        rafId = 0;
-      }
+      rafId = requestAnimationFrame(renderFrame);
     };
 
     const interObs = new IntersectionObserver(([entry]) => {
@@ -317,6 +323,8 @@ function ThreePortraitStage() {
     };
   }, []);
 
+  if (unsupported) return <StaticFallback />;
+
   return (
     <div
       ref={containerRef}
@@ -329,29 +337,6 @@ function ThreePortraitStage() {
 }
 
 export function Hero3D() {
-  const [canRenderWebGL, setCanRenderWebGL] = useState(false);
-
-  useEffect(() => {
-    const reducedMotion = window.matchMedia(
-      "(prefers-reduced-motion: reduce)"
-    ).matches;
-    if (reducedMotion) {
-      setCanRenderWebGL(false);
-      return;
-    }
-    try {
-      const c = document.createElement("canvas");
-      const gl = c.getContext("webgl2") || c.getContext("webgl");
-      setCanRenderWebGL(Boolean(gl));
-    } catch {
-      setCanRenderWebGL(false);
-    }
-  }, []);
-
-  if (!canRenderWebGL) {
-    return <StaticFallback />;
-  }
-
   return (
     <WebGLErrorBoundary fallback={<StaticFallback />}>
       <ThreePortraitStage />

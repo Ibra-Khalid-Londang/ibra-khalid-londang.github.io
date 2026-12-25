@@ -1,5 +1,7 @@
 "use client";
 
+import { useLanguage } from "@/components/Preferences";
+import { ImageLink } from "@/components/ImageLink";
 import { useState } from "react";
 import { ArrowUpRight } from "lucide-react";
 
@@ -34,20 +36,22 @@ const groups = [
 
 const allScreens = groups.flatMap((group) => group.screens);
 
+const gallery = allScreens.map(item => ({ src: "/motocare/" + item.file + ".webp", caption: item.caption }));
+
 export function AppScreens() {
+  const { t } = useLanguage();
   const [selected, setSelected] = useState(allScreens[0]);
   const imagePath = `/motocare/${selected.file}.webp`;
 
   return (
-    <section id="app-screens" aria-labelledby="screens-title" className="scroll-mt-6 border-t border-[#303239] py-10 sm:py-14">
-      <h2 id="screens-title" className="text-3xl font-semibold tracking-tight">Inside the Flutter app</h2>
-      <p className="mt-3 max-w-2xl leading-relaxed text-[#B4B7BE]">
-        These 11 screens were captured from the app running on localhost in mock mode.
-        The records use sample data, and the mechanic’s movement and arrival times are simulated.
+    <section id="app-screens" aria-labelledby="screens-title" className="scroll-mt-6 border-t border-rule py-10 sm:py-14">
+      <h2 id="screens-title" className="text-3xl font-semibold tracking-tight">{t("Inside the Flutter app")}</h2>
+      <p className="mt-3 max-w-2xl leading-relaxed text-muted">
+        {t("These 11 screens were captured from the app running on localhost in mock mode. The records use sample data, and the mechanic’s movement and arrival times are simulated.")}
       </p>
       <div className="mt-7 grid gap-6 md:grid-cols-[minmax(17rem,0.85fr)_minmax(0,1.15fr)] md:gap-12">
         <div>
-          <label htmlFor="screen-choice" className="block text-sm font-medium md:hidden">Choose a screen</label>
+          <label htmlFor="screen-choice" className="block text-sm font-medium md:hidden">{t("Choose a screen")}</label>
           <select
             id="screen-choice"
             value={selected.file}
@@ -55,18 +59,18 @@ export function AppScreens() {
               const next = allScreens.find((screen) => screen.file === event.target.value);
               if (next) setSelected(next);
             }}
-            className="mt-2 min-h-11 w-full rounded-md border border-[#45474D] bg-[#161719] px-3 text-base md:hidden"
+            className="mt-2 min-h-11 w-full rounded-md border border-rule bg-raised px-3 text-base md:hidden"
           >
             {groups.map((group) => (
-              <optgroup key={group.name} label={group.name}>
-                {group.screens.map((screen) => <option key={screen.file} value={screen.file}>{screen.label}</option>)}
+              <optgroup key={group.name} label={t(group.name)}>
+                {group.screens.map((screen) => <option key={screen.file} value={screen.file}>{t(screen.label)}</option>)}
               </optgroup>
             ))}
           </select>
           <div className="hidden space-y-5 md:block">
             {groups.map((group) => (
               <fieldset key={group.name} className="min-w-0">
-                <legend className="mb-2 text-sm font-semibold text-[#F7F6F2]">{group.name}</legend>
+                <legend className="mb-2 text-sm font-semibold text-ink">{t(group.name)}</legend>
                 <div className="flex flex-wrap gap-2">
                   {group.screens.map((screen) => (
                     <button
@@ -75,9 +79,9 @@ export function AppScreens() {
                       aria-pressed={screen.file === selected.file}
                       aria-controls="motocare-screen-preview"
                       onClick={() => setSelected(screen)}
-                      className="min-h-11 rounded-lg border border-[#35373D] px-3 text-left text-sm text-[#B4B7BE] hover:border-[#D2B48C] aria-pressed:border-[#D2B48C] aria-pressed:bg-[#D2B48C] aria-pressed:text-[#101112]"
+                      className="min-h-11 rounded-lg border border-rule px-3 text-left text-sm text-muted hover:border-accent aria-pressed:border-accent aria-pressed:bg-accent aria-pressed:text-canvas"
                     >
-                      {screen.label}
+                      {t(screen.label)}
                     </button>
                   ))}
                 </div>
@@ -86,15 +90,15 @@ export function AppScreens() {
           </div>
         </div>
         <figure id="motocare-screen-preview" className="min-w-0">
-          <div className="flex justify-center rounded-xl border border-[#294745] bg-[#102C2C] px-4 py-5 sm:py-6">
-            <img key={selected.file} src={imagePath} alt={selected.label + " screen in the MotoCare app"} width={860} height={1864}
-              className="h-auto w-full max-w-[17.5rem] rounded-2xl shadow-lg" />
+          <div className="flex justify-center rounded-xl border border-rule bg-mint px-4 py-5 sm:py-6">
+            <ImageLink href={imagePath} slides={gallery} className="flex justify-center"><img key={selected.file} src={imagePath} alt={t(selected.label) + " " + t("screen in the MotoCare app")} width={860} height={1864}
+              className="h-auto w-full max-w-[17.5rem] rounded-2xl shadow-lg" /></ImageLink>
           </div>
           <figcaption className="mt-4">
-            <p aria-live="polite" className="max-w-prose text-sm leading-relaxed text-[#C3C5CA]">{selected.caption}</p>
-            <a href={imagePath} className="mt-1 inline-flex min-h-11 items-center gap-1.5 text-sm text-[#D2B48C] hover:underline">
-              Open full-size screenshot <ArrowUpRight size={15} aria-hidden="true" />
-            </a>
+            <p aria-live="polite" className="max-w-prose text-sm leading-relaxed text-copy">{t(selected.caption)}</p>
+            <ImageLink slides={gallery} href={imagePath} className="mt-1 inline-flex min-h-11 items-center gap-1.5 text-sm text-accent hover:underline">
+              {t("Open full-size screenshot")} <ArrowUpRight size={15} aria-hidden="true" />
+            </ImageLink>
           </figcaption>
         </figure>
       </div>

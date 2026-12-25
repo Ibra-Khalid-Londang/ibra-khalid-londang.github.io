@@ -1,5 +1,6 @@
+import { LanguageProvider } from "@/components/Preferences";
+import { BackToTop } from "@/components/BackToTop";
 import type { Metadata } from "next";
-import "@designcodeio/threeui/style.css";
 import "./globals.css";
 
 export const metadata: Metadata = {
@@ -36,9 +37,15 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en" className="dark" suppressHydrationWarning>
-      <body className="bg-[#050506] text-[#F7F6F2] antialiased selection:bg-[#D2B48C]/25 selection:text-[#F7F6F2]">
-        {children}
+    <html lang="en" data-theme="dark" suppressHydrationWarning>
+      <head>
+        <script dangerouslySetInnerHTML={{ __html: 'try{if(localStorage.getItem("theme")==="light")document.documentElement.dataset.theme="light"}catch{}' }} />
+      </head>
+      <body className="bg-canvas text-ink antialiased selection:bg-accent/25 selection:text-ink">
+        <LanguageProvider>
+          {children}
+          <BackToTop />
+        </LanguageProvider>
       </body>
     </html>
   );

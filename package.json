@@ -4,9 +4,11 @@
   "private": true,
   "scripts": {
     "dev": "next dev",
+    "prebuild": "node scripts/check-translations.mjs",
     "build": "next build",
+    "postbuild": "node scripts/secure-export.mjs",
     "start": "next start",
-    "lint": "next lint"
+    "check": "tsc --noEmit --noUnusedLocals --noUnusedParameters"
   },
   "dependencies": {
     "@designcodeio/threeui": "^1.2.0",

@@ -1,5 +1,7 @@
 "use client";
 
+import { useLanguage } from "@/components/Preferences";
+import { ImageLink } from "@/components/ImageLink";
 import { useState } from "react";
 import { ArrowUpRight, Expand } from "lucide-react";
 
@@ -55,9 +57,12 @@ const pages = [
 ];
 
 const image = (file: string) => `/paradoks-mesuji/${file}.webp`;
-const action = "inline-flex min-h-11 items-center gap-2 text-sm font-medium text-[#D2B48C] hover:underline";
+const action = "inline-flex min-h-11 items-center gap-2 text-sm font-medium text-accent hover:underline";
+
+const gallery = pages.flatMap(page => page.views.map(item => ({ src: image(item.file), caption: item.caption })));
 
 export function DashboardTour({ liveUrl }: { liveUrl: string }) {
+  const { t } = useLanguage();
   const [selected, setSelected] = useState(pages[0]);
   const [index, setIndex] = useState(0);
   const view = selected.views[index];
@@ -69,53 +74,53 @@ export function DashboardTour({ liveUrl }: { liveUrl: string }) {
   }
 
   return (
-    <section id="dashboard-tour" aria-labelledby="tour-title" className="scroll-mt-5 border-b border-[#303239] py-10 sm:py-14">
-      <h2 id="tour-title" className="text-3xl font-semibold tracking-tight">Inside the dashboard</h2>
-      <p className="mt-3 text-[#B4B7BE]">Explore four pages through 16 views from the live Indonesian dashboard.</p>
+    <section id="dashboard-tour" aria-labelledby="tour-title" className="scroll-mt-5 border-b border-rule py-10 sm:py-14">
+      <h2 id="tour-title" className="text-3xl font-semibold tracking-tight">{t("Inside the dashboard")}</h2>
+      <p className="mt-3 text-muted">{t("Explore four pages through 16 views from the live Indonesian dashboard.")}</p>
       <div className="mt-6 grid items-start gap-6 lg:grid-cols-[16rem_minmax(0,1fr)] lg:gap-9">
         <div>
-          <label htmlFor="page-choice" className="block text-sm lg:hidden">Dashboard page</label>
-          <select id="page-choice" className="mt-2 min-h-11 w-full rounded-lg border border-[#45474D] bg-[#161719] px-3 lg:hidden"
+          <label htmlFor="page-choice" className="block text-sm lg:hidden">{t("Dashboard page")}</label>
+          <select id="page-choice" className="mt-2 min-h-11 w-full rounded-lg border border-rule bg-raised px-3 lg:hidden"
             value={selected.id} onChange={(e) => choosePage(pages[e.target.selectedIndex])}>
-            {pages.map((page, i) => <option key={page.id} value={page.id}>{i + 1}. {page.name}</option>)}
+            {pages.map((page, i) => <option key={page.id} value={page.id}>{i + 1}. {t(page.name)}</option>)}
           </select>
-          <div role="group" aria-label="Dashboard pages" className="hidden space-y-2 lg:block">
+          <div role="group" aria-label={t("Dashboard pages")} className="hidden space-y-2 lg:block">
             {pages.map((page, i) => (
               <button key={page.id} type="button" aria-pressed={page === selected} aria-controls="page-preview"
                 onClick={() => choosePage(page)}
-                className="flex min-h-12 w-full items-center gap-3 rounded-lg border border-[#35373D] px-3 text-left text-sm font-medium text-[#C2C4C9] hover:border-[#D2B48C] aria-pressed:border-[#D2B48C] aria-pressed:bg-[#D2B48C] aria-pressed:text-[#101112]">
-                <span className="font-mono text-xs">0{i + 1}</span>{page.name}
+                className="flex min-h-12 w-full items-center gap-3 rounded-lg border border-rule px-3 text-left text-sm font-medium text-copy hover:border-accent aria-pressed:border-accent aria-pressed:bg-accent aria-pressed:text-canvas">
+                <span className="font-mono text-xs">0{i + 1}</span>{t(page.name)}
               </button>
             ))}
           </div>
-          <p className="mt-4 text-sm leading-relaxed text-[#C2C4C9]">{selected.intro}</p>
+          <p className="mt-4 text-sm leading-relaxed text-copy">{t(selected.intro)}</p>
           <a className={action} href={liveUrl + selected.path + ("query" in view ? view.query : "")} target="_blank" rel="noopener noreferrer">
-            Open live page <ArrowUpRight size={15} aria-hidden="true" />
+            {t("Open live page")} <ArrowUpRight size={15} aria-hidden="true" />
           </a>
         </div>
         <div className="min-w-0" id="page-preview">
-          <div role="group" aria-label={selected.name + " views"} className="grid grid-cols-2 gap-2 sm:grid-cols-4">
+          <div role="group" aria-label={t("Views") + " · " + t(selected.name)} className="grid grid-cols-2 gap-2 sm:grid-cols-4">
             {selected.views.map((item, i) => (
               <button key={item.file} type="button" aria-pressed={i === index} aria-controls="view-preview" onClick={() => setIndex(i)}
-                className="flex min-h-11 items-center gap-2 rounded-lg border border-[#35373D] p-1.5 text-left text-xs text-[#C2C4C9] hover:border-[#D2B48C] aria-pressed:border-[#D2B48C] aria-pressed:bg-[#28231C] aria-pressed:text-[#F5DBB9] sm:flex-col sm:text-center sm:text-sm">
+                className="flex min-h-11 items-center gap-2 rounded-lg border border-rule p-1.5 text-left text-xs text-copy hover:border-accent aria-pressed:border-accent aria-pressed:bg-tint aria-pressed:text-accent sm:flex-col sm:text-center sm:text-sm">
                 <img src={image(item.file)} width={1432} height={item.height} alt="" loading="lazy"
                   className="h-8 w-10 rounded object-cover sm:h-16 sm:w-full" />
-                {item.label}
+                {t(item.label)}
               </button>
             ))}
           </div>
           <figure className="mt-4" id="view-preview">
-            <a href={src} target="_blank" rel="noopener noreferrer" className="block cursor-zoom-in">
-              <img src={src} width={1432} height={view.height} alt={selected.name + ", " + view.label + " in the Paradoks Mesuji dashboard"}
+            <ImageLink slides={gallery} href={src} target="_blank" rel="noopener noreferrer" className="block cursor-zoom-in">
+              <img src={src} width={1432} height={view.height} alt={t(selected.name) + ", " + t(view.label) + " " + t("in the Paradoks Mesuji dashboard")}
                 className="aspect-[16/10] w-full rounded-lg bg-[#FBFAF9] object-contain" />
-            </a>
+            </ImageLink>
             <figcaption className="mt-4">
-              <p aria-live="polite" aria-atomic="true" className="leading-relaxed text-[#C2C4C9]">
-                <strong className="font-medium text-[#F7F6F2]">{view.label}. </strong>{view.caption}
+              <p aria-live="polite" aria-atomic="true" className="leading-relaxed text-copy">
+                <strong className="font-medium text-ink">{t(view.label)}. </strong>{t(view.caption)}
               </p>
               <div className="mt-1 flex flex-wrap gap-x-5">
-                <a className={action} href={src} target="_blank" rel="noopener noreferrer">Open full-size screenshot <Expand size={15} aria-hidden="true" /></a>
-                <a className={action} href={image(selected.id + "-full")} target="_blank" rel="noopener noreferrer">View entire page <ArrowUpRight size={15} aria-hidden="true" /></a>
+                <ImageLink slides={gallery} className={action} href={src} target="_blank" rel="noopener noreferrer">{t("Open full-size screenshot")} <Expand size={15} aria-hidden="true" /></ImageLink>
+                <ImageLink caption={t(selected.name)} className={action} href={image(selected.id + "-full")} target="_blank" rel="noopener noreferrer">{t("View entire page")} <ArrowUpRight size={15} aria-hidden="true" /></ImageLink>
               </div>
             </figcaption>
           </figure>

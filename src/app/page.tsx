@@ -7,7 +7,7 @@ import { ContactSection } from "@/components/ContactSection";
 
 export default function HomePage() {
   return (
-    <div className="min-h-screen bg-[#050506] text-[#F7F6F2]">
+    <div className="min-h-screen bg-canvas text-ink">
       <Navbar />
       <main>
         <Hero />

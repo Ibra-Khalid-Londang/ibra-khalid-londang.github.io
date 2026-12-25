@@ -1,7 +1,8 @@
 "use client";
 
+import { useReducedMotion } from "./useReducedMotion";
 import { useState, useEffect, useRef } from "react";
-import { motion, useReducedMotion } from "framer-motion";
+import { motion, useInView } from "framer-motion";
 
 interface LineConfig {
   text: string;
@@ -23,6 +24,8 @@ const LINES: LineConfig[] = [
 ];
 
 export function InteractiveDisplayTitle() {
+  const title = useRef<HTMLHeadingElement>(null);
+  const visible = useInView(title);
   const shouldReduceMotion = useReducedMotion();
 
   // Independent autonomous active index for each line (like a graphic design vector sweep)
@@ -49,7 +52,7 @@ export function InteractiveDisplayTitle() {
 
   // Autonomous smooth glide on Line 1 & Line 2 when not hovered
   useEffect(() => {
-    if (shouldReduceMotion || hoverTarget !== null) return;
+    if (!visible || shouldReduceMotion || hoverTarget !== null) return;
 
     const timer0 = window.setInterval(() => {
       setAutoIdx0((prev) => (prev + 1) % LINES[0].validIndices.length);
@@ -63,7 +66,7 @@ export function InteractiveDisplayTitle() {
       window.clearInterval(timer0);
       window.clearInterval(timer1);
     };
-  }, [shouldReduceMotion, hoverTarget]);
+  }, [visible, shouldReduceMotion, hoverTarget]);
 
   const activeChar0 =
     hoverTarget?.line === 0
@@ -126,6 +129,7 @@ export function InteractiveDisplayTitle() {
 
   return (
     <h1
+      ref={title}
       aria-label="Ibra Khalid Londang"
       onPointerLeave={handleLeaveContainer}
       className="mt-6 select-none text-[clamp(2.2rem,11.2vw,3.4rem)] font-bold uppercase leading-[0.94] tracking-[-0.04em] md:mt-8 md:text-[clamp(2.55rem,6.5vw,5.2rem)]"
@@ -133,14 +137,14 @@ export function InteractiveDisplayTitle() {
       {LINES.map((line, lineIdx) => {
         const activeCharForLine = lineIdx === 0 ? activeChar0 : activeChar1;
         const isLineHovered = hoverTarget?.line === lineIdx;
-        const strokeColor = line.accent ? "#D2B48C" : "#F7F6F2";
+        const strokeColor = line.accent ? "var(--accent)" : "var(--ink-primary)";
         const boxBorderClass = line.accent
-          ? "border-[#D2B48C]/90"
-          : "border-[#F7F6F2]/85";
-        const handleBgClass = line.accent ? "bg-[#D2B48C]" : "bg-[#F7F6F2]";
+          ? "border-accent/90"
+          : "border-ink/85";
+        const handleBgClass = line.accent ? "bg-accent" : "bg-ink";
         const readoutColorClass = line.accent
-          ? "text-[#D2B48C]"
-          : "text-[#F7F6F2]/85";
+          ? "text-accent"
+          : "text-ink/85";
         const metrics = boxMetrics[lineIdx];
 
         return (
@@ -148,7 +152,7 @@ export function InteractiveDisplayTitle() {
             key={line.text}
             aria-hidden="true"
             className={`block ${
-              line.accent ? "text-[#D2B48C]" : "text-[#F7F6F2]"
+              line.accent ? "text-accent" : "text-ink"
             }`}
           >
             {line.text.split("").map((char, charIdx) => {
@@ -202,7 +206,7 @@ export function InteractiveDisplayTitle() {
                   style={
                     isActive
                       ? {
-                          color: "transparent",
+                          color: line.accent ? "var(--accent)" : "var(--ink-secondary)",
                           WebkitTextStroke: `1.5px ${strokeColor}`,
                         }
                       : undefined

@@ -1,5 +1,7 @@
 "use client";
 
+import { useLanguage } from "@/components/Preferences";
+import { ImageLink } from "@/components/ImageLink";
 import { useState } from "react";
 import { ArrowUpRight } from "lucide-react";
 
@@ -22,43 +24,45 @@ const screens = [
     caption: "The evaluation table shows which targets were met in the simulation and which still require a field test. Measuring order preparation time would require working with pharmacy staff." },
 ];
 
+const gallery = screens.map(item => ({ src: "/farmasight/" + item.file + ".webp", caption: item.caption }));
+
 export function PrototypeScreens() {
+  const { t } = useLanguage();
   const [selectedFile, setSelectedFile] = useState(screens[0].file);
   const selected = screens.find((screen) => screen.file === selectedFile) ?? screens[0];
   const imagePath = `/farmasight/${selected.file}.webp`;
 
   return (
-    <section id="prototype" aria-labelledby="prototype-title" className="scroll-mt-5 border-t border-[#303239] py-10 sm:py-12">
-      <h2 id="prototype-title" className="text-3xl font-semibold tracking-tight">Inside the prototype</h2>
-      <p className="mt-3 max-w-2xl leading-relaxed text-[#C3C5CA]">
-        Follow a medicine from the stock overview to an order decision. The dashboard uses
-        synthetic data to demonstrate the workflow.
+    <section id="prototype" aria-labelledby="prototype-title" className="scroll-mt-5 border-t border-rule py-10 sm:py-12">
+      <h2 id="prototype-title" className="text-3xl font-semibold tracking-tight">{t("Inside the prototype")}</h2>
+      <p className="mt-3 max-w-2xl leading-relaxed text-copy">
+        {t("Follow a medicine from the stock overview to an order decision. The dashboard uses synthetic data to demonstrate the workflow.")}
       </p>
-      <label htmlFor="farmasight-screen" className="mt-5 block text-sm font-medium sm:hidden">Choose a screen</label>
+      <label htmlFor="farmasight-screen" className="mt-5 block text-sm font-medium sm:hidden">{t("Choose a screen")}</label>
       <select id="farmasight-screen" value={selected.file} onChange={(event) => setSelectedFile(event.target.value)}
-        className="mt-2 min-h-11 w-full rounded-lg border border-[#45474D] bg-[#161719] px-3 sm:hidden">
-        {screens.map((screen) => <option key={screen.file} value={screen.file}>{screen.label}</option>)}
+        className="mt-2 min-h-11 w-full rounded-lg border border-rule bg-raised px-3 sm:hidden">
+        {screens.map((screen) => <option key={screen.file} value={screen.file}>{t(screen.label)}</option>)}
       </select>
-      <div className="mt-6 hidden flex-wrap gap-2 sm:flex" role="group" aria-label="Dashboard screens">
+      <div className="mt-6 hidden flex-wrap gap-2 sm:flex" role="group" aria-label={t("Dashboard screens")}>
         {screens.map((screen) => (
           <button key={screen.file} type="button" aria-pressed={screen.file === selectedFile}
             aria-controls="dashboard-preview" onClick={() => setSelectedFile(screen.file)}
-            className="min-h-11 rounded-lg border border-[#35373D] px-3 text-sm text-[#C3C5CA] hover:border-[#AFC7BA] aria-pressed:border-[#BFD7C6] aria-pressed:bg-[#BFD7C6] aria-pressed:text-[#10241B]">
-            {screen.label}
+            className="min-h-11 rounded-lg border border-rule px-3 text-sm text-copy hover:border-sage aria-pressed:border-[#BFD7C6] aria-pressed:bg-[#BFD7C6] aria-pressed:text-[#10241B]">
+            {t(screen.label)}
           </button>
         ))}
       </div>
       <figure id="dashboard-preview" className="mt-4">
-        <a href={imagePath} aria-label={`Open full-size ${selected.label.toLowerCase()} screenshot`}
-          className="flex aspect-[16/10] items-center justify-center overflow-hidden rounded-xl border border-[#35433C] bg-[#17211C] sm:aspect-[16/9]">
-          <img src={imagePath} alt={`${selected.label} in the FarmaSight dashboard prototype`}
+        <ImageLink slides={gallery} href={imagePath} aria-label={t("Open full size") + " · " + t(selected.label)}
+          className="flex aspect-[16/10] items-center justify-center overflow-hidden rounded-xl border border-rule bg-mint sm:aspect-[16/9]">
+          <img src={imagePath} alt={t(selected.label) + " " + t("in the FarmaSight dashboard prototype")}
             width={selected.width} height={selected.height} className="h-full w-full object-contain" />
-        </a>
+        </ImageLink>
         <figcaption className="mt-3 flex flex-wrap items-baseline justify-between gap-x-6">
-          <p aria-live="polite" className="max-w-[48rem] text-sm leading-relaxed text-[#C3C5CA]">{selected.caption}</p>
-          <a href={imagePath} className="inline-flex min-h-11 items-center gap-1.5 text-sm text-[#D2B48C] hover:underline">
-            Open full size <ArrowUpRight size={15} aria-hidden="true" />
-          </a>
+          <p aria-live="polite" className="max-w-[48rem] text-sm leading-relaxed text-copy">{t(selected.caption)}</p>
+          <ImageLink slides={gallery} href={imagePath} className="inline-flex min-h-11 items-center gap-1.5 text-sm text-accent hover:underline">
+            {t("Open full size")} <ArrowUpRight size={15} aria-hidden="true" />
+          </ImageLink>
         </figcaption>
       </figure>
     </section>

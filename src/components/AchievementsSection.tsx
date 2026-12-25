@@ -1,25 +1,28 @@
 "use client";
 
+import { useLanguage } from "@/components/Preferences";
+import { ImageLink } from "./ImageLink";
 import { useState } from "react";
 import { ArrowUpRight, ChevronDown, Trophy, BookOpen, GraduationCap, FlaskConical } from "lucide-react";
 import { ACHIEVEMENTS, MESUJI_CERTIFICATE, type AchievementItem } from "@/data/portfolio";
 
 const evidenceAction =
-  "inline-flex min-h-11 items-center gap-1.5 rounded-sm text-sm font-semibold text-[#D2B48C] underline decoration-[#D2B48C]/45 underline-offset-4 hover:text-[#F7F6F2] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#D2B48C]";
+  "inline-flex min-h-11 items-center gap-1.5 rounded-sm text-sm font-semibold text-accent underline decoration-accent/45 underline-offset-4 hover:text-ink focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-accent";
 
-function AchievementEvidence({ evidenceId }: Pick<AchievementItem, "evidenceId">) {
+function AchievementEvidence({ evidenceId, title }: Pick<AchievementItem, "evidenceId" | "title">) {
+  const { t } = useLanguage();
   if (evidenceId === "chelution-pkm") return null;
   if (evidenceId === "english-learning") {
     return (
       <details className="group mt-2 max-w-[65ch]">
         <summary className={`${evidenceAction} cursor-pointer list-none [&::-webkit-details-marker]:hidden`}>
-          Read research brief
+          {t("Read research brief")}
           <ChevronDown aria-hidden="true" size={15} className="group-open:rotate-180" />
         </summary>
-        <div className="mt-2 space-y-3 border-l-2 border-[#514838] pl-4 text-sm leading-relaxed text-[#C2C4C9]">
-          <p>How do students encounter English on TikTok when they study on their own? Our team surveyed 44 students about their viewing habits and asked them to rate features such as captions and exposure to spoken English.</p>
-          <p>When asked how they found English-learning content, 65.9% said they sometimes watched it when it appeared in their recommended feed. A further 25% said they frequently sought it out.</p>
-          <p>These figures describe viewing habits in this group. Measuring gains in English proficiency would require a separate language assessment.</p>
+        <div className="mt-2 space-y-3 border-l-2 border-rule pl-4 text-sm leading-relaxed text-copy">
+          <p>{t("How do students encounter English on TikTok when they study on their own? Our team surveyed 44 students about their viewing habits and asked them to rate features such as captions and exposure to spoken English.")}</p>
+          <p>{t("When asked how they found English-learning content, 65.9% said they sometimes watched it when it appeared in their recommended feed. A further 25% said they frequently sought it out.")}</p>
+          <p>{t("These figures describe viewing habits in this group. Measuring gains in English proficiency would require a separate language assessment.")}</p>
         </div>
       </details>
     );
@@ -34,7 +37,10 @@ function AchievementEvidence({ evidenceId }: Pick<AchievementItem, "evidenceId">
       ["/projects/paradoks-mesuji/", "Explore Paradoks Mesuji"],
     ],
     adapter: [["/achievements/adapter-pattern-excerpt.pdf", "Read the UML excerpt (PDF)"]],
-    farmasight: [["/achievements/farmasight-certificate.pdf", "View Top 10 certificate (PDF)"]],
+    farmasight: [
+      ["/achievements/farmasight-certificate.pdf", "View Top 10 certificate (PDF)"],
+      ["/projects/farmasight/", "Explore FarmaSight"],
+    ],
     narasi: [
       ["/achievements/narasi-essay.pdf", "Read the essay (PDF, Indonesian)"],
       ["/achievements/narasi-ranking.pdf", "View final ranking (PDF)"],
@@ -52,12 +58,28 @@ function AchievementEvidence({ evidenceId }: Pick<AchievementItem, "evidenceId">
 
   return (
     <div className="mt-2 flex flex-wrap items-center gap-x-5 gap-y-1">
-      {links[evidenceId].map(([href, label]) => (
-        <a key={href} className={evidenceAction} href={href}>
-          {label}
-          <ArrowUpRight aria-hidden="true" size={15} />
-        </a>
-      ))}
+      {links[evidenceId].map(([href, label]) => {
+        if (href.endsWith("-certificate.pdf")) {
+          const preview = href.replace(".pdf", ".webp");
+          return (
+            <div key={href} className="flex w-full flex-wrap items-center gap-x-4">
+              <ImageLink href={preview} pdf={href} caption={title} aria-label={t("Preview certificate") + " · " + title}
+                className="flex min-h-11 items-center gap-3 py-2 text-sm font-medium text-accent hover:underline">
+                <img src={preview} alt="" loading="lazy" width={92} height={65} className="h-16 w-[92px] rounded border border-rule object-contain" />
+                {t("Preview certificate")}
+              </ImageLink>
+              <a href={href} target="_blank" rel="noopener noreferrer" className={evidenceAction} aria-label={t(label)}>
+                {t("PDF (Indonesian)")} <ArrowUpRight aria-hidden="true" size={15} />
+              </a>
+            </div>
+          );
+        }
+        return (
+          <a key={href} className={evidenceAction} href={href}>
+            {t(label)}<ArrowUpRight aria-hidden="true" size={15} />
+          </a>
+        );
+      })}
     </div>
   );
 }
@@ -74,24 +96,26 @@ const marks = {
 };
 
 function Highlight({ item }: { item: AchievementItem }) {
+  const { t } = useLanguage();
   const Icon = marks[item.category];
   return (
-    <li className="rounded-xl bg-[#151619] p-5">
+    <li className="rounded-xl bg-raised p-5">
       <div className="flex flex-wrap items-center justify-between gap-2">
-        <span className="flex items-center gap-2 text-sm font-medium text-[#D2B48C]">
-          <Icon size={18} aria-hidden="true" /> {item.category}
+        <span className={item.distinction ? "inline-flex items-center gap-2 rounded-md bg-tint px-2.5 py-1 text-sm font-semibold text-accent" : "flex items-center gap-2 text-sm font-medium text-accent"}>
+          <Icon size={18} aria-hidden="true" /> {t(item.distinction ?? item.category)}
         </span>
-        <span className="text-xs text-[#BCB4AA]">{item.date}</span>
+        <span className="text-xs text-muted">{t(item.date)}</span>
       </div>
       <div className="mt-3 flex items-start gap-3 sm:gap-4">
         <div className="min-w-0">
-          <h3 className="text-xl font-semibold tracking-tight">{item.title}</h3>
-          <p className="mt-1 text-sm text-[#D1D3D7]">{item.description}</p>
+          <h3 className="text-xl font-semibold tracking-tight">{t(item.title)}</h3>
+          {item.organizer && <p className="mt-1 text-sm text-muted">{t(item.organizer)}</p>}
+          <p className="mt-2 text-sm leading-relaxed text-copy">{t(item.description)}</p>
         </div>
         {item.evidenceId === "adapter" && (
           <img
             src="/achievements/adapter-cover.webp"
-            alt="Cover of Ibra Khalid Londang’s book, Desain Pattern — Adapter"
+            alt={t("Cover of Ibra Khalid Londang’s book, Desain Pattern · Adapter")}
             loading="lazy"
             width="328"
             height="464"
@@ -99,25 +123,25 @@ function Highlight({ item }: { item: AchievementItem }) {
           />
         )}
         {item.evidenceId === "sentra" && (
-          <a
+          <ImageLink
             href="/achievements/sentra-schedule.webp"
-            aria-label="Open SENTRA’s schedule conflict screen"
+            aria-label={t("Open SENTRA’s schedule conflict screen")}
             className="mt-1 shrink-0 self-start rounded-sm"
           >
             <img
               src="/achievements/sentra-schedule.webp"
-              alt="Schedule conflict warning in the SENTRA student prototype"
+              alt={t("Schedule conflict warning in the SENTRA student prototype")}
               loading="lazy"
               width="312"
               height="675"
               className="h-auto w-14 rounded-sm sm:w-16"
             />
-          </a>
+          </ImageLink>
         )}
 
       </div>
-      {item.status && <p className="mt-2 text-xs leading-relaxed text-[#D2B48C]">{item.status}</p>}
-      <AchievementEvidence evidenceId={item.evidenceId} />
+      {item.status && <p className="mt-2 text-xs leading-relaxed text-accent">{t(item.status)}</p>}
+      <AchievementEvidence evidenceId={item.evidenceId} title={t(item.title)} />
     </li>
   );
 }
@@ -127,13 +151,14 @@ const publications = ACHIEVEMENTS.filter(writing);
 const heading = "text-2xl font-semibold tracking-tight sm:text-3xl";
 
 export function AchievementsSection() {
+  const { t } = useLanguage();
   const [expanded, setExpanded] = useState(false);
   const visible = expanded ? awards : awards.slice(0, 2);
   return (
-    <div className="border-t border-[#1C1E24]">
+    <div className="border-t border-line">
       <div className="mx-auto grid max-w-6xl gap-12 px-5 py-12 sm:px-6 sm:py-20 lg:grid-cols-2">
         <section id="achievements" aria-labelledby="achievements-title" className="min-w-0 scroll-mt-20">
-          <h2 id="achievements-title" className={heading}>Achievements &amp; competitions</h2>
+          <h2 id="achievements-title" className={heading}>{t("Achievements & competitions")}</h2>
           <ul id="achievements-list" className="mt-6 space-y-4">
             {visible.map(item => <Highlight key={item.evidenceId} item={item} />)}
           </ul>
@@ -143,14 +168,14 @@ export function AchievementsSection() {
                 if (expanded) document.getElementById("achievements")?.scrollIntoView();
                 setExpanded(!expanded);
               }}
-              className="btn-press mt-4 inline-flex min-h-11 items-center gap-2 rounded-lg border border-[#323640] px-4 text-sm font-medium hover:border-[#D2B48C]">
-              {expanded ? "Show less" : `Show ${awards.length - 2} more achievements`}
+              className="btn-press mt-4 inline-flex min-h-11 items-center gap-2 rounded-lg border border-rule px-4 text-sm font-medium hover:border-accent">
+              {expanded ? t("Show less") : t("Show {count} more achievements", { count: awards.length - 2 })}
               <ChevronDown aria-hidden="true" size={16} className={expanded ? "rotate-180" : ""} />
             </button>
           )}
         </section>
-        <section id="publications" aria-labelledby="publications-title" className="min-w-0 scroll-mt-20 lg:border-l lg:border-[#292A2E] lg:pl-8">
-          <h2 id="publications-title" className={heading}>Publications &amp; research</h2>
+        <section id="publications" aria-labelledby="publications-title" className="min-w-0 scroll-mt-20 lg:border-l lg:border-line lg:pl-8">
+          <h2 id="publications-title" className={heading}>{t("Publications & research")}</h2>
           <ul className="mt-6 space-y-4">
             {publications.map(item => <Highlight key={item.evidenceId} item={item} />)}
           </ul>

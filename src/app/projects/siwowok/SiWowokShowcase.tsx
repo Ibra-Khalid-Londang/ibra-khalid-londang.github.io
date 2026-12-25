@@ -1,5 +1,7 @@
 "use client";
 
+import { useLanguage } from "@/components/Preferences";
+import { ImageLink } from "@/components/ImageLink";
 import { useState } from "react";
 import { ArrowUpRight, Laptop, Smartphone, Tablet, Watch } from "lucide-react";
 
@@ -110,6 +112,7 @@ const SCREENSHOT_GROUPS = [
 const ALL_SCREENSHOTS = SCREENSHOT_GROUPS.flatMap((group) => group.screens);
 
 export function SiWowokShowcase() {
+  const { t } = useLanguage();
   const [format, setFormat] = useState<PosterFormat>("landscape");
   const [selectedShot, setSelectedShot] = useState(ALL_SCREENSHOTS[0]);
 
@@ -121,37 +124,37 @@ export function SiWowokShowcase() {
       <section
         id="device-showcase"
         aria-labelledby="device-showcase-title"
-        className="border-b border-[#303239] py-10 sm:py-14"
+        className="border-b border-rule py-10 sm:py-14"
       >
         <div className="flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
           <div>
-            <p className="font-mono text-xs text-[#D2B48C]">Web · Tablet · Mobile · Smartwatch</p>
+            <p className="font-mono text-xs text-accent">{t("Web · Tablet · Mobile · Smartwatch")}</p>
             <h2 id="device-showcase-title" className="mt-1.5 text-2xl font-semibold tracking-tight sm:text-3xl">
-              Multi-device showcase
+              {t("Multi-device showcase")}
             </h2>
           </div>
 
-          <div role="group" aria-label="Choose poster format" className="flex flex-wrap gap-2">
+          <div role="group" aria-label={t("Choose poster format")} className="flex flex-wrap gap-2">
             {(["landscape", "portrait"] as const).map((key) => (
               <button
                 key={key}
                 type="button"
                 aria-pressed={format === key}
                 onClick={() => setFormat(key)}
-                className="min-h-10 rounded-lg border border-[#323640] bg-[#0B0C0F] px-3.5 text-xs font-medium text-[#B4B7BE] hover:border-[#D2B48C] aria-pressed:border-[#F7F6F2] aria-pressed:bg-[#F7F6F2] aria-pressed:text-[#050506]"
+                className="min-h-10 rounded-lg border border-rule bg-surface px-3.5 text-xs font-medium text-muted hover:border-accent aria-pressed:border-ink aria-pressed:bg-ink aria-pressed:text-canvas"
               >
-                {POSTERS[key].label}
+                {t(POSTERS[key].label)}
               </button>
             ))}
           </div>
         </div>
 
         <figure className="mt-6">
-          <div className="flex justify-center overflow-hidden rounded-2xl border border-[#25272E] bg-[#08090B] p-3 sm:p-5">
-            <img
+          <div className="flex justify-center overflow-hidden rounded-2xl border border-rule bg-canvas p-3 sm:p-5">
+            <ImageLink href={activePoster.src} slides={Object.values(POSTERS)} className="flex justify-center"><img
               key={format}
               src={activePoster.src}
-              alt={activePoster.alt}
+              alt={t(activePoster.alt)}
               width={activePoster.width}
               height={activePoster.height}
               className={
@@ -159,7 +162,7 @@ export function SiWowokShowcase() {
                   ? "aspect-[16/9] w-full rounded-xl object-cover"
                   : "h-auto w-full max-w-md rounded-xl object-contain"
               }
-            />
+            /></ImageLink>
           </div>
 
           <div className="mt-4 grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
@@ -168,27 +171,27 @@ export function SiWowokShowcase() {
               return (
                 <div
                   key={item.device}
-                  className="rounded-xl border border-[#25272E] bg-[#0B0C0F] p-3.5"
+                  className="rounded-xl border border-rule bg-surface p-3.5"
                 >
-                  <div className="flex items-center gap-2 text-[#D2B48C]">
+                  <div className="flex items-center gap-2 text-accent">
                     <Icon size={15} aria-hidden="true" />
-                    <span className="text-xs font-semibold text-[#F7F6F2]">{item.device}</span>
+                    <span className="text-xs font-semibold text-ink">{t(item.device)}</span>
                   </div>
-                  <p className="mt-1.5 text-xs text-[#C3C5CA]">{item.screen}</p>
-                  <p className="mt-0.5 font-mono text-[11px] text-[#8C919B]">{item.theme}</p>
+                  <p className="mt-1.5 text-xs text-copy">{t(item.screen)}</p>
+                  <p className="mt-0.5 font-mono text-[11px] text-muted">{t(item.theme)}</p>
                 </div>
               );
             })}
           </div>
 
-          <figcaption className="mt-4 flex flex-wrap items-center justify-between gap-2 text-sm text-[#B4B7BE]">
-            <p aria-live="polite">{activePoster.caption}</p>
-            <a
+          <figcaption className="mt-4 flex flex-wrap items-center justify-between gap-2 text-sm text-muted">
+            <p aria-live="polite">{t(activePoster.caption)}</p>
+            <ImageLink slides={Object.values(POSTERS)}
               href={activePoster.src}
-              className="inline-flex min-h-10 items-center gap-1.5 text-xs font-medium text-[#D2B48C] hover:underline"
+              className="inline-flex min-h-10 items-center gap-1.5 text-xs font-medium text-accent hover:underline"
             >
-              Open full-resolution poster <ArrowUpRight size={14} aria-hidden="true" />
-            </a>
+              {t("Open full-resolution poster")} <ArrowUpRight size={14} aria-hidden="true" />
+            </ImageLink>
           </figcaption>
         </figure>
       </section>
@@ -197,20 +200,19 @@ export function SiWowokShowcase() {
       <section
         id="real-screenshots"
         aria-labelledby="real-screenshots-title"
-        className="scroll-mt-6 border-b border-[#303239] py-10 sm:py-14"
+        className="scroll-mt-6 border-b border-rule py-10 sm:py-14"
       >
         <h2 id="real-screenshots-title" className="text-2xl font-semibold tracking-tight sm:text-3xl">
-          Real app screenshots &amp; AI chatbots
+          {t("Real app screenshots & AI chatbots")}
         </h2>
-        <p className="mt-3 max-w-2xl leading-relaxed text-[#B4B7BE]">
-          Captured directly from the Android app and live WhatsApp bot showing all three
-          built-in themes and both AI chat surfaces.
+        <p className="mt-3 max-w-2xl leading-relaxed text-muted">
+          {t("Captured directly from the Android app and live WhatsApp bot showing all three built-in themes and both AI chat surfaces.")}
         </p>
 
         <div className="mt-7 grid gap-6 md:grid-cols-[minmax(17rem,0.85fr)_minmax(0,1.15fr)] md:gap-12">
           <div>
             <label htmlFor="siwowok-screen-select" className="block text-sm font-medium md:hidden">
-              Choose a screenshot
+              {t("Choose a screenshot")}
             </label>
             <select
               id="siwowok-screen-select"
@@ -219,13 +221,13 @@ export function SiWowokShowcase() {
                 const next = ALL_SCREENSHOTS.find((shot) => shot.id === event.target.value);
                 if (next) setSelectedShot(next);
               }}
-              className="mt-2 min-h-11 w-full rounded-md border border-[#45474D] bg-[#161719] px-3 text-base md:hidden"
+              className="mt-2 min-h-11 w-full rounded-md border border-rule bg-raised px-3 text-base md:hidden"
             >
               {SCREENSHOT_GROUPS.map((group) => (
-                <optgroup key={group.name} label={group.name}>
+                <optgroup key={group.name} label={t(group.name)}>
                   {group.screens.map((shot) => (
                     <option key={shot.id} value={shot.id}>
-                      {shot.label}
+                      {t(shot.label)}
                     </option>
                   ))}
                 </optgroup>
@@ -235,7 +237,7 @@ export function SiWowokShowcase() {
             <div className="hidden space-y-5 md:block">
               {SCREENSHOT_GROUPS.map((group) => (
                 <fieldset key={group.name} className="min-w-0">
-                  <legend className="mb-2 text-sm font-semibold text-[#F7F6F2]">{group.name}</legend>
+                  <legend className="mb-2 text-sm font-semibold text-ink">{t(group.name)}</legend>
                   <div className="flex flex-wrap gap-2">
                     {group.screens.map((shot) => (
                       <button
@@ -244,9 +246,9 @@ export function SiWowokShowcase() {
                         aria-pressed={shot.id === selectedShot.id}
                         aria-controls="siwowok-screen-preview"
                         onClick={() => setSelectedShot(shot)}
-                        className="min-h-11 rounded-lg border border-[#35373D] px-3 text-left text-sm text-[#B4B7BE] hover:border-[#D2B48C] aria-pressed:border-[#D2B48C] aria-pressed:bg-[#D2B48C] aria-pressed:text-[#101112]"
+                        className="min-h-11 rounded-lg border border-rule px-3 text-left text-sm text-muted hover:border-accent aria-pressed:border-accent aria-pressed:bg-accent aria-pressed:text-canvas"
                       >
-                        {shot.label}
+                        {t(shot.label)}
                       </button>
                     ))}
                   </div>
@@ -256,26 +258,26 @@ export function SiWowokShowcase() {
           </div>
 
           <figure id="siwowok-screen-preview" className="min-w-0">
-            <div className="flex justify-center rounded-xl border border-[#25272E] bg-[#0B0C0F] px-4 py-5 sm:py-6">
-              <img
+            <div className="flex justify-center rounded-xl border border-rule bg-surface px-4 py-5 sm:py-6">
+              <ImageLink href={selectedShot.src} slides={ALL_SCREENSHOTS} className="flex justify-center"><img
                 key={selectedShot.id}
                 src={selectedShot.src}
-                alt={selectedShot.label}
+                alt={t(selectedShot.label)}
                 width={selectedShot.width}
                 height={selectedShot.height}
-                className="h-auto w-full max-w-[17.5rem] rounded-2xl border border-[#2D313D] shadow-2xl"
-              />
+                className="h-auto w-full max-w-[17.5rem] rounded-2xl border border-rule shadow-2xl"
+              /></ImageLink>
             </div>
             <figcaption className="mt-4">
-              <p aria-live="polite" className="max-w-prose text-sm leading-relaxed text-[#C3C5CA]">
-                {selectedShot.caption}
+              <p aria-live="polite" className="max-w-prose text-sm leading-relaxed text-copy">
+                {t(selectedShot.caption)}
               </p>
-              <a
+              <ImageLink slides={ALL_SCREENSHOTS}
                 href={selectedShot.src}
-                className="mt-1 inline-flex min-h-11 items-center gap-1.5 text-sm text-[#D2B48C] hover:underline"
+                className="mt-1 inline-flex min-h-11 items-center gap-1.5 text-sm text-accent hover:underline"
               >
-                Open full-size screenshot <ArrowUpRight size={15} aria-hidden="true" />
-              </a>
+                {t("Open full-size screenshot")} <ArrowUpRight size={15} aria-hidden="true" />
+              </ImageLink>
             </figcaption>
           </figure>
         </div>
@@ -289,14 +291,14 @@ export function SiWowokShowcase() {
                 key={shot.id}
                 type="button"
                 onClick={() => setSelectedShot(shot)}
-                className={`group overflow-hidden rounded-xl border bg-[#0B0C0F] p-2 text-left transition-colors ${
-                  active ? "border-[#D2B48C]" : "border-[#25272E] hover:border-[#514838]"
+                className={`group overflow-hidden rounded-xl border bg-surface p-2 text-left transition-colors ${
+                  active ? "border-accent" : "border-rule hover:border-rule"
                 }`}
               >
-                <div className="overflow-hidden rounded-lg bg-[#050506]">
+                <div className="overflow-hidden rounded-lg bg-canvas">
                   <img
                     src={shot.src}
-                    alt={shot.label}
+                    alt={t(shot.label)}
                     width={shot.width}
                     height={shot.height}
                     loading="lazy"
@@ -305,10 +307,10 @@ export function SiWowokShowcase() {
                 </div>
                 <p
                   className={`mt-2 truncate text-xs font-medium ${
-                    active ? "text-[#D2B48C]" : "text-[#B4B7BE]"
+                    active ? "text-accent" : "text-muted"
                   }`}
                 >
-                  {shot.label}
+                  {t(shot.label)}
                 </p>
               </button>
             );

@@ -6,7 +6,7 @@ export interface ProjectItem {
   subtitle: string;
   period: string;
   category: ProjectCategory;
-  secondaryCategory?: ProjectCategory;
+  secondaryCategories?: ProjectCategory[];
   scope: string;
   summary: string;
   highlights: string[];
@@ -21,6 +21,9 @@ export interface ProjectItem {
   imageAlt?: string;
   imageAspect?: "landscape" | "portrait";
   featured: boolean;
+  cardSummary: string;
+  collaboration?: "Team" | "Individual";
+  coursework?: boolean;
 }
 
 export interface ExperienceItem {
@@ -40,6 +43,8 @@ export interface AchievementItem {
   date: string;
   description: string;
   status?: string;
+  distinction?: string;
+  organizer?: string;
 }
 
 export interface SkillGroup {
@@ -60,7 +65,7 @@ export const PROFILE = {
   cvPath: "/CV_Ibra_Khalid_Londang.pdf",
   portraitPath: "/ibra-portrait.webp",
   headline:
-    "Informatics Engineering student building full-stack web and mobile apps, with a strong interest in AI, machine learning, computer vision, and product UI/UX.",
+    "I build full-stack web and mobile apps, AI tools and computer vision systems. I study Informatics Engineering at Politeknik Negeri Lhokseumawe.",
   summary:
     "I study Informatics Engineering at Politeknik Negeri Lhokseumawe and build web, mobile and computer vision applications. I lead KOMIT’s education division. My team reached the Health track Top 10 at the Play IT! PLUS Hackathon Deeptech 2026.",
   stats: [
@@ -77,8 +82,9 @@ export const PROJECTS: ProjectItem[] = [
     title: "Paradoks Mesuji",
     subtitle: "Education inequality dashboard · Lampung, Indonesia",
     period: "Nov – Dec 2026",
-    category: "Web & Mobile",
-    scope: "Team project · KomitPNL",
+    category: "AI & Vision",
+    secondaryCategories: ["Web & Mobile"],
+    scope: "KomitPNL · 3 members · Final presentation on schooling gaps and correlations",
     summary:
       "Mesuji had Lampung’s lowest poverty rate in 2025, yet its residents averaged the fewest years of schooling. Our interactive dashboard explores that gap across 15 regencies and cities.",
     highlights: [
@@ -95,6 +101,8 @@ export const PROJECTS: ProjectItem[] = [
     image: "/projects/paradoks-mesuji-cover.webp",
     imageAlt: "Paradoks Mesuji, Top 7 finalist, with Mesuji highlighted in gold on a map of Lampung",
     imageAspect: "landscape",
+    cardSummary: "Explore education gaps across 15 regions in Lampung with maps, school density data and K-means clustering.",
+    collaboration: "Team",
     featured: true,
   },
   {
@@ -103,7 +111,7 @@ export const PROJECTS: ProjectItem[] = [
     subtitle: "Multi-Device Personal Finance & WhatsApp AI Bot",
     period: "Dec 2026",
     category: "Web & Mobile",
-    secondaryCategory: "AI & Vision",
+    secondaryCategories: ["AI & Vision", "Infrastructure"],
     scope: "Individual Project · Full-Stack Rust & Mobile",
     summary:
       "Lightweight personal finance manager across Web/PWA, Android APK (~6 MB), desktop, tablet, and smartwatch, integrated with a 24/7 WhatsApp AI bot for natural-language logging and zero-retention receipt OCR.",
@@ -116,13 +124,14 @@ export const PROJECTS: ProjectItem[] = [
     metrics: ["~6 MB Android APK · ~122 kB Web", "25 Rust Tests"],
     languages: ["Rust", "TypeScript", "Kotlin", "SQL"],
     stack: ["Axum", "Tokio", "SQLx", "SQLite", "React", "Vite", "Tailwind CSS v4", "Dexie.js", "Tauri v2", "Gemini API", "Node.js", "Baileys", "Docker", "Caddy", "Azure VM", "GitHub Actions"],
-    liveUrl: "http://48.193.41.5",
     repoUrl: "https://github.com/Ibra-Khalid-Londang/SiWowok",
     caseStudyUrl: "/projects/siwowok/",
     image: "/projects/siwowok-cover.webp",
     imageAlt:
       "SiWowok multi-device product showcase across Web, Tablet, Mobile, and Smartwatch in Crystal Glass, Velvet Violet, and Clean Minimal themes",
     imageAspect: "landscape",
+    cardSummary: "Track spending across devices, log purchases on WhatsApp and scan receipts with AI.",
+    collaboration: "Individual",
     featured: true,
   },
   {
@@ -131,6 +140,7 @@ export const PROJECTS: ProjectItem[] = [
     subtitle: "Web Photobooth Application",
     period: "Nov 2026",
     category: "Web & Mobile",
+    secondaryCategories: ["UI/UX & Product"],
     scope: "Individual Project",
     summary:
       "Take a series of photos in your browser, choose a frame for the finished strip, and save it to a private gallery.",
@@ -145,7 +155,9 @@ export const PROJECTS: ProjectItem[] = [
     imageAlt:
       "Two LumaBooth photo strips with the Velvet Star and Peta Langit frames",
     imageAspect: "landscape",
-    featured: true,
+    cardSummary: "Take photos in your browser, frame a photo strip and save it to a private gallery.",
+    collaboration: "Individual",
+    featured: false,
   },
   {
     id: "gestura",
@@ -153,7 +165,8 @@ export const PROJECTS: ProjectItem[] = [
     subtitle: "ASL Alphabet Recognition System",
     period: "Nov 2026",
     category: "AI & Vision",
-    scope: "Team Project",
+    secondaryCategories: ["Web & Mobile"],
+    scope: "Team project · Desktop app integration, training data and documentation",
     summary:
       "Recognizes the ASL alphabet through a webcam, reading still handshapes for 24 letters and following the hand’s movement for J and Z.",
     highlights: [
@@ -170,16 +183,18 @@ export const PROJECTS: ProjectItem[] = [
     imageAlt:
       "A hand forming the letter V, with 21 tracked landmarks and Gestura’s matching prediction",
     imageAspect: "landscape",
+    cardSummary: "Spell with a webcam using hand poses for 24 ASL letters and motion tracking for J and Z.",
+    collaboration: "Team",
     featured: true,
   },
   {
     id: "farmasight",
     title: "FarmaSight",
-    secondaryCategory: "Web & Mobile",
     subtitle: "Medicine stock planning for pharmacy staff",
-    period: "Oct 2026 - Nov 2026",
+    period: "Oct – Nov 2026",
     category: "UI/UX & Product",
-    scope: "Team Project, Health Track",
+    secondaryCategories: ["Web & Mobile", "AI & Vision"],
+    scope: "Team project · Health track · Proposal and UI/UX design",
     summary:
       "Explore stock forecasts for 12 sample medicines and record a reorder decision. I wrote the proposal and designed the pharmacy workflow.",
     highlights: [
@@ -194,7 +209,9 @@ export const PROJECTS: ProjectItem[] = [
     image: "/projects/farmasight-cover.webp",
     imageAlt: "FarmaSight’s demand chart and reorder controls for a simulated medicine order",
     imageAspect: "landscape",
-    featured: true,
+    cardSummary: "Review medicine stock forecasts and reorder decisions in a pharmacy workflow I designed.",
+    collaboration: "Team",
+    featured: false,
   },
   {
     id: "motocare",
@@ -202,7 +219,7 @@ export const PROJECTS: ProjectItem[] = [
     subtitle: "Motorcycle Care & Roadside Assistance",
     period: "Nov – Dec 2026",
     category: "Web & Mobile",
-    secondaryCategory: "UI/UX & Product",
+    secondaryCategories: ["UI/UX & Product"],
     scope: "Team project · Product concept and UI/UX design",
     summary:
       "A Flutter app for riders in Lhokseumawe and North Aceh to request a mechanic and keep track of motorcycle maintenance. I helped shape the idea and designed the rider experience.",
@@ -218,7 +235,9 @@ export const PROJECTS: ProjectItem[] = [
     image: "/projects/motocare-cover.webp",
     imageAlt: "MotoCare’s Flutter home screen beside a close-up of the simulated mechanic route",
     imageAspect: "landscape",
-    featured: true,
+    cardSummary: "Request a mechanic and follow their route in a Flutter app. I designed the rider experience.",
+    collaboration: "Team",
+    featured: false,
   },
   {
     id: "ruangkita",
@@ -238,7 +257,9 @@ export const PROJECTS: ProjectItem[] = [
     image: "/projects/ruangkita.jpg",
     imageAlt: "RuangKita Flutter mobile chat application welcome screen",
     imageAspect: "portrait",
-    featured: true,
+    cardSummary: "Chat by username with account registration and recovery built in Flutter and Supabase.",
+    collaboration: "Individual",
+    featured: false,
   },
   {
     id: "pilihanku",
@@ -246,6 +267,7 @@ export const PROJECTS: ProjectItem[] = [
     subtitle: "Affiliate catalog & link management",
     period: "Sep – Dec 2025",
     category: "Web & Mobile",
+    secondaryCategories: ["UI/UX & Product"],
     scope: "Individual web project",
     summary: "One catalog link for an affiliate’s recommendations, with Shopee click tracking, link review reminders and PDF reports.",
     highlights: [
@@ -260,7 +282,10 @@ export const PROJECTS: ProjectItem[] = [
     image: "/projects/pilihanku-cover.webp",
     imageAlt: "PilihanKu’s public product catalog and the mobile affiliate dashboard",
     imageAspect: "landscape",
-    featured: true,
+    cardSummary: "Manage affiliate links, track Shopee clicks and export monthly performance reports.",
+    collaboration: "Individual",
+    coursework: true,
+    featured: false,
   },
   {
     id: "laundry",
@@ -268,7 +293,8 @@ export const PROJECTS: ProjectItem[] = [
     subtitle: "Laundry pickup & counter operations",
     period: "Sep – Dec 2025",
     category: "Web & Mobile",
-    scope: "Web Development",
+    secondaryCategories: ["UI/UX & Product"],
+    scope: "Web development · Pickup and counter workflows",
     summary:
       "A laundry pickup service for the area around Politeknik Negeri Lhokseumawe. One order number follows the laundry from the customer’s pickup request to the printed receipt.",
     highlights: [
@@ -282,7 +308,9 @@ export const PROJECTS: ProjectItem[] = [
     image: "/projects/laundrykita-cover.webp",
     imageAlt: "LaundryKita’s customer service menu beside the staff dashboard on a phone",
     imageAspect: "landscape",
-    featured: true,
+    cardSummary: "Follow a laundry order from pickup and weighing to payment and a printed receipt.",
+    coursework: true,
+    featured: false,
   },
   {
     id: "ethical-hacking-labs",
@@ -290,6 +318,7 @@ export const PROJECTS: ProjectItem[] = [
     subtitle: "Cybersecurity coursework",
     period: "Sep – Nov 2026",
     category: "Cybersecurity",
+    secondaryCategories: ["Infrastructure"],
     scope: "Academic practicals",
     summary: "I completed 19 security modules and selected four lab results covering malware, web applications, IoT and cloud access.",
     highlights: ["Documented the tools and topics for all 19 modules.", "Selected four screenshots from my practical reports."],
@@ -300,14 +329,17 @@ export const PROJECTS: ProjectItem[] = [
     image: "/projects/security-labs-cover.webp",
     imageAlt: "Ethical hacking lab notes with a cropped cloud challenge completion message",
     imageAspect: "landscape",
-    featured: true,
+    cardSummary: "Explore four documented lab results across malware, web applications, IoT and cloud access.",
+    coursework: true,
+    featured: false,
   },
   {
     id: "multi-server-infra",
     title: "Multi-Server Administration Lab",
     subtitle: "Windows Server, Ubuntu Server & a Windows client",
-    period: "Apr 2026 - Jun 2026",
+    period: "Apr – Jun 2026",
     category: "Infrastructure",
+    secondaryCategories: ["Cybersecurity"],
     scope: "Individual systems administration coursework",
     summary:
       "I configured a Windows domain and hosted a Laravel application on Ubuntu in a series of individual labs.",
@@ -321,7 +353,10 @@ export const PROJECTS: ProjectItem[] = [
     image: "/projects/sysadmin-cover.webp",
     imageAlt: "A Windows PowerShell firewall rule and the DigiSix lab website open in a virtual client",
     imageAspect: "landscape",
-    featured: true,
+    cardSummary: "Configure a Windows domain and host a Laravel app on Ubuntu with client-side checks.",
+    collaboration: "Individual",
+    coursework: true,
+    featured: false,
   },
   {
     id: "hospital-uml",
@@ -337,6 +372,12 @@ export const PROJECTS: ProjectItem[] = [
     ],
     languages: [],
     stack: ["UML", "Use case diagrams", "Class diagrams", "Sequence diagrams", "Activity diagrams"],
+    image: "/projects/hospital-uml-cover.webp",
+    imageAlt: "Class diagram from the Cut Mutia hospital design report",
+    imageAspect: "landscape",
+    cardSummary: "Model patient registration, clinical records and pharmacy workflows with UML diagrams.",
+    collaboration: "Team",
+    coursework: true,
     featured: false,
   },
   {
@@ -344,7 +385,7 @@ export const PROJECTS: ProjectItem[] = [
     title: "Object Detection Radar",
     subtitle: "Hardware-Software Ultrasonic Prototype",
     period: "Hardware Prototype",
-    category: "AI & Vision",
+    category: "UI/UX & Product",
     scope: "Individual / Lab Project",
     summary:
       "Built an ultrasonic scanning radar prototype pairing an Arduino microcontroller with real-time Processing visualization.",
@@ -353,6 +394,12 @@ export const PROJECTS: ProjectItem[] = [
     ],
     languages: ["C++", "Java (Processing)"],
     stack: ["Arduino", "Processing", "Serial communication"],
+    image: "/projects/object-detection-radar-cover.webp",
+    imageAlt: "Arduino radar prototype with the live distance plot on a laptop",
+    imageAspect: "landscape",
+    cardSummary: "Plot live distance readings from an Arduino ultrasonic sensor in a Processing interface.",
+    collaboration: "Individual",
+    coursework: true,
     featured: false,
   },
 ];
@@ -450,7 +497,9 @@ export const MESUJI_CERTIFICATE = "/achievements/paradoks-mesuji-certificate.pdf
 export const ACHIEVEMENTS: AchievementItem[] = [
   {
     evidenceId: "paradoks-mesuji",
-    title: "Top 7 Finalist · AI & Coding Dashboard Challenge 2026",
+    title: "AI & Coding Dashboard Challenge",
+    distinction: "Top 7 finalist",
+    organizer: "UIN Raden Intan Lampung",
     category: "Competition",
     date: "Dec 2026",
     description:
@@ -460,10 +509,12 @@ export const ACHIEVEMENTS: AchievementItem[] = [
   {
     evidenceId: "farmasight",
     title: "FarmaSight at Play IT! PLUS Hackathon Deeptech",
+    distinction: "Top 10 finalist · Health track",
+    organizer: "Politeknik Negeri Malang",
     category: "Competition",
     date: "Oct – Nov 2026",
     description:
-      "Our team earned Top 10 finalist recognition at Politeknik Negeri Malang for our Health track entry. Our run ended at Stage 2.",
+      "Our team reached Stage 2 with a stock planning tool for pharmacies. I wrote the proposal and designed the reorder workflow.",
   },
   {
     evidenceId: "chelution-pkm",
