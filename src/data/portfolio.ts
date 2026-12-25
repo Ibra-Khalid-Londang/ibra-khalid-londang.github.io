@@ -34,7 +34,7 @@ export interface ExperienceItem {
 }
 
 export interface AchievementItem {
-  evidenceId: "farmasight" | "adapter" | "english-learning" | "cekdulu" | "sentra" | "chelution-pkm" | "narasi";
+  evidenceId: "paradoks-mesuji" | "farmasight" | "adapter" | "english-learning" | "cekdulu" | "sentra" | "chelution-pkm" | "narasi";
   title: string;
   category: "Competition" | "Publication" | "Research" | "Campus funding";
   date: string;
@@ -67,11 +67,36 @@ export const PROFILE = {
     { label: "Experience", value: "1+ Year" },
     { label: "Hackathon Health Track", value: "Top 10" },
     { label: "Published Book", value: "1 Title" },
-    { label: "Portfolio Projects", value: "12" },
+    { label: "Portfolio Projects", value: "13" },
   ],
 };
 
 export const PROJECTS: ProjectItem[] = [
+  {
+    id: "paradoks-mesuji",
+    title: "Paradoks Mesuji",
+    subtitle: "Education inequality dashboard · Lampung, Indonesia",
+    period: "Nov – Dec 2026",
+    category: "Web & Mobile",
+    scope: "Team project · KomitPNL",
+    summary:
+      "Mesuji had Lampung’s lowest poverty rate in 2025, yet its residents averaged the fewest years of schooling. Our interactive dashboard explores that gap across 15 regencies and cities.",
+    highlights: [
+      "Compare schooling indicators by region and year using maps and charts built from Statistics Indonesia (BPS) data.",
+      "Our team compared school density per square kilometre with school counts per resident and checked how the results changed when we excluded the two cities.",
+      "We used K-means to group regions with similar education and economic indicators, then compared the groups with Ward’s hierarchical clustering.",
+    ],
+    metrics: ["Top 7 finalist", "15 regencies and cities", "2015–2026 data"],
+    languages: ["Python", "TypeScript"],
+    stack: ["Apache ECharts", "pandas", "GeoPandas", "SciPy", "scikit-learn", "Next.js", "React", "Tailwind CSS", "Zod", "Vitest", "Vercel"],
+    liveUrl: "https://paradoks-mesuji.vercel.app/",
+    repoUrl: "https://github.com/Ibra-Khalid-Londang/paradoks-mesuji",
+    caseStudyUrl: "/projects/paradoks-mesuji/",
+    image: "/projects/paradoks-mesuji-cover.webp",
+    imageAlt: "Paradoks Mesuji, Top 7 finalist, with Mesuji highlighted in gold on a map of Lampung",
+    imageAspect: "landscape",
+    featured: true,
+  },
   {
     id: "siwowok",
     title: "SiWowok",
@@ -335,11 +360,11 @@ export const PROJECTS: ProjectItem[] = [
 export const SKILL_GROUPS: SkillGroup[] = [
   { category: "Languages", items: ["PHP", "JavaScript", "SQL", "TypeScript", "Python", "Dart", "Java", "C++", "Rust", "Kotlin", "PowerShell"] },
   { category: "Web & mobile", items: ["Laravel", "Blade", "Inertia.js", "HTML", "CSS", "Tailwind CSS", "Alpine.js", "SVG", "React", "Next.js", "Node.js", "Axum", "Tokio", "Flutter", "flutter_map", "Tauri v2", "Baileys"] },
-  { category: "Data & reporting", items: ["MySQL", "Eloquent ORM", "SQLite", "SQLx", "Supabase Auth", "Supabase Storage", "IndexedDB", "Dexie.js", "Dompdf"] },
+  { category: "Data & reporting", items: ["MySQL", "Eloquent ORM", "SQLite", "SQLx", "Supabase Auth", "Supabase Storage", "IndexedDB", "Dexie.js", "Dompdf", "pandas", "GeoPandas", "SciPy", "Apache ECharts", "Zod"] },
   { category: "AI, vision & hardware", items: ["Gemini API", "MediaPipe", "OpenCV", "NumPy", "scikit-learn", "SVM", "Arduino", "Processing"] },
   { category: "Design", items: ["Figma", "UI/UX design", "Interactive prototyping", "UML"] },
   { category: "Infrastructure", items: ["Docker", "Caddy", "Azure VM", "Vercel", "Netlify", "Nginx", "Apache", "Ubuntu Server", "Windows Server", "Active Directory", "IIS", "OpenSSH", "VMware Workstation", "VirtualBox"] },
-  { category: "Development & testing", items: ["Git", "GitHub Actions", "Laragon", "Composer", "npm", "Vite", "PHPUnit", "Playwright", "Flutter Test"] },
+  { category: "Development & testing", items: ["Git", "GitHub Actions", "Laragon", "Composer", "npm", "Vite", "Vitest", "PHPUnit", "Playwright", "Flutter Test"] },
   { category: "Cybersecurity", items: ["Zenmap", "DNSRecon", "Nikto", "Metasploit", "Bettercap", "Docker", "DVWA", "sqlmap", "AWS CLI", "Hashcat", "John the Ripper", "OpenSSL"] },
 ];
 
@@ -420,7 +445,18 @@ export const EDUCATION = {
   languages: ["Indonesian (Native)", "English (Professional Working Proficiency)"],
 };
 
+export const MESUJI_CERTIFICATE = "/achievements/paradoks-mesuji-certificate.pdf";
+
 export const ACHIEVEMENTS: AchievementItem[] = [
+  {
+    evidenceId: "paradoks-mesuji",
+    title: "Top 7 Finalist · AI & Coding Dashboard Challenge 2026",
+    category: "Competition",
+    date: "Dec 2026",
+    description:
+      "Amirullah, Imam Nawawi and I represented Politeknik Negeri Lhokseumawe as Team KomitPNL. We reached the student final with Paradoks Mesuji, a dashboard on education inequality in Lampung.",
+    status: "Education track",
+  },
   {
     evidenceId: "farmasight",
     title: "FarmaSight at Play IT! PLUS Hackathon Deeptech",

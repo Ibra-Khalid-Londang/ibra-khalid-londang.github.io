@@ -2,7 +2,7 @@
 
 import { useState } from "react";
 import { ArrowUpRight, ChevronDown, Trophy, BookOpen, GraduationCap, FlaskConical } from "lucide-react";
-import { ACHIEVEMENTS, type AchievementItem } from "@/data/portfolio";
+import { ACHIEVEMENTS, MESUJI_CERTIFICATE, type AchievementItem } from "@/data/portfolio";
 
 const evidenceAction =
   "inline-flex min-h-11 items-center gap-1.5 rounded-sm text-sm font-semibold text-[#D2B48C] underline decoration-[#D2B48C]/45 underline-offset-4 hover:text-[#F7F6F2] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#D2B48C]";
@@ -29,6 +29,10 @@ function AchievementEvidence({ evidenceId }: Pick<AchievementItem, "evidenceId">
     Exclude<AchievementItem["evidenceId"], "chelution-pkm" | "english-learning">,
     readonly (readonly [string, string])[]
   > = {
+    "paradoks-mesuji": [
+      [MESUJI_CERTIFICATE, "View finalist certificate (PDF, Indonesian)"],
+      ["/projects/paradoks-mesuji/", "Explore Paradoks Mesuji"],
+    ],
     adapter: [["/achievements/adapter-pattern-excerpt.pdf", "Read the UML excerpt (PDF)"]],
     farmasight: [["/achievements/farmasight-certificate.pdf", "View Top 10 certificate (PDF)"]],
     narasi: [
@@ -140,7 +144,7 @@ export function AchievementsSection() {
                 setExpanded(!expanded);
               }}
               className="btn-press mt-4 inline-flex min-h-11 items-center gap-2 rounded-lg border border-[#323640] px-4 text-sm font-medium hover:border-[#D2B48C]">
-              {expanded ? "Show less" : `Show ${awards.length - 2} more competitions`}
+              {expanded ? "Show less" : `Show ${awards.length - 2} more achievements`}
               <ChevronDown aria-hidden="true" size={16} className={expanded ? "rotate-180" : ""} />
             </button>
           )}
