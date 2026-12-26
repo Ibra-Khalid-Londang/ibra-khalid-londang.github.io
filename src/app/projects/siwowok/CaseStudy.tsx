@@ -109,14 +109,6 @@ export default function SiWowokCaseStudy() {
                 {t("View app screens")} <ArrowUpRight size={15} aria-hidden="true" />
               </a>
               <a
-                href="https://github.com/Ibra-Khalid-Londang/SiWowok"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="inline-flex min-h-11 items-center gap-2 rounded-lg border border-rule bg-surface px-4 text-sm font-medium text-ink hover:border-accent"
-              >
-                {t("GitHub repository")} <ArrowUpRight size={15} aria-hidden="true" />
-              </a>
-              <a
                 href="https://github.com/Ibra-Khalid-Londang/SiWowok/releases/latest"
                 target="_blank"
                 rel="noopener noreferrer"

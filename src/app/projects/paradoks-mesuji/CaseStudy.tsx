@@ -27,9 +27,6 @@ export default function ParadoksMesujiCaseStudy() {
               <a href={project.liveUrl} className="inline-flex min-h-11 items-center gap-2 text-accent hover:text-ink">
                 {t("Open dashboard")} <ArrowUpRight size={16} aria-hidden="true" />
               </a>
-              <a href={project.repoUrl} className="inline-flex min-h-11 items-center gap-2 text-accent hover:text-ink">
-                {t("View source")} <ArrowUpRight size={16} aria-hidden="true" />
-              </a>
             </div>
           </div>
           <a href={project.liveUrl}>

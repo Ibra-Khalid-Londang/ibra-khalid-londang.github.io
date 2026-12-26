@@ -9,7 +9,8 @@ import {
   useSpring,
   useTransform,
 } from "framer-motion";
-import { ArrowRight, ArrowUpRight, Check, Calendar, FolderGit2 } from "lucide-react";
+import { ArrowRight, ArrowUpRight, Check, Calendar } from "lucide-react";
+import { ProjectSource } from "./ProjectSource";
 import { Dialog } from "./Dialog";
 import { CopyLink } from "./CopyLink";
 import { ProjectTechnologies } from "./ProjectTechnologies";
@@ -191,12 +192,7 @@ function ProjectCard3D({
                 {t(project.liveUrl ? "Live demo" : "Prototype")} <ArrowUpRight size={15} aria-hidden="true" />
               </a>
             )}
-            {project.repoUrl && (
-              <a href={project.repoUrl} target="_blank" rel="noopener noreferrer" title={t("GitHub repository")}
-                aria-label={"GitHub · " + t(project.title)} className="grid min-h-11 min-w-11 place-items-center rounded-lg text-copy hover:bg-raised">
-                <span className="text-xs font-semibold">GitHub</span>
-              </a>
-            )}
+            <ProjectSource project={project} compact />
           </div>
         </div>
       </motion.article>
@@ -222,13 +218,19 @@ export function ProjectsSection() {
   useEffect(() => {
     try { sessionStorage.removeItem("project-return"); } catch { /* Storage disabled */ }
     const params = new URLSearchParams(location.search);
+    // Older shared links opened a modal before the project had a dedicated page.
+    const linked = ordered.find(p => p.id === params.get("project"));
+    if (linked?.caseStudyUrl) {
+      location.replace(linked.caseStudyUrl);
+      return;
+    }
     setFilter(CATEGORIES.find(c => slug(c) === params.get("category")) ?? "All");
     setQuery(params.get("q") ?? "");
     const type = params.get("scope");
     setScope(type === "Team" || type === "Individual" || type === "Coursework" ? type : "All");
     const target = ordered.find(p => "#" + p.id === location.hash);
     setExpanded(params.has("expanded") || (!!target && !target.featured && !params.size));
-    setSelected(ordered.find(p => !p.caseStudyUrl && p.id === params.get("project")) ?? null);
+    setSelected(linked ?? null);
     setReady(true);
     if (target) {
       const frame = requestAnimationFrame(() => document.getElementById(target.id)?.scrollIntoView({ behavior: "instant" }));
@@ -314,10 +316,10 @@ export function ProjectsSection() {
           </select>
           <select aria-label={t("Project type")} value={scope} onChange={event => { setScope(event.target.value); setExpanded(false); }}
             className="min-h-11 min-w-0 rounded-lg border border-rule bg-surface px-3 text-base sm:text-sm">
-            <option value={t("All")}>{t("All types")}</option>
-            <option value={t("Individual")}>{t("Individual")}</option>
-            <option value={t("Team")}>{t("Team")}</option>
-            <option value={t("Coursework")}>{t("Coursework")}</option>
+            <option value="All">{t("All types")}</option>
+            <option value="Individual">{t("Individual")}</option>
+            <option value="Team">{t("Team")}</option>
+            <option value="Coursework">{t("Coursework")}</option>
           </select>
           <div className="col-span-2 flex flex-wrap items-center justify-between gap-x-4 sm:ml-auto">
             {hasFilter && <button className="min-h-11 text-left text-sm text-accent hover:underline" onClick={() => { chooseCategory("All"); setQuery(""); setScope("All"); }}>{t("Clear filters")}</button>}
@@ -406,21 +408,7 @@ export function ProjectsSection() {
 
             {(selected.repoUrl || selected.liveUrl || selected.previewUrl) && (
               <div className="mt-6 flex flex-wrap items-center justify-end gap-3 border-t border-line pt-4">
-                {selected.repoUrl && (
-                  <a
-                    href={selected.repoUrl}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="btn-press inline-flex min-h-[42px] items-center gap-2 rounded-lg border border-line bg-canvas px-4 py-2 text-xs font-semibold text-ink hover:border-rule"
-                  >
-                    <FolderGit2
-                      className="h-4 w-4 text-accent"
-                      aria-hidden="true"
-                    />
-                    {t("View repository")}
-                    <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
-                  </a>
-                )}
+                <ProjectSource project={selected} />
                 {(selected.liveUrl || selected.previewUrl) && (
                   <a
                     href={selected.liveUrl ?? selected.previewUrl}

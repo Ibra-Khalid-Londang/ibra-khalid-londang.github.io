@@ -1,0 +1,61 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="800" viewBox="0 0 1280 800" role="img" aria-labelledby="title">
+<title id="title">Gestura · ASL hand landmarks for V</title>
+<defs>
+ <radialGradient id="light" cx=".26" cy=".45" r=".77"><stop stop-color="#224643"/><stop offset="1" stop-color="#0b171e"/></radialGradient>
+ <linearGradient id="hand" x1="0" x2=".8" y1="0" y2="1"><stop stop-color="#4b9585"/><stop offset=".65" stop-color="#215754"/><stop offset="1" stop-color="#16363a"/></linearGradient>
+ <linearGradient id="fold" x2=".4" y2="1"><stop stop-color="#478878"/><stop offset="1" stop-color="#163b3a"/></linearGradient>
+ <pattern id="grid" patternUnits="userSpaceOnUse" width="48" height="48"><path d="M0 48V0H48" stroke="#9bd8cc" fill="none" stroke-opacity=".11" stroke-width="2"/></pattern>
+ <pattern id="dots" width="12" height="12" patternUnits="userSpaceOnUse"><circle cx="6" cy="6" r="1.6" fill="#b1ecdd" opacity=".25"/></pattern>
+</defs>
+<rect width="1280" height="800" fill="url(#light)"/><rect width="1280" height="800" fill="url(#grid)"/>
+<g fill="none" stroke="#a5dbcb">
+ <circle cx="332" cy="389" r="265" opacity=".16"/><circle cx="332" cy="389" r="245" stroke-dasharray="2 11" stroke-width="6" opacity=".24"/>
+ <path d="M67 144V83H128M554 83H615V144M67 625V686H128M554 686H615V625" stroke-width="5"/>
+</g>
+<g stroke-linejoin="round" stroke-width="5" stroke="#78bcae">
+ <path fill="url(#hand)" d="M241 804L238 636C224 606 162 563 146 481L128 397Q151 339 198 350L265 320L169 95C148 42 211 17 235 69L341 293L460 80C487 30 545 62 521 114L429 341C488 409 503 442 463 543Q451 580 416 628L435 804Z"/>
+ <path fill="url(#dots)" stroke="none" d="M241 804L238 636C224 606 162 563 146 481L429 341C488 409 503 442 463 543Q451 580 416 628L435 804Z"/>
+ <path fill="url(#fold)" d="M174 357C151 296 210 266 241 309Q286 367 284 448C282 492 232 504 217 465Z"/>
+ <path fill="url(#fold)" d="M128 420C108 356 158 320 187 370L236 462C254 505 203 534 176 502Q141 464 128 420Z"/>
+ <path fill="url(#fold)" d="M434 547Q509 446 449 399Q403 349 330 367L261 377C226 387 238 444 291 440L359 435Q303 475 300 542"/>
+ <path d="M265 390Q289 381 304 388L304 414Q281 420 267 414M223 459L237 450M176 485L198 467M350 300Q377 301 397 318" stroke-width="3" fill="none"/>
+</g>
+<g fill="none" stroke="#acf5d8" stroke-width="4" stroke-linejoin="round">
+ <polyline points="328,641 421,551 450,434 369,389 269,404"/>
+ <polyline points="328,641 391,352 441,231 470,154 491,97"/>
+ <polyline points="391,352 302,331 259,221 225,139 199,79"/>
+ <polyline points="302,331 227,373 204,317 235,392 247,457"/>
+ <polyline points="227,373 171,416 157,373 179,434 207,483"/>
+ <polyline points="171,416 328,641"/>
+</g>
+<g fill="#eaffef" stroke="#235c52" stroke-width="3">
+ <circle cx="328" cy="641" r="9"/>
+ <circle cx="421" cy="551" r="9"/>
+ <circle cx="450" cy="434" r="9"/>
+ <circle cx="369" cy="389" r="9"/>
+ <circle cx="269" cy="404" r="9"/>
+ <circle cx="391" cy="352" r="9"/>
+ <circle cx="441" cy="231" r="9"/>
+ <circle cx="470" cy="154" r="9"/>
+ <circle cx="491" cy="97" r="9"/>
+ <circle cx="302" cy="331" r="9"/>
+ <circle cx="259" cy="221" r="9"/>
+ <circle cx="225" cy="139" r="9"/>
+ <circle cx="199" cy="79" r="9"/>
+ <circle cx="227" cy="373" r="9"/>
+ <circle cx="204" cy="317" r="9"/>
+ <circle cx="235" cy="392" r="9"/>
+ <circle cx="247" cy="457" r="9"/>
+ <circle cx="171" cy="416" r="9"/>
+ <circle cx="157" cy="373" r="9"/>
+ <circle cx="179" cy="434" r="9"/>
+ <circle cx="207" cy="483" r="9"/>
+</g>
+<g fill="#ebf7ed" font-family="Arial,sans-serif">
+ <text x="718" y="183" font-size="93" font-weight="700" letter-spacing="-4">Gestura</text>
+ <g fill="#9fdbca" font-family="monospace" font-size="27" letter-spacing="4"><text x="724" y="275">PREDICTED LETTER</text></g>
+ <text x="708" y="567" font-size="370" font-weight="bold">V</text>
+ <path d="M722 618H1152" stroke="#74b9ad" stroke-width="2" opacity=".6"/>
+ <text x="720" y="686" font-size="39" fill="#a9dccf">21 hand landmarks</text>
+</g>
+</svg>

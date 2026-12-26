@@ -14,6 +14,7 @@ export interface ProjectItem {
   languages: string[];
   stack: string[];
   repoUrl?: string;
+  repoKind?: "organization" | "restricted";
   liveUrl?: string;
   caseStudyUrl?: string;
   previewUrl?: string;
@@ -137,25 +138,28 @@ export const PROJECTS: ProjectItem[] = [
   {
     id: "lumabooth",
     title: "LumaBooth",
-    subtitle: "Web Photobooth Application",
+    subtitle: "Browser photo studio",
     period: "Nov 2026",
     category: "Web & Mobile",
     secondaryCategories: ["UI/UX & Product"],
     scope: "Individual Project",
     summary:
-      "Take a series of photos in your browser, choose a frame for the finished strip, and save it to a private gallery.",
+      "A good strip can have one bad shot. I built LumaBooth so you can retake just that frame, change the layout and download the finished print without creating an account.",
     highlights: [
-      "Built a web photobooth with camera controls, selectable photo layouts, and vintage frames.",
-      "Implemented a private per-user gallery to save, open, and delete photos and Live Photo clips using Supabase Auth and Storage.",
+      "I used the same layout coordinates for the camera guide, previews and final JPG.",
+      "A local draft keeps photos, clips and edits for 24 hours after the last capture. Saving a session to an account is a separate choice.",
     ],
     languages: ["TypeScript"],
-    stack: ["Next.js", "React", "Supabase Auth", "Supabase Storage", "IndexedDB", "Playwright", "Netlify"],
+    metrics: ["8 layouts", "8 collage templates", "14 filters"],
+    stack: ["Next.js", "React", "Canvas API", "MediaRecorder", "Supabase Auth", "Supabase Storage", "IndexedDB", "Playwright", "Netlify"],
     liveUrl: "https://lumabooth-studio.netlify.app/",
-    image: "/projects/lumabooth-strip.webp",
+    repoUrl: "https://github.com/Ibra-Khalid-Londang/LumaBooth",
+    caseStudyUrl: "/projects/lumabooth/",
+    image: "/projects/lumabooth-cover.svg",
     imageAlt:
-      "Two LumaBooth photo strips with the Velvet Star and Peta Langit frames",
+      "Two illustrated photo strips featuring a pair of cats in LumaBooth",
     imageAspect: "landscape",
-    cardSummary: "Take photos in your browser, frame a photo strip and save it to a private gallery.",
+    cardSummary: "Make photo strips and collages in your browser. Retake one shot, preview Live Photos and export a JPG.",
     collaboration: "Individual",
     featured: false,
   },
@@ -178,10 +182,12 @@ export const PROJECTS: ProjectItem[] = [
     languages: ["Python"],
     stack: ["MediaPipe", "OpenCV", "NumPy", "scikit-learn", "SVM"],
     liveUrl: "https://gestura-asl-ten.vercel.app/",
+    repoUrl: "https://github.com/Gestura-Team/Gestura",
+    repoKind: "restricted",
     caseStudyUrl: "/projects/gestura/",
-    image: "/projects/gestura-recognition.webp",
+    image: "/projects/gestura-cover.svg",
     imageAlt:
-      "A hand forming the letter V, with 21 tracked landmarks and Gestura’s matching prediction",
+      "An illustrated hand signing V with 21 landmarks and Gestura’s prediction",
     imageAspect: "landscape",
     cardSummary: "Spell with a webcam using hand poses for 24 ASL letters and motion tracking for J and Z.",
     collaboration: "Team",
@@ -205,6 +211,8 @@ export const PROJECTS: ProjectItem[] = [
     languages: ["PHP", "JavaScript"],
     stack: ["Laravel", "React", "Inertia.js", "SQLite", "Figma"],
     liveUrl: "https://farmasight-demo.vercel.app/",
+    repoUrl: "https://github.com/FarmaSight",
+    repoKind: "organization",
     caseStudyUrl: "/projects/farmasight/",
     image: "/projects/farmasight-cover.webp",
     imageAlt: "FarmaSight’s demand chart and reorder controls for a simulated medicine order",
@@ -231,6 +239,7 @@ export const PROJECTS: ProjectItem[] = [
     languages: ["Dart"],
     stack: ["Flutter", "Figma", "Supabase", "flutter_map"],
     liveUrl: "https://motocare-ibra-demo.vercel.app/",
+    repoUrl: "https://github.com/Ibra-Khalid-Londang/MOTOCare",
     caseStudyUrl: "/projects/motocare/",
     image: "/projects/motocare-cover.webp",
     imageAlt: "MotoCare’s Flutter home screen beside a close-up of the simulated mechanic route",
@@ -241,6 +250,7 @@ export const PROJECTS: ProjectItem[] = [
   },
   {
     id: "ruangkita",
+    repoUrl: "https://github.com/Ibra-Khalid-Londang/RuangKita",
     title: "RuangKita",
     subtitle: "Mobile Chat Application",
     period: "Nov 2026",
@@ -278,6 +288,7 @@ export const PROJECTS: ProjectItem[] = [
     languages: ["PHP", "JavaScript"],
     stack: ["Laravel 12", "MySQL", "Eloquent ORM", "Blade", "HTML", "CSS", "Tailwind CSS 3", "Alpine.js", "SVG", "Dompdf", "Laragon", "Composer", "npm", "Vite", "PHPUnit", "Playwright"],
     liveUrl: "https://pilihanku-ibra-demo.vercel.app/",
+    repoUrl: "https://github.com/Ibra-Khalid-Londang/PilihanKu",
     caseStudyUrl: "/projects/pilihanku/",
     image: "/projects/pilihanku-cover.webp",
     imageAlt: "PilihanKu’s public product catalog and the mobile affiliate dashboard",
@@ -304,6 +315,7 @@ export const PROJECTS: ProjectItem[] = [
     languages: ["PHP", "JavaScript", "HTML", "CSS", "SQL"],
     stack: ["Laravel 13", "Blade", "Eloquent ORM", "Tailwind CSS 3", "Vite", "MySQL", "SQLite", "Dompdf", "Laragon", "Composer", "npm", "PHPUnit", "Playwright"],
     liveUrl: "https://laundrykita-ibra-demo.vercel.app/",
+    repoUrl: "https://github.com/Ibra-Khalid-Londang/LaundryKita",
     caseStudyUrl: "/projects/laundrykita/",
     image: "/projects/laundrykita-cover.webp",
     imageAlt: "LaundryKita’s customer service menu beside the staff dashboard on a phone",

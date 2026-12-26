@@ -1,0 +1,60 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="800" viewBox="0 0 1280 800" role="img" aria-labelledby="title">
+<title id="title">LumaBooth · Illustrated photo strips</title>
+<defs>
+<linearGradient id="paper" x2="1" y2="1"><stop stop-color="#402934"/><stop offset=".63" stop-color="#211d23"/><stop offset="1" stop-color="#303937"/></linearGradient>
+<filter id="shadow" x="-40%" y="-30%" width="190%" height="180%"><feDropShadow dx="10" dy="22" stdDeviation="16" flood-opacity=".45"/></filter>
+<clipPath id="slot"><rect width="420" height="270"/></clipPath>
+<path id="spark" d="M0 -30Q2 -2 23 0Q2 2 0 30Q-2 2 -23 0Q-2 -2 0 -30"/>
+<g id="kitty">
+  <path d="M-101 150Q-98 75 -61 51H61Q100 84 102 150" fill="currentColor"/>
+  <path d="M-116 7Q-118 -75 -106 -112Q-100 -130 -83 -115L-38 -78Q0 -87 40 -78L88 -117Q104 -130 109 -108Q120 -56 116 3C122 112 -120 112 -116 7Z" fill="currentColor"/>
+  <path d="M-94 -59L-93 -92L-63 -71M94 -59L93 -92L63 -71" fill="#e99075"/>
+  <g fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round"><path d="M-90 19l-54 -11m56 23l-49 5M90 19l54 -11M88 31l49 5"/></g>
+  <g fill="#ed876b"><ellipse cx="-69" cy="20" rx="15" ry="8"/><ellipse cx="69" cy="20" rx="15" ry="8"/><path d="M-10 9Q0 2 10 9L0 18Z"/></g>
+  <path d="M-18 24Q-9 33 0 18Q9 33 18 24" fill="none" stroke="#9d614d" stroke-linecap="round" stroke-width="4"/>
+  <path d="M-72 70Q0 92 72 70L66 92Q0 111 -66 92Z" fill="#e9573a"/><circle cy="100" r="14" fill="#ffd576"/>
+</g>
+<g id="eyes"><ellipse cx="-48" cy="-8" rx="18" ry="23"/><ellipse cx="48" cy="-8" rx="18" ry="23"/><g fill="#fff"><circle cx="-54" cy="-15" r="6"/><circle cx="42" cy="-15" r="6"/></g></g>
+<path id="wink" d="M-67 -4q17 -23 34 0M30 -4q17 -23 34 0" fill="none" stroke-width="8" stroke-linecap="round"/>
+<g id="print1">
+ <rect width="420" height="270" fill="#ed9c69"/><circle cx="336" cy="46" r="130" fill="#ffcd85"/>
+ <g transform="translate(213 155) rotate(-10)"><use href="#kitty" color="#282130"/><use href="#eyes" fill="#f7cc60"/><g fill="#272334"><circle cx="-45" cy="-6" r="11"/><circle cx="51" cy="-6" r="11"/></g></g>
+ <g fill="#fff6c8"><use href="#spark" x="57" y="91"/><use href="#spark" x="369" y="157"/></g>
+</g>
+<g id="print2">
+ <rect width="420" height="270" fill="#95b6b2"/><path d="M0 208L88 93L179 173L338 41L420 122V270H0Z" fill="#628681"/>
+ <g transform="translate(213 171) rotate(11) scale(1.13)"><use href="#kitty" color="#fff3dd"/><use href="#wink" stroke="#362639"/></g>
+ <g fill="#fbf3d7"><use href="#spark" x="56" y="70"/><use href="#spark" x="356" y="62"/></g>
+</g>
+<g id="print3">
+ <rect width="420" height="270" fill="#bd8297"/><circle cx="210" cy="219" r="227" fill="#edacb5"/>
+ <g transform="translate(113 170) rotate(-8) scale(.86)"><use href="#kitty" color="#fff3dd"/><use href="#eyes" fill="#312532"/></g>
+ <g transform="translate(306 169) rotate(12) scale(.88)"><use href="#kitty" color="#282130"/><use href="#wink" stroke="#ffdf90"/></g>
+ <path d="M210 97Q147 46 183 35Q200 30 210 50Q222 29 238 35Q273 46 210 97" fill="#c63243"/>
+</g>
+<g id="strip">
+ <rect x="-21" y="-22" width="462" height="974" rx="3" fill="currentColor"/>
+ <g clip-path="url(#slot)"><use href="#print1"/></g>
+ <g transform="translate(0 286)" clip-path="url(#slot)"><use href="#print2"/></g>
+ <g transform="translate(0 572)" clip-path="url(#slot)"><use href="#print3"/></g>
+ <text x="210" y="911" font-family="Georgia,serif" font-style="italic" font-size="40" text-anchor="middle" fill="#753b39">Luma Booth</text>
+ <g fill="#aa594b"><use href="#spark" x="54" y="897"/><use href="#spark" x="366" y="897"/></g>
+</g>
+</defs>
+<rect width="1280" height="800" fill="url(#paper)"/>
+<g stroke="#ebb094" fill="none" opacity=".24" stroke-width="2">
+ <path d="M0 592Q310 928 749 555T1280 165"/><path d="M0 616Q310 952 749 579T1280 189"/>
+</g>
+<g transform="translate(80 210)" fill="#ffbc99">
+ <rect x="0" y="5" width="86" height="91" rx="13" fill="none" stroke="#ffbc99" stroke-width="5"/>
+ <path d="M0 30H86" stroke="#ffbc99" stroke-width="5"/><circle cx="43" cy="61" r="19" fill="none" stroke="#ffbc99" stroke-width="6"/><circle cx="68" cy="18" r="5"/>
+ <use href="#spark" x="110" y="4"/>
+</g>
+<text x="74" y="430" font-family="Arial, sans-serif" letter-spacing="-6" font-size="112" fill="#fff7ea"><tspan font-weight="bold">luma</tspan>booth<tspan fill="#ffb990">.</tspan></text>
+<text x="83" y="506" fill="#f6c9b6" font-family="Georgia,serif" font-size="45" font-style="italic">Browser photo studio</text>
+<g filter="url(#shadow)">
+ <use href="#strip" transform="translate(680 129) rotate(-11) scale(.65)" color="#ce8577"/>
+ <use href="#strip" transform="translate(884 56) rotate(8) scale(.688)" color="#fff0d4"/>
+</g>
+<g fill="#ffcd9d"><use href="#spark" transform="translate(651 200) scale(1.6)"/><use href="#spark" x="608" y="251"/><use href="#spark" transform="translate(1174 628) scale(1.4)"/></g>
+</svg>

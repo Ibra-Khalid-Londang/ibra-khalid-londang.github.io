@@ -6,6 +6,7 @@ import { ArrowLeft, ArrowRight } from "lucide-react";
 import { PROJECTS } from "@/data/portfolio";
 import { BackToTop } from "./BackToTop";
 import { CopyLink } from "./CopyLink";
+import { ProjectSource } from "./ProjectSource";
 
 const cases = PROJECTS.filter((p) => p.caseStudyUrl);
 
@@ -82,7 +83,10 @@ export function CaseNavigation({ id }: { id: string }) {
         <span className="text-accent">
           {t(project.scope)} · {t(project.period)}
         </span>
-        <CopyLink path={project.caseStudyUrl!} />
+        <div className="flex flex-wrap items-center gap-x-5">
+          <ProjectSource project={project} />
+          <CopyLink path={project.caseStudyUrl!} />
+        </div>
       </div>
     </>
   );
